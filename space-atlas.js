@@ -192,6 +192,24 @@ function saveAchievements() {
     }
 }
 
+function unlockAchievement(id) {
+    const achievement = achievements.find(item => item.id === id);
+
+    if (!achievement) {
+        console.error(`Не найдено достижение с идентификатором "${id}".`);
+        return;
+    }
+
+    if (!unlockedAchievements.includes(id)) {
+        unlockedAchievements.push(id);
+        saveAchievements();
+        playSpaceSound("unlock");
+        console.log(`🏆 Новое достижение открыто: ${achievement.name}!`);
+    }
+
+    renderAchievements();
+}
+
 function updateProgress() {
     const target = 7;
     const count = Math.min(exploredObjects.length, target);
@@ -536,22 +554,7 @@ function showQuizResult() {
             "🌟 НЕВЕРОЯТНО! Ты ответил правильно на все вопросы!";
         feedback.style.color = "#ffe66d";
 
-        // Сохраняем секретное достижение
-        try {
-            const saved = JSON.parse(
-                localStorage.getItem("papyrusAtlasAchievements") || "[]"
-            );
-
-            if (Array.isArray(saved) && !saved.includes(secretId)) {
-                saved.push(secretId);
-                localStorage.setItem(
-                    "papyrusAtlasAchievements",
-                    JSON.stringify(saved)
-                );
-            }
-        } catch (error) {
-            console.warn("Не удалось сохранить секретное достижение:", error);
-        }
+        unlockAchievement(secretId);
     } else if (quizPoints >= 7) {
         feedback.textContent =
             "🚀 Отличный результат! Ты много знаешь о космосе!";
@@ -575,31 +578,6 @@ function showQuizResult() {
 
     renderAchievements();
 }
-
-    document.getElementById("quiz-question").textContent =
-        `🏆 Викторина завершена! Твой результат: ${quizPoints} из ${quizQuestions.length}.`;
-
-    document.getElementById("quiz-answers").innerHTML = "";
-
-    const feedback = document.getElementById("quiz-feedback");
-
-    if (quizPoints === quizQuestions.length) {
-        feedback.textContent = "🌟 Великолепно! Ты настоящий мастер космоса!";
-    } else if (quizPoints >= 7) {
-        feedback.textContent = "🚀 Отличный результат! Ты много знаешь о космосе!";
-    } else if (quizPoints >= 4) {
-        feedback.textContent = "🪐 Хорошее начало! Продолжай исследовать космос!";
-    } else {
-        feedback.textContent = "🌌 Впереди ещё много открытий. Попробуй снова!";
-    }
-
-    feedback.style.color = "#b9e8ff";
-    document.getElementById("quiz-score").textContent =
-        `Итоговые очки: ${quizPoints} из ${quizQuestions.length}`;
-
-    document.getElementById("quiz-next").hidden = true;
-    document.getElementById("quiz-start").hidden = false;
-    document.getElementById("quiz-start").textContent = "🔄 Играть снова";
 
 // 🔊 ЗВУКОВЫЕ ЭФФЕКТЫ КОСМИЧЕСКОГО АТЛАСА
 
@@ -941,24 +919,7 @@ function finishBossBattle(victory) {
             "#ffe66d";
 
         playSpaceSound("victory");
-
-        try {
-            const saved = JSON.parse(
-                localStorage.getItem("papyrusAtlasAchievements") || "[]"
-            );
-
-            if (Array.isArray(saved) &&
-                !saved.includes("boss-slayer")) {
-                saved.push("boss-slayer");
-
-                localStorage.setItem(
-                    "papyrusAtlasAchievements",
-                    JSON.stringify(saved)
-                );
-            }
-        } catch (error) {
-            console.warn("Не удалось сохранить награду босса:", error);
-        }
+        unlockAchievement("boss-slayer");
     } else {
         document.getElementById("boss-avatar").textContent = "👾";
         document.getElementById("boss-status").textContent =
