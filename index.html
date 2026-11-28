@@ -2,17 +2,183 @@
 <html lang="ru">
 
 <head>
-   <link rel="stylesheet" href="winter-theme.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Космическое приключение имени Папайруса</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="halloween-decorations.css">
+    <link rel="stylesheet" href="winter-theme.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="halloween-decorations.css">
+
+<style>
+    /* Убираем лишние дубликаты */
+    a[href*="new-year.html"]:not(:first-of-type),
+    button[onclick*="new-year.html"]:not(:first-of-type) {
+        display: none !important;
+    }
+
+    /* Сама кнопка и её обёртка не двигаются со своего места */
+    .ny-frozen-wrap,
+    #frozenNewYearLink {
+        position: relative !important;
+        animation: none !important;
+        transform: none !important;
+        translate: none !important;
+        rotate: none !important;
+        scale: none !important;
+    }
+
+    .ny-frozen-wrap {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 14px;
+    }
+
+    body.winter-mode .ny-frozen-wrap.atlas-achievements-complete {
+        display: inline-flex;
+    }
+
+    /* Контур гирлянды вокруг овала */
+    .ny-garland-ring {
+        position: absolute;
+        inset: -4px;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    .ny-garland-bulb {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        margin: -4px 0 0 -4px;
+        border-radius: 50%;
+        animation: nyGarlandBlink 1.3s ease-in-out infinite alternate;
+    }
+
+    .ny-garland-bulb:nth-child(4n+1) { background: #ff595e; color: #ff595e; animation-delay: 0s; }
+    .ny-garland-bulb:nth-child(4n+2) { background: #ffca3a; color: #ffca3a; animation-delay: 0.3s; }
+    .ny-garland-bulb:nth-child(4n+3) { background: #4cc9f0; color: #4cc9f0; animation-delay: 0.6s; }
+    .ny-garland-bulb:nth-child(4n)   { background: #8ac926; color: #8ac926; animation-delay: 0.9s; }
+
+    @keyframes nyGarlandBlink {
+        0%   { opacity: 0.45; box-shadow: 0 0 4px currentColor; }
+        100% { opacity: 1;    box-shadow: 0 0 10px currentColor, 0 0 16px currentColor; }
+    }
+
+    /* Овальная кнопка со сценой внутри */
+    #frozenNewYearLink {
+        position: relative !important;
+        z-index: 2;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 48px;
+        padding: 12px 28px !important;
+        border-radius: 999px !important;
+        border: 2px solid rgba(253, 224, 71, 0.85) !important;
+        background:
+            radial-gradient(120% 90% at 50% 0%, rgba(125, 211, 252, 0.25) 0%, transparent 65%),
+            linear-gradient(180deg, #134e4a 0%, #0b2545 65%, #061326 100%) !important;
+        box-shadow:
+            inset 0 2px 6px rgba(255, 255, 255, 0.3),
+            0 8px 22px rgba(3, 12, 28, 0.65) !important;
+        color: #fffbeb !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    #frozenNewYearLink:hover {
+        border-color: #fde047 !important;
+        box-shadow:
+            inset 0 2px 8px rgba(255, 255, 255, 0.42),
+            0 10px 26px rgba(3, 12, 28, 0.8),
+            0 0 18px rgba(253, 224, 71, 0.4) !important;
+    }
+
+    /* Внутренний слой анимаций (снег, комета, снеговик) */
+    .ny-inside-scene {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+    }
+
+    .ny-inside-label {
+        position: relative;
+        z-index: 2;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Падающий снег внутри овала */
+    .ny-flake {
+        position: absolute;
+        top: -8px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #ffffff;
+        opacity: 0.85;
+        animation: nySnowFall linear infinite;
+    }
+
+    .ny-flake:nth-child(1) { left: 10%; animation-duration: 2.2s; animation-delay: 0s; }
+    .ny-flake:nth-child(2) { left: 24%; width: 3px; height: 3px; animation-duration: 2.8s; animation-delay: 0.6s; }
+    .ny-flake:nth-child(3) { left: 38%; animation-duration: 2.4s; animation-delay: 1.1s; }
+    .ny-flake:nth-child(4) { left: 52%; width: 3px; height: 3px; animation-duration: 3.0s; animation-delay: 0.3s; }
+    .ny-flake:nth-child(5) { left: 68%; animation-duration: 2.1s; animation-delay: 0.9s; }
+    .ny-flake:nth-child(6) { left: 82%; width: 3px; height: 3px; animation-duration: 2.6s; animation-delay: 1.4s; }
+    .ny-flake:nth-child(7) { left: 92%; animation-duration: 2.5s; animation-delay: 0.4s; }
+
+    @keyframes nySnowFall {
+        0%   { transform: translateY(-6px) translateX(0); opacity: 0; }
+        15%  { opacity: 0.9; }
+        85%  { opacity: 0.9; }
+        100% { transform: translateY(56px) translateX(6px); opacity: 0; }
+    }
+
+    /* Комета внутри овала */
+    .ny-comet {
+        position: absolute;
+        top: 6px;
+        left: -28px;
+        width: 24px;
+        height: 10px;
+        animation: nyCometFly 3.6s ease-in-out infinite;
+    }
+
+    @keyframes nyCometFly {
+        0%, 35% {
+            transform: translate(0, 0) rotate(-14deg);
+            opacity: 0;
+        }
+        45% { opacity: 1; }
+        85% { opacity: 1; }
+        100% {
+            transform: translate(290px, 14px) rotate(-14deg);
+            opacity: 0;
+        }
+    }
+
+    /* Мини-снеговик в правом краю овала */
+    .ny-snowman {
+        position: absolute;
+        right: 8px;
+        bottom: 2px;
+        width: 22px;
+        height: 28px;
+        opacity: 0.92;
+    }
+</style>
+
 </head>
 
 <body>
-    
+
 <!-- 🎃 Переключатель хэллоуинского оформления -->
 <button
     id="halloweenThemeButton"
@@ -22,6 +188,7 @@
 >
     🎃 Хэллоуин
 </button>
+
 <button
     type="button"
     id="winterThemeButton"
@@ -29,13 +196,7 @@
     aria-pressed="false"
 >
     ❄️ Зима холода одинокие дома
-
 </button>
-</button>
-
-
-
-
 
 <header>
 
@@ -92,16 +253,16 @@
                 <img src="images/italy.jpg" alt="Italiano">
                 Italiano
             </button>
-<button onclick="changeLanguage('pl')">
-    <img src="images/poland.png" alt="Polski">
-    Polski
-</button>
 
-<button onclick="changeLanguage('nl')">
-    <img src="images/netherlands.png" alt="Nederlands">
-    Nederlands
-</button>
+            <button onclick="changeLanguage('pl')">
+                <img src="images/poland.png" alt="Polski">
+                Polski
+            </button>
 
+            <button onclick="changeLanguage('nl')">
+                <img src="images/netherlands.png" alt="Nederlands">
+                Nederlands
+            </button>
 
         </div>
 
@@ -115,21 +276,18 @@
         Исследуй Солнечную систему 🚀
     </p>
 
- 
-
-
-<!-- 💀 Кнопка обновлений -->
-<button
-    class="sans-update-button"
-    onclick="openUpdatesModal()"
-    aria-label="Открыть новые дополнения"
-    id="sansUpdateButton"
->
-    <img
-        src="images/sans.jpg"
-        alt="Sans"
+    <!-- 💀 Кнопка обновлений -->
+    <button
+        class="sans-update-button"
+        onclick="openUpdatesModal()"
+        aria-label="Открыть новые дополнения"
+        id="sansUpdateButton"
     >
-</button>
+        <img
+            src="images/sans.jpg"
+            alt="Sans"
+        >
+    </button>
 
 </header>
 
@@ -223,609 +381,444 @@
             изучай планеты и узнавай интересные факты о них.
         </p>
 
-<div class="main-menu-layout">
+        <div class="main-menu-layout">
 
-    <div class="main-menu-primary">
+            <div class="main-menu-primary">
+                <button
+                    onclick="scrollToPlanets()"
+                    id="startButton"
+                >
+                    Начать путешествие 🚀
+                </button>
+
+                <div class="dave-button-slot">
+                    <button
+                        class="dave-lab-triangle"
+                        onclick="window.location.href='dave-lab.html'"
+                        aria-label="Лаборатория безумного Дэйва"
+                        title="Лаборатория безумного Дэйва"
+                    >
+                        <span>Лаборатория<br>безумного<br>Дэйва</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="main-menu-secondary">
+                <button
+                    onclick="scrollToMoons()"
+                    id="moonsButton"
+                >
+                    🌙 Исследовать спутники
+                </button>
+
+                <a
+                    href="constellations.html"
+                    id="constellationButton"
+                >
+                    ✨ Мечты Чарли Морнингстар
+                </a>
+
+                <a
+                    href="dwarf-planets.html"
+                    class="dwarf-planets-button"
+                    id="dwarfPlanetsButton"
+                >
+                    🪐 Карликовые планеты
+                </a>
+
+                <div class="kinger-garden-slot">
+                    <a href="kinger_garden.html" class="kinger-garden-button">
+                        <div class="kinger-garden-face">
+                            <span class="kinger-garden-title" id="kingerGardenTitle">
+                                ♛ Сад Королёра ♛
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="main-menu-extra">
+
+                <a
+                    href="space-objects.html"
+                    class="space-objects-button"
+                    id="spaceObjectsButton"
+                >
+                    🌌 Космические объекты
+                </a>
+
+                <a
+                    href="kain-encyclopedia.html"
+                    class="kain-button"
+                    id="kainButton"
+                >
+                    🎪 Энциклопедия Кейна
+                </a>
+
+                <div class="atlas-button-container">
+                    <a href="space-atlas.html" class="pomni-atlas-button">
+                        <span class="pomni-atlas-title">АТЛАС<br>ПОМНИ</span>
+                    </a>
+                </div>
+
+                <div class="ny-frozen-wrap" id="newYearCtaWrap" aria-hidden="true">
+                    <a
+                        href="new-year.html?lang=ru"
+                        id="frozenNewYearLink"
+                    >
+                        🎄 Новогоднее поздравление
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 🎃 Декор приветственной секции -->
+        <div class="halloween-scene intro-halloween-scene" aria-hidden="true">
+            <img src="images/hallowen_pumpkin.jpg" class="intro-pumpkin" alt="">
+            <img src="images/natural.skull" class="intro-skull" alt="">
+        </div>
+
+    </section>
+
+    <section class="planets" id="planets">
+
+        <h2 id="planetsTitle">
+            🪐 Планеты
+        </h2>
+
+        <!-- 💀 Декор планет -->
+        <div class="halloween-scene planets-halloween-scene" aria-hidden="true">
+            <img src="images/spooky.jpg" class="planets-pumpkin-left" alt="">
+            <img src="images/natural.skull" class="planets-skull-right" alt="">
+            <img src="images/hallowen_pumpkin.jpg" class="planets-pumpkin-right" alt="">
+        </div>
+
+        <div class="planet-list">
+
+            <!-- ☿ Меркурий -->
+            <div class="planet-card" data-planet="Меркурий" onclick="showPlanet('Меркурий')">
+                <img class="planet-image" src="images/mercury.jpg" alt="Меркурий">
+                <h3 id="planet-title-mercury">Меркурий</h3>
+                <p id="planet-desc-mercury">Ближайшая к Солнцу планета.</p>
+            </div>
+
+            <!-- ♀ Венера -->
+            <div class="planet-card" data-planet="Венера" onclick="showPlanet('Венера')">
+                <img class="planet-image" src="images/venus.jpg" alt="Венера">
+                <h3 id="planet-title-venus">Венера</h3>
+                <p id="planet-desc-venus">Самая горячая планета.</p>
+            </div>
+
+            <!-- 🌍 Земля -->
+            <div class="planet-card" data-planet="Земля" onclick="showPlanet('Земля')">
+                <img class="planet-image" src="images/earth.jpg" alt="Земля">
+                <h3 id="planet-title-earth">Земля</h3>
+                <p id="planet-desc-earth">Наш родной дом.</p>
+            </div>
+
+            <!-- ♂ Марс -->
+            <div class="planet-card" data-planet="Марс" onclick="showPlanet('Марс')">
+                <img class="planet-image" src="images/mars.jpg" alt="Марс">
+                <h3 id="planet-title-mars">Марс</h3>
+                <p id="planet-desc-mars">Красная планета.</p>
+            </div>
+
+            <!-- ♃ Юпитер -->
+            <div class="planet-card" data-planet="Юпитер" onclick="showPlanet('Юпитер')">
+                <img class="planet-image" src="images/jupiter.jpg" alt="Юпитер">
+                <h3 id="planet-title-jupiter">Юпитер</h3>
+                <p id="planet-desc-jupiter">Крупнейшая планета Солнечной системы.</p>
+            </div>
+
+            <!-- ♄ Сатурн -->
+            <div class="planet-card" data-planet="Сатурн" onclick="showPlanet('Сатурн')">
+                <img class="planet-image" src="images/saturn.jpg" alt="Сатурн">
+                <h3 id="planet-title-saturn">Сатурн</h3>
+                <p id="planet-desc-saturn">Планета с великолепными кольцами.</p>
+            </div>
+
+            <!-- ♅ Уран -->
+            <div class="planet-card" data-planet="Уран" onclick="showPlanet('Уран')">
+                <img class="planet-image" src="images/uranus.jpg" alt="Уран">
+                <h3 id="planet-title-uranus">Уран</h3>
+                <p id="planet-desc-uranus">Ледяной гигант.</p>
+            </div>
+
+            <!-- ♆ Нептун -->
+            <div class="planet-card" data-planet="Нептун" onclick="showPlanet('Нептун')">
+                <img class="planet-image" src="images/neptune.jpg" alt="Нептун">
+                <h3 id="planet-title-neptune">Нептун</h3>
+                <p id="planet-desc-neptune">Самая далёкая планета.</p>
+            </div>
+
+            <!-- ♇ Плутон -->
+            <div class="planet-card" data-planet="Плутон" onclick="showPlanet('Плутон')">
+                <img class="planet-image" src="images/pluto.jpg" alt="Плутон">
+                <h3 id="planet-title-pluto">Плутон</h3>
+                <p id="planet-desc-pluto">Карликовая планета пояса Койпера.</p>
+            </div>
+
+        </div><span class="ny-globe-label">Новогоднее вымвымвмпоздравлениеееее</span>
+
+    </section>
+
+    <section class="moons" id="moons">
+
+        <h2 class="moons-section-title" id="moonsTitle">
+            🌙 Спутники планет
+        </h2>
+
+        <p class="moons-section-text" id="moonsDescription">
+            Исследуй спутники Солнечной системы и узнай больше о космических мирах.
+        </p>
+
+        <!-- 🌙 Декор спутников -->
+        <div class="halloween-scene moons-halloween-scene" aria-hidden="true">
+            <img src="images/natural.skull" class="moons-skull-left" alt="">
+            <img src="images/spooky.jpg" class="moons-pumpkin-right" alt="">
+        </div>
+
+        <div class="moon-list">
+
+            <div class="moon-card" data-moon="Луна" onclick="showMoon('Луна')">
+                <img src="images/moon.jpg" alt="Луна" class="moon-image">
+                <div class="moon-icon">🌕</div>
+                <h3>Луна</h3>
+                <p>Естественный спутник Земли.</p>
+            </div>
+
+            <div class="moon-card" data-moon="Фобос" onclick="showMoon('Фобос')">
+                <img src="images/phobos.jpg" alt="Фобос" class="moon-image">
+                <div class="moon-icon">🔴</div>
+                <h3>Фобос</h3>
+                <p>Ближайший спутник Марса.</p>
+            </div>
+
+            <div class="moon-card" data-moon="Деймос" onclick="showMoon('Деймос')">
+                <img src="images/deimos.jpg" alt="Деймос" class="moon-image">
+                <div class="moon-icon">🔴</div>
+                <h3>Деймос</h3>
+                <p>Маленький спутник Марса.</p>
+            </div>
+
+            <div class="moon-card" data-moon="Ио" onclick="showMoon('Ио')">
+                <img src="images/io.jpg" alt="Ио" class="moon-image">
+                <div class="moon-icon">🟠</div>
+                <h3>Ио</h3>
+                <p>Вулканически активный спутник Юпитера.</p>
+            </div>
+
+            <div class="moon-card" data-moon="Европа" onclick="showMoon('Европа')">
+                <img src="images/europa.jpg" alt="Европа" class="moon-image">
+                <div class="moon-icon">🧊</div>
+                <h3>Европа</h3>
+                <p>Ледяной спутник Юпитера.</p>
+            </div>
+
+            <div class="moon-card" data-moon="Ганимед" onclick="showMoon('Ганимед')">
+                <img src="images/ganymede.jpg" alt="Ганимед" class="moon-image">
+                <div class="moon-icon">🌑</div>
+                <h3>Ганимед</h3>
+                <p>Крупнейший спутник Солнечной системы.</p>
+            </div>
+
+            <div class="moon-card" data-moon="Каллисто" onclick="showMoon('Каллисто')">
+                <img src="images/callisto.jpg" alt="Каллисто" class="moon-image">
+                <div class="moon-icon">🌑</div>
+                <h3>Каллисто</h3>
+                <p>Один из крупнейших спутников Юпитера.</p>
+            </div>
+
+            <div class="moon-card" data-moon="Титан" onclick="showMoon('Титан')">
+                <img src="images/titan.jpg" alt="Титан" class="moon-image">
+                <div class="moon-icon">🪐</div>
+                <h3>Титан</h3>
+                <p>Крупнейший спутник Сатурна.</p>
+            </div>
+
+            <div class="moon-card" data-moon="Энцелад" onclick="showMoon('Энцелад')">
+                <img src="images/enceladus.jpg" alt="Энцелад" class="moon-image">
+                <div class="moon-icon">❄️</div>
+                <h3>Энцелад</h3>
+                <p>Ледяной спутник Сатурна.</p>
+            </div>
+
+            <div class="moon-card" data-moon="Тритон" onclick="showMoon('Тритон')">
+                <img src="images/triton.jpg" alt="Тритон" class="moon-image">
+                <div class="moon-icon">🔵</div>
+                <h3>Тритон</h3>
+                <p>Крупнейший спутник Нептуна.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- 🪐 Окно информации о планете -->
+<div id="planetModal" class="planet-modal">
+
+    <div class="modal-content">
+
         <button
-            onclick="scrollToPlanets()"
-            id="startButton"
+            class="close-button"
+            onclick="closePlanet()"
+            aria-label="Закрыть"
         >
-            Начать путешествие 🚀
+            ×
         </button>
 
-        <div class="dave-button-slot">
-            <button
-                class="dave-lab-triangle"
-                onclick="window.location.href='dave-lab.html'"
-                aria-label="Лаборатория безумного Дэйва"
-                title="Лаборатория безумного Дэйва"
-            >
-                <span>Лаборатория<br>безумного<br>Дэйва</span>
-            </button>
+        <div id="planetIcon" class="planet-icon"></div>
+
+        <h2 id="planetName"></h2>
+
+        <p id="planetDescription"></p>
+
+        <div class="planet-info">
+
+            <p>
+                🌡
+                <strong id="labelTemperature">
+                    Температура:
+                </strong>
+                <span id="planetTemperature"></span>
+            </p>
+
+            <p>
+                📏
+                <strong id="labelDiameter">
+                    Диаметр:
+                </strong>
+                <span id="planetDiameter"></span>
+            </p>
+
+            <p>
+                ⚖️
+                <strong id="labelMass">
+                    Масса:
+                </strong>
+                <span id="planetMass"></span>
+            </p>
+
+            <p>
+                ☀️
+                <strong id="labelDistance">
+                    Расстояние от Солнца:
+                </strong>
+                <span id="planetDistance"></span>
+            </p>
+
+            <p>
+                🕐
+                <strong id="labelDay">
+                    Длина дня:
+                </strong>
+                <span id="planetDay"></span>
+            </p>
+
+            <p>
+                📅
+                <strong id="labelYear">
+                    Длина года:
+                </strong>
+                <span id="planetYear"></span>
+            </p>
+
+            <p>
+                🌙
+                <strong id="labelMoons">
+                    Спутники:
+                </strong>
+                <span id="planetMoons"></span>
+            </p>
+
+            <p>
+                💍
+                <strong id="labelRings">
+                    Кольца:
+                </strong>
+                <span id="planetRings"></span>
+            </p>
+
+            <p>
+                🌫️
+                <strong id="labelAtmosphere">
+                    Атмосфера:
+                </strong>
+                <span id="planetAtmosphere"></span>
+            </p>
+
         </div>
+
+        <div class="planet-fact">
+
+            <h3 id="factTitle">
+                🔭 Интересный факт
+            </h3>
+
+            <p id="planetFact"></p>
+
+        </div>
+
     </div>
 
-    <div class="main-menu-secondary">
+</div>
+
+<!-- 🌙 Окно спутника -->
+<div id="moonModal" class="moon-modal">
+
+    <div class="moon-modal-content">
+
         <button
-            onclick="scrollToMoons()"
-            id="moonsButton"
+            class="close-button"
+            onclick="closeMoon()"
+            aria-label="Закрыть"
         >
-            🌙 Исследовать спутники
+            ×
         </button>
 
-        <a
-            href="constellations.html"
-            id="constellationButton"
-        >
-            ✨ Мечты Чарли Морнингстар
-        </a>
-
-        <a
-            href="dwarf-planets.html"
-            class="dwarf-planets-button"
-            id="dwarfPlanetsButton"
-        >
-            🪐 Карликовые планеты
-        </a>
-
-        <div class="kinger-garden-slot">
-            <a href="kinger_garden.html" class="kinger-garden-button">
-                <div class="kinger-garden-face">
-                    <span class="kinger-garden-title" id="kingerGardenTitle">
-                        ♛ Сад Королёра ♛
-                    </span>
-                </div>
-            </a>
+        <div id="moonIcon" class="moon-modal-icon">
+            🌕
         </div>
-    </div>
 
-    <div class="main-menu-extra">
-        <a
-            href="space-objects.html"
-            class="space-objects-button"
-            id="spaceObjectsButton"
-        >
-            🌌 Космические объекты
-        </a>
-
-        <a
-            href="kain-encyclopedia.html"
-            class="kain-button"
-            id="kainButton"
-        >
-            🎪 Энциклопедия Кейна
-        </a>
-
-        <div class="atlas-button-container">
-            <button
-                class="pomni-atlas-button"
-                onclick="window.location.href='space-atlas.html'"
-                aria-label="Атлас Помни"
-                title="Атлас Помни"
-            >
-                <span class="pomni-atlas-title">АТЛАС<br>ПОМНИ</span>
-            </button>
-        </div>
-    </div>
-
-</div>
-
-
-        <section class="planets" id="planets">
-
-            <h2 id="planetsTitle">
-                🪐 Планеты
-            </h2>
-
-<!-- 💀 Декор планет -->
-<div class="halloween-scene planets-halloween-scene"
-     aria-hidden="true">
-
-    <img
-        src="images/spooky.jpg"
-        class="planets-pumpkin-left"
-        alt=""
-    >
-
-    <img
-        src="images/natural.skull"
-        class="planets-skull-right"
-        alt=""
-    >
-
-    <img
-        src="images/hallowen_pumpkin.jpg"
-        class="planets-pumpkin-right"
-        alt=""
-    >
-
-</div>
-
-            <div class="planet-list">
-
-                <!-- ☿ Меркурий -->
-                <div class="planet-card" data-planet="Меркурий" onclick="showPlanet('Меркурий')">
-
-                    <img
-                        class="planet-image"
-                        src="images/mercury.jpg"
-                        alt="Меркурий"
-                    >
-
-                    <h3 id="planet-title-mercury">
-                        Меркурий
-                    </h3>
-
-                    <p id="planet-desc-mercury">
-                        Ближайшая к Солнцу планета.
-                    </p>
-
-                </div>
-
-
-                <!-- ♀ Венера -->
-                <div class="planet-card" data-planet="Венера" onclick="showPlanet('Венера')">
-
-                    <img
-                        class="planet-image"
-                        src="images/venus.jpg"
-                        alt="Венера"
-                    >
-
-                    <h3 id="planet-title-venus">
-                        Венера
-                    </h3>
-
-                    <p id="planet-desc-venus">
-                        Самая горячая планета.
-                    </p>
-
-                </div>
-
-
-                <!-- 🌍 Земля -->
-                <div class="planet-card" data-planet="Земля" onclick="showPlanet('Земля')">
-
-                    <img
-                        class="planet-image"
-                        src="images/earth.jpg"
-                        alt="Земля"
-                    >
-
-                    <h3 id="planet-title-earth">
-                        Земля
-                    </h3>
-
-                    <p id="planet-desc-earth">
-                        Наш родной дом.
-                    </p>
-
-                </div>
-
-
-                <!-- ♂ Марс -->
-                <div class="planet-card" data-planet="Марс" onclick="showPlanet('Марс')">
-
-                    <img
-                        class="planet-image"
-                        src="images/mars.jpg"
-                        alt="Марс"
-                    >
-
-                    <h3 id="planet-title-mars">
-                        Марс
-                    </h3>
-
-                    <p id="planet-desc-mars">
-                        Красная планета.
-                    </p>
-
-                </div>
-
-
-                <!-- ♃ Юпитер -->
-                <div class="planet-card" data-planet="Юпитер" onclick="showPlanet('Юпитер')">
-
-                    <img
-                        class="planet-image"
-                        src="images/jupiter.jpg"
-                        alt="Юпитер"
-                    >
-
-                    <h3 id="planet-title-jupiter">
-                        Юпитер
-                    </h3>
-
-                    <p id="planet-desc-jupiter">
-                        Крупнейшая планета Солнечной системы.
-                    </p>
-
-                </div>
-
-
-                <!-- ♄ Сатурн -->
-                <div class="planet-card" data-planet="Сатурн" onclick="showPlanet('Сатурн')">
-
-                    <img
-                        class="planet-image"
-                        src="images/saturn.jpg"
-                        alt="Сатурн"
-                    >
-
-                    <h3 id="planet-title-saturn">
-                        Сатурн
-                    </h3>
-
-                    <p id="planet-desc-saturn">
-                        Планета с великолепными кольцами.
-                    </p>
-
-                </div>
-
-
-                <!-- ♅ Уран -->
-                <div class="planet-card" data-planet="Уран" onclick="showPlanet('Уран')">
-
-                    <img
-                        class="planet-image"
-                        src="images/uranus.jpg"
-                        alt="Уран"
-                    >
-
-                    <h3 id="planet-title-uranus">
-                        Уран
-                    </h3>
-
-                    <p id="planet-desc-uranus">
-                        Ледяной гигант.
-                    </p>
-
-                </div>
-
-
-                <!-- ♆ Нептун -->
-                <div class="planet-card" data-planet="Нептун" onclick="showPlanet('Нептун')">
-
-                    <img
-                        class="planet-image"
-                        src="images/neptune.jpg"
-                        alt="Нептун"
-                    >
-
-                    <h3 id="planet-title-neptune">
-                        Нептун
-                    </h3>
-
-                    <p id="planet-desc-neptune">
-                        Самая далёкая планета.
-                    </p>
-
-                </div>
-
-
-                <!-- ♇ Плутон -->
-                <div class="planet-card" data-planet="Плутон" onclick="showPlanet('Плутон')">
-
-                    <img
-                        class="planet-image"
-                        src="images/pluto.jpg"
-                        alt="Плутон"
-                    >
-
-                    <h3 id="planet-title-pluto">
-                        Плутон
-                    </h3>
-
-                    <p id="planet-desc-pluto">
-                        Карликовая планета пояса Койпера.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-<!-- 🎃 Декор приветственной секции -->
-<div class="halloween-scene intro-halloween-scene"
-     aria-hidden="true">
-
-    <img
-        src="images/hallowen_pumpkin.jpg"
-        class="intro-pumpkin"
-        alt=""
-    >
-
-    <img
-        src="images/natural.skull"
-        class="intro-skull"
-        alt=""
-    >
-
-</div>
-
-</section>
-
-<section class="moons" id="moons">
-        
-
-    <h2 class="moons-section-title" id="moonsTitle">
-    🌙 Спутники планет
-</h2>
-
-<p class="moons-section-text" id="moonsDescription">
-    Исследуй спутники Солнечной системы и узнай больше о космических мирах.
-</p>
-
-<!-- 🌙 Декор спутников -->
-<div class="halloween-scene moons-halloween-scene"
-     aria-hidden="true">
-
-    <img
-        src="images/natural.skull"
-        class="moons-skull-left"
-        alt=""
-    >
-
-    <img
-        src="images/spooky.jpg"
-        class="moons-pumpkin-right"
-        alt=""
-    >
-
-</div>
-
-    <div class="moon-list">
-
-                <div class="moon-card" data-moon="Луна" onclick="showMoon('Луна')">
-                    <img src="images/moon.jpg" alt="Луна" class="moon-image">
-                    <div class="moon-icon">🌕</div>
-                    <h3>Луна</h3>
-                    <p>Естественный спутник Земли.</p>
-                </div>
-
-                <div class="moon-card" data-moon="Фобос" onclick="showMoon('Фобос')">
-                    <img src="images/phobos.jpg" alt="Фобос" class="moon-image">
-                    <div class="moon-icon">🔴</div>
-                    <h3>Фобос</h3>
-                    <p>Ближайший спутник Марса.</p>
-                </div>
-
-                <div class="moon-card" data-moon="Деймос" onclick="showMoon('Деймос')">
-                    <img src="images/deimos.jpg" alt="Деймос" class="moon-image">
-                    <div class="moon-icon">🔴</div>
-                    <h3>Деймос</h3>
-                    <p>Маленький спутник Марса.</p>
-                </div>
-
-                <div class="moon-card" data-moon="Ио" onclick="showMoon('Ио')">
-                    <img src="images/io.jpg" alt="Ио" class="moon-image">
-                    <div class="moon-icon">🟠</div>
-                    <h3>Ио</h3>
-                    <p>Вулканически активный спутник Юпитера.</p>
-                </div>
-
-                <div class="moon-card" data-moon="Европа" onclick="showMoon('Европа')">
-                    <img src="images/europa.jpg" alt="Европа" class="moon-image">
-                    <div class="moon-icon">🧊</div>
-                    <h3>Европа</h3>
-                    <p>Ледяной спутник Юпитера.</p>
-                </div>
-
-                <div class="moon-card" data-moon="Ганимед" onclick="showMoon('Ганимед')">
-                    <img src="images/ganymede.jpg" alt="Ганимед" class="moon-image">
-                    <div class="moon-icon">🌑</div>
-                    <h3>Ганимед</h3>
-                    <p>Крупнейший спутник Солнечной системы.</p>
-                </div>
-
-                <div class="moon-card" data-moon="Каллисто" onclick="showMoon('Каллисто')">
-                    <img src="images/callisto.jpg" alt="Каллисто" class="moon-image">
-                    <div class="moon-icon">🌑</div>
-                    <h3>Каллисто</h3>
-                    <p>Один из крупнейших спутников Юпитера.</p>
-                </div>
-
-                <div class="moon-card" data-moon="Титан" onclick="showMoon('Титан')">
-                    <img src="images/titan.jpg" alt="Титан" class="moon-image">
-                    <div class="moon-icon">🪐</div>
-                    <h3>Титан</h3>
-                    <p>Крупнейший спутник Сатурна.</p>
-                </div>
-
-                <div class="moon-card" data-moon="Энцелад" onclick="showMoon('Энцелад')">
-                    <img src="images/enceladus.jpg" alt="Энцелад" class="moon-image">
-                    <div class="moon-icon">❄️</div>
-                    <h3>Энцелад</h3>
-                    <p>Ледяной спутник Сатурна.</p>
-                </div>
-
-                <div class="moon-card" data-moon="Тритон" onclick="showMoon('Тритон')">
-                    <img src="images/triton.jpg" alt="Тритон" class="moon-image">
-                    <div class="moon-icon">🔵</div>
-                    <h3>Тритон</h3>
-                    <p>Крупнейший спутник Нептуна.</p>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- 🪐 Окно информации о планете -->
-    <div id="planetModal" class="planet-modal">
-
-        <div class="modal-content">
-
-            <button
-                class="close-button"
-                onclick="closePlanet()"
-                aria-label="Закрыть"
-            >
-                ×
-            </button>
-
-            <div id="planetIcon" class="planet-icon"></div>
-
-            <h2 id="planetName"></h2>
-
-            <p id="planetDescription"></p>
-
-            <div class="planet-info">
-
-                <p>
-                    🌡
-                    <strong id="labelTemperature">
-                        Температура:
-                    </strong>
-
-                    <span id="planetTemperature"></span>
-                </p>
-
-                <p>
-                    📏
-                    <strong id="labelDiameter">
-                        Диаметр:
-                    </strong>
-
-                    <span id="planetDiameter"></span>
-                </p>
-
-                <p>
-                    ⚖️
-                    <strong id="labelMass">
-                        Масса:
-                    </strong>
-
-                    <span id="planetMass"></span>
-                </p>
-
-                <p>
-                    ☀️
-                    <strong id="labelDistance">
-                        Расстояние от Солнца:
-                    </strong>
-
-                    <span id="planetDistance"></span>
-                </p>
-
-                <p>
-                    🕐
-                    <strong id="labelDay">
-                        Длина дня:
-                    </strong>
-
-                    <span id="planetDay"></span>
-                </p>
-
-                <p>
-                    📅
-                    <strong id="labelYear">
-                        Длина года:
-                    </strong>
-
-                    <span id="planetYear"></span>
-                </p>
-
-                <p>
-                    🌙
-                    <strong id="labelMoons">
-                        Спутники:
-                    </strong>
-
-                    <span id="planetMoons"></span>
-                </p>
-
-                <p>
-                    💍
-                    <strong id="labelRings">
-                        Кольца:
-                    </strong>
-
-                    <span id="planetRings"></span>
-                </p>
-
-                <p>
-                    🌫️
-                    <strong id="labelAtmosphere">
-                        Атмосфера:
-                    </strong>
-
-                    <span id="planetAtmosphere"></span>
-                </p>
-
-            </div>
-
-            <div class="planet-fact">
-
-                <h3 id="factTitle">
-                    🔭 Интересный факт
-                </h3>
-
-                <p id="planetFact"></p>
-
-            </div>
+        <h2 id="moonName"></h2>
+
+        <p id="moonDescription"></p>
+
+        <div class="moon-info">
+
+            <p>
+                🪐
+                <strong id="moonPlanetLabel">Планета:</strong>
+                <span id="moonPlanet"></span>
+            </p>
+
+            <p>
+                📏
+                <strong id="moonDiameterLabel">Диаметр:</strong>
+                <span id="moonDiameter"></span>
+            </p>
+
+            <p>
+                🌡️
+                <strong id="moonTemperatureLabel">Температура:</strong>
+                <span id="moonTemperature"></span>
+            </p>
+
+            <p>
+                🔭
+                <strong id="moonFactLabel">Интересный факт:</strong>
+                <span id="moonFact"></span>
+            </p>
 
         </div>
 
     </div>
 
-
-    <!-- 🌙 Окно спутника -->
-    <div id="moonModal" class="moon-modal">
-
-        <div class="moon-modal-content">
-
-            <button
-                class="close-button"
-                onclick="closeMoon()"
-                aria-label="Закрыть"
-            >
-                ×
-            </button>
-
-            <div id="moonIcon" class="moon-modal-icon">
-                🌕
-            </div>
-
-            <h2 id="moonName"></h2>
-
-            <p id="moonDescription"></p>
-
-            <div class="moon-info">
-
-                <p>
-                    🪐
-                    <strong id="moonPlanetLabel">Планета:</strong>
-                    <span id="moonPlanet"></span>
-                </p>
-
-                <p>
-                    📏
-                    <strong id="moonDiameterLabel">Диаметр:</strong>
-                    <span id="moonDiameter"></span>
-                </p>
-
-                <p>
-                    🌡️
-                    <strong id="moonTemperatureLabel">Температура:</strong>
-                    <span id="moonTemperature"></span>
-                </p>
-
-                <p>
-                    🔭
-                    <strong id="moonFactLabel">Интересный факт:</strong>
-                    <span id="moonFact"></span>
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
+</div>
 
 <footer class="site-footer">
 
@@ -833,160 +826,148 @@
         🌌 Космическое приключение © 2026
     </p>
 
-    <!-- 🎃 Хэллоуинская сходка -->
-   
+    <!-- 🎃 ХЭЛЛОУИНСКАЯ СХОДКА -->
+    <div class="halloween-footer-gallery">
 
-<!-- 🎃 ХЭЛЛОУИНСКАЯ СХОДКА -->
-<div class="halloween-footer-gallery">
+        <h3 class="halloween-gallery-title">
+            🎃 Хэллоуинская сходка 🎃
+        </h3>
 
-    <h3 class="halloween-gallery-title">
-        🎃 Хэллоуинская сходка 🎃
-    </h3>
+        <div class="halloween-gallery-items">
 
-    <div class="halloween-gallery-items">
+            <figure class="halloween-item broom-item">
+                <img src="images/broomy.jpg" alt="Метла">
+                <figcaption>Метла</figcaption>
+            </figure>
 
-        <figure class="halloween-item broom-item">
-            <img src="images/broomy.jpg" alt="Метла">
-            <figcaption>Метла</figcaption>
-        </figure>
+            <figure class="halloween-item hat-item">
+                <img src="images/with_hat.jpg" alt="Ведьминская шляпа">
+                <figcaption>Шляпа ведьмы</figcaption>
+            </figure>
 
-        <figure class="halloween-item hat-item">
-            <img src="images/with_hat.jpg" alt="Ведьминская шляпа">
-            <figcaption>Шляпа ведьмы</figcaption>
-        </figure>
+            <figure class="halloween-item skull-item">
+                <img src="images/natural.skull" alt="Череп">
+                <figcaption>Хранитель</figcaption>
+            </figure>
 
-        <figure class="halloween-item skull-item">
-            <img src="images/natural.skull" alt="Череп">
-            <figcaption>Хранитель</figcaption>
-        </figure>
+            <figure class="halloween-item pumpkin-item">
+                <img src="images/hallowen_pumpkin.jpg" alt="Хэллоуинская тыква">
+                <figcaption>Тыква</figcaption>
+            </figure>
 
-        <figure class="halloween-item pumpkin-item">
-            <img src="images/hallowen_pumpkin.jpg" alt="Хэллоуинская тыква">
-            <figcaption>Тыква</figcaption>
-        </figure>
+            <figure class="halloween-item spooky-item">
+                <img src="images/spooky.jpg" alt="Страшная тыква">
+                <figcaption>Ночная тыква</figcaption>
+            </figure>
 
-        <figure class="halloween-item spooky-item">
-            <img src="images/spooky.jpg" alt="Страшная тыква">
-            <figcaption>Ночная тыква</figcaption>
-        </figure>
+            <figure class="halloween-item boiler-item">
+                <img src="images/boiler.jpg" alt="Ведьминский котёл">
+                <figcaption>Главный котёл</figcaption>
+            </figure>
 
-        <figure class="halloween-item boiler-item">
-            <img src="images/boiler.jpg" alt="Ведьминский котёл">
-            <figcaption>Главный котёл</figcaption>
-        </figure>
-
+        </div>
     </div>
-</div>
-
-
 
 </footer>
 
-
-
-    <script src="script.js"></script>
 <!-- Векторные декорации Хэллоуина -->
-<svg class="halloween-vector-library" xmlns="http://www.w3.org/2000/svg"
-     aria-hidden="true">
-     <!-- Магическое зелье -->
-<symbol id="hvec-potion" viewBox="0 0 100 110">
-    <path d="M38 10 H62 V32 L78 52 Q88 72 72 91
-             Q50 108 28 91 Q12 72 22 52 L38 32Z"
-          fill="#39204d" stroke="#c58aff" stroke-width="5"/>
-    <path d="M38 10 H62 V32 H38Z"
-          fill="#a56ad0" stroke="#e2baff" stroke-width="3"/>
-    <path d="M26 65 Q50 54 74 65 L78 78
-             Q50 101 22 78Z"
-          fill="#a633dc" opacity=".85"/>
-    <circle cx="40" cy="71" r="5" fill="#ffc3ff"/>
-    <circle cx="60" cy="82" r="4" fill="#ffc3ff"/>
-    <path d="M48 46 L53 54 L48 62 L43 54Z"
-          fill="#ffad37"/>
-</symbol>
+<svg class="halloween-vector-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Магическое зелье -->
+    <symbol id="hvec-potion" viewBox="0 0 100 110">
+        <path d="M38 10 H62 V32 L78 52 Q88 72 72 91
+                 Q50 108 28 91 Q12 72 22 52 L38 32Z"
+              fill="#39204d" stroke="#c58aff" stroke-width="5"/>
+        <path d="M38 10 H62 V32 H38Z"
+              fill="#a56ad0" stroke="#e2baff" stroke-width="3"/>
+        <path d="M26 65 Q50 54 74 65 L78 78
+                 Q50 101 22 78Z"
+              fill="#a633dc" opacity=".85"/>
+        <circle cx="40" cy="71" r="5" fill="#ffc3ff"/>
+        <circle cx="60" cy="82" r="4" fill="#ffc3ff"/>
+        <path d="M48 46 L53 54 L48 62 L43 54Z"
+              fill="#ffad37"/>
+    </symbol>
 
-<!-- Паук -->
-<symbol id="hvec-spider" viewBox="0 0 100 100">
-    <g stroke="#a978c9" stroke-width="5" fill="none"
-       stroke-linecap="round">
-        <path d="M37 40 L14 20 L8 31 M34 50 L9 50 L4 61
-                 M37 60 L15 80 L8 71"/>
-        <path d="M63 40 L86 20 L92 31 M66 50 L91 50 L96 61
-                 M63 60 L85 80 L92 71"/>
-    </g>
-    <ellipse cx="50" cy="57" rx="19" ry="24"
-             fill="#281332" stroke="#b36be2" stroke-width="4"/>
-    <circle cx="50" cy="29" r="14"
-            fill="#281332" stroke="#b36be2" stroke-width="4"/>
-    <circle cx="44" cy="27" r="3" fill="#ff8d35"/>
-    <circle cx="56" cy="27" r="3" fill="#ff8d35"/>
-</symbol>
+    <!-- Паук -->
+    <symbol id="hvec-spider" viewBox="0 0 100 100">
+        <g stroke="#a978c9" stroke-width="5" fill="none" stroke-linecap="round">
+            <path d="M37 40 L14 20 L8 31 M34 50 L9 50 L4 61 M37 60 L15 80 L8 71"/>
+            <path d="M63 40 L86 20 L92 31 M66 50 L91 50 L96 61 M63 60 L85 80 L92 71"/>
+        </g>
+        <ellipse cx="50" cy="57" rx="19" ry="24"
+                 fill="#281332" stroke="#b36be2" stroke-width="4"/>
+        <circle cx="50" cy="29" r="14"
+                fill="#281332" stroke="#b36be2" stroke-width="4"/>
+        <circle cx="44" cy="27" r="3" fill="#ff8d35"/>
+        <circle cx="56" cy="27" r="3" fill="#ff8d35"/>
+    </symbol>
 
-<!-- Паутина -->
-<symbol id="hvec-web" viewBox="0 0 100 100">
-    <g fill="none" stroke="#c6a5df" stroke-width="2">
-        <path d="M5 5 L95 95 M95 5 L5 95 M50 0 V100 M0 50 H100"/>
-        <path d="M5 5 Q50 25 95 5 M5 5 Q25 50 5 95
-                 M95 5 Q75 50 95 95 M5 95 Q50 75 95 95"/>
-        <path d="M20 20 Q50 32 80 20 Q68 50 80 80
-                 Q50 68 20 80 Q32 50 20 20"/>
-    </g>
-</symbol>
+    <!-- Паутина -->
+    <symbol id="hvec-web" viewBox="0 0 100 100">
+        <g fill="none" stroke="#c6a5df" stroke-width="2">
+            <path d="M5 5 L95 95 M95 5 L5 95 M50 0 V100 M0 50 H100"/>
+            <path d="M5 5 Q50 25 95 5 M5 5 Q25 50 5 95
+                     M95 5 Q75 50 95 95 M5 95 Q50 75 95 95"/>
+            <path d="M20 20 Q50 32 80 20 Q68 50 80 80
+                     Q50 68 20 80 Q32 50 20 20"/>
+        </g>
+    </symbol>
 
-<!-- Кристальный шар -->
-<symbol id="hvec-crystal" viewBox="0 0 100 110">
-    <ellipse cx="50" cy="55" rx="37" ry="39"
-             fill="#55317a" stroke="#c58aff" stroke-width="5"/>
-    <ellipse cx="50" cy="55" rx="27" ry="29"
-             fill="#9b59d0" opacity=".5"/>
-    <path d="M33 73 L46 35 L59 68 L72 42"
-          stroke="#e8c9ff" stroke-width="4" fill="none"/>
-    <path d="M36 86 H64 L73 96 H27Z"
-          fill="#bf8cde" stroke="#e8c9ff" stroke-width="3"/>
-    <circle cx="38" cy="42" r="6" fill="#fff0ff"/>
-</symbol>
+    <!-- Кристальный шар -->
+    <symbol id="hvec-crystal" viewBox="0 0 100 110">
+        <ellipse cx="50" cy="55" rx="37" ry="39"
+                 fill="#55317a" stroke="#c58aff" stroke-width="5"/>
+        <ellipse cx="50" cy="55" rx="27" ry="29"
+                 fill="#9b59d0" opacity=".5"/>
+        <path d="M33 73 L46 35 L59 68 L72 42"
+              stroke="#e8c9ff" stroke-width="4" fill="none"/>
+        <path d="M36 86 H64 L73 96 H27Z"
+              fill="#bf8cde" stroke="#e8c9ff" stroke-width="3"/>
+        <circle cx="38" cy="42" r="6" fill="#fff0ff"/>
+    </symbol>
 
-<!-- Книга заклинаний -->
-<symbol id="hvec-book" viewBox="0 0 120 100">
-    <path d="M10 19 Q35 7 60 23 V88 Q35 72 10 83Z"
-          fill="#54233d" stroke="#e68e47" stroke-width="4"/>
-    <path d="M110 19 Q85 7 60 23 V88 Q85 72 110 83Z"
-          fill="#35152e" stroke="#e68e47" stroke-width="4"/>
-    <path d="M60 23 V88" stroke="#ffbd70" stroke-width="4"/>
-    <path d="M28 35 L46 41 M28 49 L46 55 M74 41 L92 35
-             M74 55 L92 49"
-          stroke="#ffca8a" stroke-width="3"/>
-    <path d="M60 43 L65 53 L76 55 L68 63
-             L70 74 L60 68 L50 74 L52 63 L44 55 L55 53Z"
-          fill="#ffbd4d"/>
-</symbol>
+    <!-- Книга заклинаний -->
+    <symbol id="hvec-book" viewBox="0 0 120 100">
+        <path d="M10 19 Q35 7 60 23 V88 Q35 72 10 83Z"
+              fill="#54233d" stroke="#e68e47" stroke-width="4"/>
+        <path d="M110 19 Q85 7 60 23 V88 Q85 72 110 83Z"
+              fill="#35152e" stroke="#e68e47" stroke-width="4"/>
+        <path d="M60 23 V88" stroke="#ffbd70" stroke-width="4"/>
+        <path d="M28 35 L46 41 M28 49 L46 55 M74 41 L92 35
+                 M74 55 L92 49"
+              stroke="#ffca8a" stroke-width="3"/>
+        <path d="M60 43 L65 53 L76 55 L68 63
+                 L70 74 L60 68 L50 74 L52 63 L44 55 L55 53Z"
+              fill="#ffbd4d"/>
+    </symbol>
 
-<!-- Волшебная комета -->
-<symbol id="hvec-comet" viewBox="0 0 120 80">
-    <path d="M12 65 Q40 38 78 22"
-          stroke="#9848ca" stroke-width="15"
-          stroke-linecap="round" opacity=".5"/>
-    <path d="M25 68 Q50 40 83 25"
-          stroke="#d59cff" stroke-width="6"
-          stroke-linecap="round"/>
-    <circle cx="91" cy="22" r="13"
-            fill="#ffd17a" stroke="#ff9d37" stroke-width="3"/>
-    <path d="M91 0 V-2 M91 46 V44 M68 22 H66 M116 22 H114
-             M75 6 L72 3 M108 39 L105 36"
-          stroke="#fff0b5" stroke-width="3"/>
-</symbol>
+    <!-- Волшебная комета -->
+    <symbol id="hvec-comet" viewBox="0 0 120 80">
+        <path d="M12 65 Q40 38 78 22"
+              stroke="#9848ca" stroke-width="15"
+              stroke-linecap="round" opacity=".5"/>
+        <path d="M25 68 Q50 40 83 25"
+              stroke="#d59cff" stroke-width="6"
+              stroke-linecap="round"/>
+        <circle cx="91" cy="22" r="13"
+                fill="#ffd17a" stroke="#ff9d37" stroke-width="3"/>
+        <path d="M91 0 V-2 M91 46 V44 M68 22 H66 M116 22 H114
+                 M75 6 L72 3 M108 39 L105 36"
+              stroke="#fff0b5" stroke-width="3"/>
+    </symbol>
 
-<!-- Звёздный месяц -->
-<symbol id="hvec-moon" viewBox="0 0 100 100">
-    <path d="M72 13 Q30 20 29 55 Q27 86 68 88
-             Q38 103 17 75 Q-2 44 26 17
-             Q49 -2 72 13Z"
-          fill="#d2a2ff" stroke="#f0d9ff" stroke-width="3"/>
-    <path d="M76 25 L80 36 L92 40 L80 44
-             L76 56 L72 44 L60 40 L72 36Z"
-          fill="#ffb943"/>
-</symbol>
+    <!-- Звёздный месяц -->
+    <symbol id="hvec-moon" viewBox="0 0 100 100">
+        <path d="M72 13 Q30 20 29 55 Q27 86 68 88
+                 Q38 103 17 75 Q-2 44 26 17
+                 Q49 -2 72 13Z"
+              fill="#d2a2ff" stroke="#f0d9ff" stroke-width="3"/>
+        <path d="M76 25 L80 36 L92 40 L80 44
+                 L76 56 L72 44 L60 40 L72 36Z"
+              fill="#ffb943"/>
+    </symbol>
+
     <defs>
-
         <!-- Тыква -->
         <symbol id="hvec-pumpkin" viewBox="0 0 100 100">
             <path d="M50 24 C30 8 12 32 17 59 C20 83 38 91 50 86
@@ -1088,58 +1069,144 @@
                   stroke="#70452e" stroke-width="3"/>
             <path d="M105 28 L121 41" stroke="#d8a64c" stroke-width="5"/>
         </symbol>
-
     </defs>
 </svg>
 
 <!-- Большая сцена с котлом -->
 <div class="halloween-cauldron-gallery" aria-hidden="true">
     <div class="hc-stage">
-
-        <svg class="hc-art hc-bat" viewBox="0 0 120 70">
-            <use href="#hvec-bat"/>
-        </svg>
-
-        <svg class="hc-art hc-ghost" viewBox="0 0 100 110">
-            <use href="#hvec-ghost"/>
-        </svg>
-
-        <svg class="hc-art hc-broom" viewBox="0 0 150 100">
-            <use href="#hvec-broom"/>
-        </svg>
-
-        <svg class="hc-art hc-candle-left" viewBox="0 0 60 110">
-            <use href="#hvec-candle"/>
-        </svg>
-
-        <svg class="hc-art hc-candle-right" viewBox="0 0 60 110">
-            <use href="#hvec-candle"/>
-        </svg>
-
-        <svg class="hc-art hc-skull-left" viewBox="0 0 100 100">
-            <use href="#hvec-skull"/>
-        </svg>
-
-        <svg class="hc-art hc-skull-right" viewBox="0 0 100 100">
-            <use href="#hvec-skull"/>
-        </svg>
-
-        <svg class="hc-art hc-pumpkin-left" viewBox="0 0 100 100">
-            <use href="#hvec-pumpkin"/>
-        </svg>
-
-        <svg class="hc-art hc-pumpkin-right" viewBox="0 0 100 100">
-            <use href="#hvec-pumpkin"/>
-        </svg>
-
-        <svg class="hc-art hc-cauldron" viewBox="0 0 220 180">
-            <use href="#hvec-cauldron"/>
-        </svg>
-
+        <svg class="hc-art hc-bat" viewBox="0 0 120 70"><use href="#hvec-bat"/></svg>
+        <svg class="hc-art hc-ghost" viewBox="0 0 100 110"><use href="#hvec-ghost"/></svg>
+        <svg class="hc-art hc-broom" viewBox="0 0 150 100"><use href="#hvec-broom"/></svg>
+        <svg class="hc-art hc-candle-left" viewBox="0 0 60 110"><use href="#hvec-candle"/></svg>
+        <svg class="hc-art hc-candle-right" viewBox="0 0 60 110"><use href="#hvec-candle"/></svg>
+        <svg class="hc-art hc-skull-left" viewBox="0 0 100 100"><use href="#hvec-skull"/></svg>
+        <svg class="hc-art hc-skull-right" viewBox="0 0 100 100"><use href="#hvec-skull"/></svg>
+        <svg class="hc-art hc-pumpkin-left" viewBox="0 0 100 100"><use href="#hvec-pumpkin"/></svg>
+        <svg class="hc-art hc-pumpkin-right" viewBox="0 0 100 100"><use href="#hvec-pumpkin"/></svg>
+        <svg class="hc-art hc-cauldron" viewBox="0 0 220 180"><use href="#hvec-cauldron"/></svg>
     </div>
 </div>
-</body>
+
+<script src="script.js"></script>
 <script src="winter-theme.js"></script>
+<script>
+(() => {
+    "use strict";
+
+    const LANGS = ["ru", "kk", "cs", "en", "de", "fr", "es", "it", "pl", "nl"];
+    const STORAGE_KEY = "site_lang";
+    const REQUIRED_ATLAS_ACHIEVEMENTS = [
+        "first-explorer",
+        "planet-explorer",
+        "giant-expert",
+        "space-traveler",
+        "solar-expert",
+        "ice-hunter",
+        "moon-keeper",
+        "grand-explorer",
+        "space-genius",
+        "boss-slayer"
+    ];
+
+    const LABELS = {
+        ru: "🎄 Новогоднее поздравление",
+        kk: "🎄 Жаңа жылдық құттықтау",
+        cs: "🎄 Novoroční přání",
+        en: "🎄 New Year's Greeting",
+        de: "🎄 Neujahrsgruß",
+        fr: "🎄 Vœux du Nouvel An",
+        es: "🎄 Felicitación de Año Nuevo",
+        it: "🎄 Auguri di Capodanno",
+        pl: "🎄 Życzenia noworoczne",
+        nl: "🎄 Nieuwjaarswens"
+    };
+
+    const isValidLang = (lang) => typeof lang === "string" && LANGS.includes(lang);
+
+    function getActiveLang() {
+        const params = new URLSearchParams(window.location.search);
+        const fromUrl = params.get("lang");
+        if (isValidLang(fromUrl)) {
+            localStorage.setItem(STORAGE_KEY, fromUrl);
+            return fromUrl;
+        }
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return isValidLang(saved) ? saved : "ru";
+    }
+
+    function syncButton(lang) {
+        const btn = document.getElementById("frozenNewYearLink");
+        if (!btn) return;
+        const nextHref = `new-year.html?lang=${encodeURIComponent(lang)}`;
+        const nextText = LABELS[lang] || LABELS.ru;
+        if (btn.getAttribute("href") !== nextHref) btn.setAttribute("href", nextHref);
+        if (btn.textContent !== nextText) btn.textContent = nextText;
+    }
+
+    function syncAchievementGate() {
+        const wrap = document.getElementById("newYearCtaWrap");
+        if (!wrap) return;
+
+        let unlocked = [];
+        try {
+            const saved = JSON.parse(localStorage.getItem("papyrusAtlasAchievements") || "[]");
+            if (Array.isArray(saved)) unlocked = saved;
+        } catch (error) {
+            console.warn("Не удалось проверить достижения атласа:", error);
+        }
+
+        const complete = REQUIRED_ATLAS_ACHIEVEMENTS.every(id => unlocked.includes(id));
+        wrap.classList.toggle("atlas-achievements-complete", complete);
+        wrap.setAttribute("aria-hidden", String(!complete));
+    }
+
+    let syncing = false;
+
+    function applyLang(lang, callPageChangeLanguage = false) {
+        if (syncing) return;
+        syncing = true;
+
+        try {
+            const target = isValidLang(lang) ? lang : "ru";
+            localStorage.setItem(STORAGE_KEY, target);
+            if (document.documentElement.lang !== target) {
+                document.documentElement.lang = target;
+            }
+            syncButton(target);
+            syncAchievementGate();
+
+            if (callPageChangeLanguage && typeof window.changeLanguage === "function") {
+                window.changeLanguage(target);
+            }
+        } finally {
+            syncing = false;
+        }
+    }
+
+    const originalChangeLanguage = window.changeLanguage;
+    window.changeLanguage = function (lang) {
+        if (typeof originalChangeLanguage === "function") {
+            originalChangeLanguage(lang);
+        }
+        applyLang(lang, false);
+    };
+
+    window.addEventListener("pageshow", () => applyLang(getActiveLang(), true));
+    window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_KEY && isValidLang(e.newValue)) {
+            applyLang(e.newValue, true);
+        }
+        if (e.key === "papyrusAtlasAchievements") {
+            syncAchievementGate();
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => applyLang(getActiveLang(), true));
+    applyLang(getActiveLang(), true);
+})();
+</script>
 <!-- Обновление сайта 2026 -->
+</body>
 
 </html>

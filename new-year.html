@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Новогоднее поздравление — 2027</title>
+    <style>
+        :root {
+            --bg-top: #040918;
+            --bg-mid: #0a2141;
+            --glass-bg: rgba(10, 25, 48, 0.94);
+            --glass-border: rgba(215, 244, 255, 0.38);
+            --gold: #fde047;
+            --ice: #e4f5ff;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: #ffffff;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(35, 83, 142, 0.72), transparent 58%),
+                radial-gradient(ellipse at 8% 45%, rgba(14, 116, 144, 0.16), transparent 36%),
+                radial-gradient(ellipse at 92% 70%, rgba(124, 58, 237, 0.12), transparent 35%),
+                linear-gradient(160deg, var(--bg-mid), var(--bg-top) 78%);
+            overflow-x: hidden;
+        }
+
+        .ny-stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(2px 2px at 10% 15%, rgba(255, 255, 255, 0.92), transparent),
+                radial-gradient(1.5px 1.5px at 24% 32%, rgba(254, 240, 138, 0.85), transparent),
+                radial-gradient(2px 2px at 42% 12%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(2.5px 2.5px at 63% 20%, rgba(224, 244, 255, 0.95), transparent),
+                radial-gradient(1.5px 1.5px at 78% 14%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(2px 2px at 89% 38%, rgba(254, 240, 138, 0.82), transparent),
+                radial-gradient(1.5px 1.5px at 16% 58%, rgba(255, 255, 255, 0.78), transparent),
+                radial-gradient(2px 2px at 83% 56%, rgba(255, 255, 255, 0.82), transparent);
+        }
+
+        .ny-frost-frame {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 25;
+            box-shadow: inset 0 0 42px rgba(186, 230, 253, 0.35), inset 0 0 14px rgba(255, 255, 255, 0.45);
+            transition: box-shadow 0.4s ease;
+        }
+
+        body.frost-boost .ny-frost-frame {
+            box-shadow: inset 0 0 95px rgba(186, 230, 253, 0.78), inset 0 0 32px rgba(255, 255, 255, 0.85);
+        }
+
+        .ny-top-garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 44px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding: 0 12px;
+            pointer-events: none;
+            z-index: 26;
+            border-top: 3px solid rgba(148, 163, 184, 0.5);
+            background: linear-gradient(180deg, rgba(224, 242, 254, 0.14) 0%, transparent 100%);
+        }
+
+        .ny-icicle {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 24px solid rgba(224, 242, 254, 0.88);
+            filter: drop-shadow(0 2px 4px rgba(56, 189, 248, 0.5));
+        }
+
+        .ny-santa-sky {
+            position: fixed;
+            top: 56px;
+            left: -340px;
+            z-index: 6;
+            pointer-events: none;
+            font-size: 1.6rem;
+            white-space: nowrap;
+            filter: drop-shadow(0 4px 14px rgba(253, 224, 71, 0.55));
+            animation: nySantaFlight 26s linear infinite;
+        }
+
+        @keyframes nySantaFlight {
+            0% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(40vw) translateY(-12px); }
+            50% { transform: translateX(80vw) translateY(6px); }
+            75% { transform: translateX(120vw) translateY(-10px); }
+            100% { transform: translateX(calc(100vw + 420px)) translateY(0); }
+        }
+
+        .ny-bulb {
+            width: 12px;
+            height: 18px;
+            margin-top: 2px;
+            border-radius: 50% 50% 45% 45%;
+            animation: nyBulbPulse 1.6s ease-in-out infinite alternate;
+        }
+
+        .ny-bulb:nth-child(4n+1) { background: #ef4444; color: #ef4444; animation-delay: 0s; }
+        .ny-bulb:nth-child(4n+2) { background: #fde047; color: #fde047; animation-delay: 0.4s; }
+        .ny-bulb:nth-child(4n+3) { background: #38bdf8; color: #38bdf8; animation-delay: 0.8s; }
+        .ny-bulb:nth-child(4n)   { background: #4ade80; color: #4ade80; animation-delay: 1.2s; }
+
+        @keyframes nyBulbPulse {
+            0% {
+                opacity: 0.5;
+                box-shadow: 0 2px 6px currentColor;
+                transform: scale(0.94);
+            }
+            100% {
+                opacity: 1;
+                box-shadow: 0 4px 16px currentColor, 0 0 22px currentColor;
+                transform: scale(1.08);
+            }
+        }
+
+        #nyPageCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .ny-bottom-drift {
+            position: fixed;
+            left: -5%;
+            right: -5%;
+            bottom: -14px;
+            height: 92px;
+            border-radius: 52% 48% 0 0 / 42px 34px 0 0;
+            background: linear-gradient(180deg, #ffffff 0%, #e5f5ff 52%, #b9defa 100%);
+            box-shadow: 0 -8px 28px rgba(185, 228, 255, 0.6);
+            pointer-events: none;
+            z-index: 8;
+        }
+
+        .ny-scene-snow {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .ny-blizzard-sweep {
+            position: absolute;
+            inset: -35%;
+            z-index: 7;
+            opacity: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                166deg,
+                transparent 0 46px,
+                rgba(224, 242, 254, 0.34) 47px 49px,
+                transparent 50px 86px
+            );
+            filter: blur(0.7px);
+            transform: translateX(-18%);
+        }
+
+        body.blizzard-active .ny-blizzard-sweep {
+            opacity: 0.52;
+            animation: nyBlizzardSweep 0.9s linear infinite;
+        }
+
+        @keyframes nyBlizzardSweep {
+            to { transform: translateX(18%); }
+        }
+
+        .ny-page {
+            position: relative;
+            z-index: 10;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 70px 20px 145px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .ny-topbar {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid rgba(215, 244, 255, 0.18);
+            border-radius: 24px;
+            background: rgba(5, 15, 33, 0.58);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(14px);
+        }
+
+        .ny-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ny-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1.5px solid var(--glass-border);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(8, 24, 48, 0.96) 100%);
+            box-shadow:
+                inset 0 2px 6px rgba(255, 255, 255, 0.45),
+                0 8px 20px rgba(3, 10, 24, 0.5);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .ny-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.92);
+            box-shadow:
+                inset 0 2px 8px rgba(255, 255, 255, 0.65),
+                0 12px 24px rgba(4, 15, 36, 0.65),
+                0 0 20px rgba(145, 214, 255, 0.35);
+        }
+
+        .ny-btn.active-mode {
+            border-color: var(--gold);
+            color: var(--gold);
+            box-shadow: 0 0 16px rgba(253, 224, 71, 0.38);
+        }
+
+        .ny-lang-bar {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border: 1px solid rgba(215, 244, 255, 0.15);
+            border-radius: 22px;
+            background: rgba(5, 15, 33, 0.76);
+        }
+
+        .ny-lang-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(215, 244, 255, 0.35);
+            background: rgba(8, 23, 45, 0.96);
+            color: var(--ice);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .ny-lang-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--gold);
+        }
+
+        .ny-lang-btn.active {
+            background: linear-gradient(180deg, rgba(253, 224, 71, 0.28) 0%, rgba(15, 36, 70, 0.92) 100%);
+            border-color: var(--gold);
+            color: var(--gold);
+            box-shadow: 0 0 14px rgba(253, 224, 71, 0.25);
+        }
+
+        .ny-midnight-bar {
+            width: 100%;
+            padding: 18px 22px;
+            border-radius: 24px;
+            border: 1px solid rgba(253, 224, 71, 0.35);
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.12), transparent 70%),
+                linear-gradient(135deg, rgba(19, 34, 69, 0.94), rgba(7, 17, 36, 0.96));
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.08);
+        }
+
+        .ny-midnight-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .ny-clock-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .ny-clock-time {
+            padding: 4px 12px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            color: var(--gold);
+            font-size: 1.25rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .ny-wish-form {
+            display: flex;
+            flex: 1;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+            min-width: 260px;
+        }
+
+        .ny-wish-input {
+            flex: 1;
+            min-width: 200px;
+            max-width: 360px;
+            padding: 10px 16px;
+            border: 1px solid rgba(215, 244, 255, 0.45);
+            border-radius: 999px;
+            outline: none;
+            background: rgba(6, 16, 34, 0.85);
+            color: #ffffff;
+            font: inherit;
+        }
+
+        .ny-wish-input:focus { border-color: var(--gold); }
+
+        .ny-wish-status {
+            display: none;
+            width: 100%;
+            color: #fef08a;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .ny-wish-status.show { display: block; }
+
+        .ny-greeting-card {
+            width: 100%;
+            padding: 26px;
+            border-radius: 28px;
+            border: 1px solid var(--glass-border);
+            background:
+                radial-gradient(120% 85% at 50% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 62%),
+                var(--glass-bg);
+            box-shadow:
+                inset 0 2px 10px rgba(255, 255, 255, 0.28),
+                0 24px 60px rgba(3, 10, 24, 0.48);
+            backdrop-filter: blur(10px);
+        }
+
+        .ny-greeting-title {
+            margin: 0 0 16px;
+            text-align: center;
+            font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+            color: var(--gold);
+            text-shadow: 0 2px 16px rgba(253, 224, 71, 0.35);
+        }
+
+        .ny-greeting-body {
+            max-width: 860px;
+            margin: 0 auto;
+            color: var(--ice);
+            line-height: 1.65;
+            font-size: 0.98rem;
+        }
+
+        .ny-greeting-body p { margin: 0 0 14px; }
+        .ny-greeting-body p:last-child { margin-bottom: 0; }
+
+        .ny-peace-line {
+            margin-top: 18px !important;
+            padding-top: 12px;
+            border-top: 1px solid rgba(215, 244, 255, 0.22);
+            text-align: center;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 14px rgba(186, 230, 253, 0.45);
+        }
+
+        /* Живая нарисованная сцена */
+        .ny-ring-scene {
+            position: relative;
+            width: 100%;
+            height: 720px;
+            border-radius: 34px;
+            border: 1px solid rgba(215, 244, 255, 0.28);
+            background:
+                radial-gradient(ellipse at 50% 55%, rgba(253, 224, 71, 0.12), transparent 36%),
+                radial-gradient(ellipse at 50% 100%, rgba(186, 230, 253, 0.18), transparent 30%),
+                linear-gradient(145deg, rgba(13, 35, 69, 0.92), rgba(5, 16, 36, 0.94));
+            box-shadow: inset 0 1px rgba(255, 255, 255, 0.13), 0 24px 58px rgba(2, 8, 20, 0.48);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .ny-ring-scene::before,
+        .ny-ring-scene::after {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .ny-ring-scene::before {
+            width: min(680px, 85%);
+            height: 680px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(224, 242, 254, 0.08);
+            box-shadow: 0 0 80px rgba(56, 189, 248, 0.06);
+        }
+
+        .ny-ring-scene::after {
+            left: 5%;
+            right: 5%;
+            bottom: 30px;
+            height: 72px;
+            background: radial-gradient(ellipse, rgba(224, 242, 254, 0.22), transparent 72%);
+        }
+
+        .ny-scene-badge {
+            position: absolute;
+            z-index: 6;
+            pointer-events: none;
+            padding: 8px 13px;
+            border: 1px solid rgba(215, 244, 255, 0.35);
+            border-radius: 16px;
+            background: rgba(8, 20, 42, 0.86);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+            color: #e0f2fe;
+            font-size: 0.78rem;
+            line-height: 1.35;
+        }
+        .badge-tl { top: 14px; left: 14px; }
+        .badge-tr { top: 14px; right: 14px; text-align: right; }
+        .badge-bl { bottom: 14px; left: 14px; }
+        .badge-br { right: 14px; bottom: 14px; text-align: right; }
+
+        .ny-snow-clearing {
+            position: absolute;
+            left: 50%;
+            top: 56%;
+            width: min(920px, 95%);
+            height: 250px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(224, 244, 255, 0.28) 0%, rgba(125, 211, 252, 0.1) 62%, transparent 80%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Нарисованные сценки: Снеговик и зимние забавы (слева), Камин и праздничный стол (справа) */
+        .ny-prop-left {
+            position: absolute;
+            left: 22px;
+            top: 52%;
+            transform: translateY(-50%);
+            width: 175px;
+            z-index: 4;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+        }
+
+        .ny-prop-right {
+            position: absolute;
+            right: 22px;
+            top: 52%;
+            transform: translateY(-50%);
+            width: 185px;
+            z-index: 4;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+        }
+
+        .ny-fire-glow {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: nyFlameFlicker 0.9s ease-in-out infinite alternate;
+        }
+
+        @keyframes nyFlameFlicker {
+            0% { transform: scale(0.94, 0.96); }
+            100% { transform: scale(1.06, 1.08); }
+        }
+
+        .ny-tree-center {
+            position: absolute;
+            left: 50%;
+            top: 47%;
+            width: min(350px, 56vw);
+            height: 410px;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.6));
+            animation: nyTreeGlow 3.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes nyTreeGlow {
+            from { filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 12px rgba(74, 222, 128, 0.1)); }
+            to { filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 28px rgba(253, 224, 71, 0.24)); }
+        }
+
+        .ny-tree-star {
+            transform-origin: 180px 36px;
+            animation: nyStarSpinGlow 2.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes nyStarSpinGlow {
+            0% {
+                transform: scale(0.95) rotate(-6deg);
+                filter: drop-shadow(0 0 8px #fde047);
+            }
+            100% {
+                transform: scale(1.12) rotate(6deg);
+                filter: drop-shadow(0 0 22px #fde047) drop-shadow(0 0 36px #fb923c);
+            }
+        }
+
+        .ny-ornament {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: nySwing 2.8s ease-in-out infinite;
+        }
+
+        .ny-ornament:nth-child(odd) { animation-direction: alternate; }
+        .ny-ornament:nth-child(even) { animation-direction: alternate-reverse; animation-duration: 3.3s; }
+
+        @keyframes nySwing {
+            0% { transform: rotate(-6deg); }
+            100% { transform: rotate(6deg); }
+        }
+
+        .ny-light-dot {
+            animation: nyLightBlink 1.3s ease-in-out infinite alternate;
+        }
+
+        .ny-tree-glint {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: nyTreeGlint 1.8s ease-in-out infinite alternate;
+        }
+
+        .ny-tree-glint:nth-of-type(even) { animation-delay: 0.8s; }
+
+        @keyframes nyTreeGlint {
+            from { opacity: 0.45; transform: scale(0.72) rotate(-8deg); }
+            to { opacity: 1; transform: scale(1.16) rotate(8deg); }
+        }
+
+        body.lights-off .ny-light-dot,
+        body.lights-off .ny-tree-star {
+            opacity: 0.22;
+            filter: none;
+            animation: none;
+        }
+
+        @keyframes nyLightBlink {
+            0% { opacity: 0.35; transform: scale(0.88); }
+            100% { opacity: 1; transform: scale(1.22); }
+        }
+
+        .ny-char-spot {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            animation: nyFloat 3s ease-in-out infinite;
+        }
+
+        .ny-char-spot:hover { z-index: 25 !important; }
+
+        .ny-char-spot img {
+            width: 92px;
+            height: 104px;
+            object-fit: contain;
+            border-radius: 12px;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+            transition: transform 0.2s ease;
+        }
+
+        .ny-char-spot:hover img,
+        .ny-char-spot.speaking img { transform: scale(1.06); }
+
+        .ny-char-spot span {
+            margin-top: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(9, 20, 42, 0.88);
+            border: 1px solid rgba(215, 244, 255, 0.35);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #f0f9ff;
+            white-space: nowrap;
+        }
+
+        .ny-speech-bubble {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(6px);
+            width: max-content;
+            max-width: 230px;
+            padding: 9px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(253, 224, 71, 0.85);
+            background: rgba(7, 17, 36, 0.96);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+            color: #fef9c3;
+            font-size: 0.78rem;
+            font-weight: 600;
+            line-height: 1.38;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 35;
+        }
+
+        .ny-speech-bubble::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: rgba(253, 224, 71, 0.9);
+        }
+
+        .ny-char-spot.speaking .ny-speech-bubble {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @keyframes nyFloat {
+            0%, 100% { transform: translate(-50%, -50%); }
+            50% { transform: translate(-50%, calc(-50% - 6px)); }
+        }
+
+        .spot-gaster   { left: calc(50% - 165px); top: calc(50% - 125px); z-index: 2; animation-delay: 0.6s; }
+        .spot-kinger   { left: calc(50% + 165px); top: calc(50% - 125px); z-index: 2; animation-delay: 0.5s; }
+        .spot-charlie  { left: calc(50% - 265px); top: calc(50% - 15px);  z-index: 5; animation-delay: 0s; }
+        .spot-caine    { left: calc(50% + 265px); top: calc(50% - 15px);  z-index: 5; animation-delay: 0.15s; }
+        .spot-dave     { left: calc(50% - 340px); top: calc(50% + 115px); z-index: 8; animation-delay: 0.25s; }
+        .spot-pomni    { left: calc(50% - 140px); top: calc(50% + 180px); z-index: 10; animation-delay: 0.35s; }
+        .spot-sans     { left: calc(50% + 140px); top: calc(50% + 180px); z-index: 10; animation-delay: 0.7s; }
+        .spot-papyrus  { left: calc(50% + 340px); top: calc(50% + 115px); z-index: 8; animation-delay: 0.45s; }
+
+        .ny-item-field {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .ny-scene-item {
+            position: absolute;
+            display: grid;
+            place-items: center;
+            width: clamp(34px, 4.2vw, 56px);
+            aspect-ratio: 1;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            pointer-events: auto;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .ny-scene-item:hover,
+        .ny-scene-item:focus-visible {
+            z-index: 20;
+            transform: translate(-50%, -50%) scale(1.35);
+            filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.8));
+        }
+        .ny-item-art {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+        }
+        .ny-item-name {
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 5px);
+            padding: 4px 8px;
+            border: 1px solid rgba(253, 224, 71, 0.5);
+            border-radius: 8px;
+            background: rgba(5, 15, 33, 0.96);
+            color: #fff7c2;
+            font-size: 0.72rem;
+            font-weight: 700;
+            line-height: 1.2;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, 4px);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        .ny-scene-item:hover .ny-item-name,
+        .ny-scene-item:focus-visible .ny-item-name {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+        .ny-scene-item:focus-visible,
+        .ny-btn:focus-visible,
+        .ny-lang-btn:focus-visible {
+            outline: 3px solid #fde047;
+            outline-offset: 3px;
+        }
+        .ny-scene-toast {
+            position: absolute;
+            left: 50%;
+            bottom: 18px;
+            z-index: 40;
+            width: max-content;
+            max-width: min(760px, calc(100% - 32px));
+            padding: 10px 16px;
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            border-radius: 14px;
+            background: rgba(5, 15, 33, 0.94);
+            color: #fef9c3;
+            font-weight: 600;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translate(-50%, 8px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        }
+        .ny-scene-toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0);
+        }
+
+        @media (max-width: 900px) {
+            .ny-prop-left, .ny-prop-right { display: none; }
+            .ny-ring-scene { height: 650px; }
+            .ny-tree-center { width: min(320px, 50vw); height: 380px; }
+        }
+
+        @media (max-width: 760px) {
+            .ny-greeting-card { padding: 20px 16px; }
+            .ny-ring-scene {
+                height: auto;
+                min-height: 0;
+                padding: 18px 12px 24px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+                overflow: hidden;
+            }
+            .ny-midnight-bar { padding: 16px; }
+            .ny-wish-form { min-width: 100%; justify-content: center; }
+            .ny-wish-input { max-width: none; }
+            .ny-scene-badge {
+                position: relative;
+                width: 100%;
+                text-align: center !important;
+                z-index: 6;
+            }
+            .ny-snow-clearing { display: none; }
+            .ny-tree-center {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+                width: 250px;
+                height: 300px;
+                flex-basis: 100%;
+                margin: 0 auto;
+                z-index: 4;
+            }
+            .ny-char-spot {
+                position: relative;
+                transform: none;
+                animation: none;
+                width: 96px;
+                z-index: 8;
+            }
+            .ny-char-spot img {
+                width: 80px;
+                height: 90px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .ny-page { padding: 58px 12px 120px; gap: 18px; }
+            .ny-topbar { padding: 10px; }
+            .ny-controls { justify-content: center; }
+            .ny-btn { padding: 9px 12px; font-size: 0.82rem; }
+            .ny-midnight-bar { padding: 16px 13px; border-radius: 20px; }
+            .ny-greeting-card { border-radius: 22px; }
+            .ny-scene-badge { font-size: 0.72rem; }
+            .ny-scene-item { width: 32px; }
+            .ny-scene-toast { bottom: 10px; font-size: 0.8rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ny-stars" aria-hidden="true"></div>
+    <div class="ny-frost-frame" aria-hidden="true"></div>
+    <div class="ny-top-garland" id="nyTopGarland" aria-hidden="true"></div>
+    <div class="ny-santa-sky" aria-hidden="true">🛷🎅🦌🦌🦌 ✨✨✨</div>
+    <canvas id="nyPageCanvas"></canvas>
+
+    <main class="ny-page">
+        <div class="ny-topbar">
+            <a class="ny-btn" href="index.html" id="nyBackBtn">← На главную</a>
+            <div class="ny-controls">
+                <button type="button" class="ny-btn" id="nyToggleLightsBtn">💡 Гирлянда на ёлке</button>
+                <button type="button" class="ny-btn" id="nyBlizzardBtn">🌨️ Метель и вьюга</button>
+                <button type="button" class="ny-btn" id="nySparklerBtn">✨ Бенгальские огни</button>
+                <button type="button" class="ny-btn" id="nyCrackerBtn">🎉 Хлопушка и серпантин</button>
+                <button type="button" class="ny-btn" id="nyFireworkBtn">🎆 Фейерверк</button>
+            </div>
+        </div>
+
+        <nav class="ny-lang-bar" id="nyLanguageNav" aria-label="Выбор языка поздравления">
+            <button type="button" class="ny-lang-btn active" data-lang="ru">🇷🇺 Русский — ru</button>
+            <button type="button" class="ny-lang-btn" data-lang="kk">🇰🇿 Қазақша — kk</button>
+            <button type="button" class="ny-lang-btn" data-lang="cs">🇨🇿 Čeština — cs</button>
+            <button type="button" class="ny-lang-btn" data-lang="en">🇬🇧 English — en</button>
+            <button type="button" class="ny-lang-btn" data-lang="de">🇩🇪 Deutsch — de</button>
+            <button type="button" class="ny-lang-btn" data-lang="fr">🇫🇷 Français — fr</button>
+            <button type="button" class="ny-lang-btn" data-lang="es">🇪🇸 Español — es</button>
+            <button type="button" class="ny-lang-btn" data-lang="it">🇮🇹 Italiano — it</button>
+            <button type="button" class="ny-lang-btn" data-lang="pl">🇵🇱 Polski — pl</button>
+            <button type="button" class="ny-lang-btn" data-lang="nl">🇳🇱 Nederlands — nl</button>
+        </nav>
+
+        <section class="ny-midnight-bar" id="nyMidnightBar" aria-label="Полночь, бой курантов и желание">
+            <div class="ny-clock-box">
+                <span id="nyClockLabel">🕛 Полночь:</span>
+                <span class="ny-clock-time" id="nyClockTime">23:59:55</span>
+                <button type="button" class="ny-btn" id="nyChimesBtn">🔔 Бой курантов</button>
+            </div>
+            <form class="ny-wish-form" id="nyWishForm">
+                <input type="text" class="ny-wish-input" id="nyWishInput" placeholder="Загадай желание под бой курантов..." aria-label="Новогоднее желание" maxlength="120">
+                <button type="submit" class="ny-btn" id="nyWishSubmit">⭐ Загадать желание</button>
+            </form>
+            <div class="ny-wish-status" id="nyWishStatus" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="ny-greeting-card" aria-live="polite">
+            <h1 class="ny-greeting-title" id="nyGreetingTitle">🌌 Новогоднее поздравление — 2027 год</h1>
+            <div class="ny-greeting-body" id="nyGreetingBody"></div>
+        </section>
+
+        <section class="ny-ring-scene">
+            <div class="ny-scene-badge badge-tl" id="nyBadgeTL"></div>
+            <div class="ny-scene-badge badge-tr" id="nyBadgeTR"></div>
+            <div class="ny-scene-badge badge-bl" id="nyBadgeBL"></div>
+            <div class="ny-scene-badge badge-br" id="nyBadgeBR"></div>
+            <div class="ny-snow-clearing" aria-hidden="true"></div>
+            <div class="ny-item-field" id="nyItemField"></div>
+            <canvas class="ny-scene-snow" id="nySceneSnow" aria-hidden="true"></canvas>
+            <div class="ny-blizzard-sweep" aria-hidden="true"></div>
+
+            <!-- Левая сценка: Снеговик, санки, лыжи, сноуборд -->
+            <svg class="ny-prop-left" viewBox="0 0 180 240" aria-hidden="true">
+                <ellipse cx="90" cy="218" rx="76" ry="16" fill="#e0f2fe" opacity="0.85"/>
+                <!-- Снеговик -->
+                <circle cx="62" cy="184" r="24" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+                <circle cx="62" cy="148" r="17" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+                <circle cx="62" cy="120" r="12" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+                <rect x="49" y="102" width="26" height="4" rx="2" fill="#ef4444"/>
+                <rect x="53" y="92" width="18" height="11" rx="2" fill="#ef4444"/>
+                <polygon points="62,120 75,122 62,124" fill="#f97316"/>
+                <circle cx="58" cy="117" r="1.8" fill="#0f172a"/>
+                <circle cx="66" cy="117" r="1.8" fill="#0f172a"/>
+                <rect x="49" y="131" width="26" height="5" rx="2.5" fill="#38bdf8"/>
+                <!-- Санки, лыжи и сноуборд -->
+                <path d="M92 196 L156 196 M102 184 L152 184 M108 184 L104 196 M142 184 L138 196" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+                <line x1="108" y1="212" x2="164" y2="164" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                <line x1="118" y1="216" x2="170" y2="172" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Правая сценка: Камин, свечи, стол с угощениями -->
+            <svg class="ny-prop-right" viewBox="0 0 190 240" aria-hidden="true">
+                <ellipse cx="95" cy="218" rx="82" ry="16" fill="#e0f2fe" opacity="0.8"/>
+                <!-- Камин -->
+                <rect x="20" y="96" width="76" height="106" rx="8" fill="#7f1d1d" stroke="#fca5a5" stroke-width="2"/>
+                <rect x="14" y="88" width="88" height="12" rx="4" fill="#991b1b"/>
+                <rect x="34" y="136" width="48" height="66" rx="18" fill="#1e1b4b"/>
+                <g class="ny-fire-glow">
+                    <path d="M58 198 C44 194, 45 172, 58 158 C71 172, 72 194, 58 198 Z" fill="#fb923c"/>
+                    <path d="M58 198 C50 194, 51 180, 58 171 C65 180, 66 194, 58 198 Z" fill="#fde047"/>
+                </g>
+                <!-- Свечи -->
+                <rect x="26" y="70" width="7" height="18" rx="2" fill="#fef9c3"/>
+                <circle cx="29.5" cy="66" r="3.5" fill="#fde047"/>
+                <rect x="83" y="72" width="7" height="16" rx="2" fill="#fef9c3"/>
+                <circle cx="86.5" cy="68" r="3.5" fill="#fde047"/>
+                <!-- Праздничный столик -->
+                <ellipse cx="142" cy="176" rx="34" ry="10" fill="#fef08a"/>
+                <rect x="139" y="186" width="6" height="24" fill="#92400e"/>
+                <ellipse cx="142" cy="210" rx="22" ry="6" fill="#78350f"/>
+                <circle cx="132" cy="174" r="5" fill="#fb923c"/>
+                <circle cx="152" cy="174" r="4.5" fill="#ef4444"/>
+                <rect x="139" y="164" width="6" height="10" rx="2" fill="#4ade80"/>
+            </svg>
+
+            <div class="ny-tree-center" id="nyTree" aria-label="Новогодняя ёлка с украшениями">
+                <svg viewBox="0 0 360 390" width="100%" height="100%" style="overflow: visible;">
+                    <defs>
+                        <linearGradient id="pineMain" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#4ade80"/>
+                            <stop offset="50%" stop-color="#15803d"/>
+                            <stop offset="100%" stop-color="#052e16"/>
+                        </linearGradient>
+                        <linearGradient id="pineSnowCap" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#bae6fd"/>
+                        </linearGradient>
+                        <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#78350f"/>
+                            <stop offset="50%" stop-color="#92400e"/>
+                            <stop offset="100%" stop-color="#451a03"/>
+                        </linearGradient>
+                    </defs>
+
+                    <ellipse cx="180" cy="215" rx="125" ry="155" fill="rgba(253, 224, 71, 0.12)"/>
+                    <rect x="158" y="325" width="44" height="46" rx="6" fill="url(#trunkGrad)"/>
+
+                    <path d="M180 152 C160 183 132 225 54 328 C103 316 140 331 180 313 C220 331 257 316 306 328 C228 225 200 183 180 152Z" fill="url(#pineMain)" stroke="#86efac" stroke-opacity=".35" stroke-width="2"/>
+                    <path d="M180 98 C163 124 136 170 76 244 C117 236 148 252 180 239 C212 252 243 236 284 244 C224 170 197 124 180 98Z" fill="url(#pineMain)" stroke="#86efac" stroke-opacity=".4" stroke-width="2"/>
+                    <path d="M180 46 C165 69 139 112 102 162 C134 156 158 171 180 162 C202 171 226 156 258 162 C221 112 195 69 180 46Z" fill="url(#pineMain)" stroke="#86efac" stroke-opacity=".45" stroke-width="2"/>
+
+                    <path d="M180,46 L160,76 Q172,72 180,79 Q190,71 200,76 Z" fill="url(#pineSnowCap)" opacity="0.9"/>
+                    <path d="M180,98 L142,150 Q162,143 180,153 Q198,143 218,150 Z" fill="url(#pineSnowCap)" opacity="0.85"/>
+                    <path d="M180,152 L118,236 Q148,225 180,238 Q212,225 242,236 Z" fill="url(#pineSnowCap)" opacity="0.82"/>
+
+                    <path d="M135 111 C154 130 199 139 225 116" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M122 151 C151 171 207 174 239 151" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M105 185 C137 211 205 224 254 192" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M91 240 C136 266 218 272 269 241" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M76 269 C126 303 209 316 284 275" fill="none" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M135 111 C154 130 199 139 225 116 M122 151 C151 171 207 174 239 151 M105 185 C137 211 205 224 254 192 M91 240 C136 266 218 272 269 241 M76 269 C126 303 209 316 284 275" fill="none" stroke="#fff7ae" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="1 13" stroke-linecap="round"/>
+
+                    <g class="ny-light-dot" style="animation-delay:0s"><circle cx="150" cy="124" r="5" fill="#fde047"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.25s"><circle cx="180" cy="130" r="5.5" fill="#ef4444"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.5s"><circle cx="210" cy="123" r="5" fill="#38bdf8"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.15s"><circle cx="128" cy="202" r="6" fill="#4ade80"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.4s"><circle cx="162" cy="211" r="5.5" fill="#fde047"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.65s"><circle cx="198" cy="211" r="5.5" fill="#f472b6"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.9s"><circle cx="232" cy="201" r="6" fill="#38bdf8"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.2s"><circle cx="104" cy="288" r="6" fill="#fde047"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.5s"><circle cx="144" cy="299" r="6" fill="#38bdf8"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.8s"><circle cx="180" cy="303" r="6.5" fill="#ef4444"/></g>
+                    <g class="ny-light-dot" style="animation-delay:1.1s"><circle cx="216" cy="299" r="6" fill="#4ade80"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.35s"><circle cx="256" cy="287" r="6" fill="#fde047"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.1s"><circle cx="145" cy="164" r="4.5" fill="#fef08a"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.65s"><circle cx="180" cy="174" r="4.5" fill="#38bdf8"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.3s"><circle cx="216" cy="163" r="4.5" fill="#fb7185"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.8s"><circle cx="115" cy="249" r="4.5" fill="#fde047"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.25s"><circle cx="154" cy="263" r="4.5" fill="#38bdf8"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.95s"><circle cx="202" cy="265" r="4.5" fill="#4ade80"/></g>
+                    <g class="ny-light-dot" style="animation-delay:0.55s"><circle cx="244" cy="252" r="4.5" fill="#c084fc"/></g>
+
+                    <g class="ny-ornament">
+                        <line x1="142" y1="145" x2="142" y2="155" stroke="#fde68a" stroke-width="1.5"/>
+                        <circle cx="142" cy="164" r="10" fill="#ef4444"/>
+                        <circle cx="139" cy="161" r="3" fill="rgba(255,255,255,0.65)"/>
+                    </g>
+                    <g class="ny-ornament">
+                        <line x1="216" y1="145" x2="216" y2="155" stroke="#fde68a" stroke-width="1.5"/>
+                        <circle cx="216" cy="164" r="10" fill="#3b82f6"/>
+                        <circle cx="213" cy="161" r="3" fill="rgba(255,255,255,0.65)"/>
+                    </g>
+                    <g class="ny-ornament">
+                        <line x1="176" y1="172" x2="176" y2="182" stroke="#fde68a" stroke-width="1.5"/>
+                        <circle cx="176" cy="192" r="11" fill="#eab308"/>
+                        <circle cx="173" cy="188" r="3.2" fill="rgba(255,255,255,0.7)"/>
+                    </g>
+                    <g class="ny-ornament">
+                        <line x1="118" y1="234" x2="118" y2="244" stroke="#fde68a" stroke-width="1.5"/>
+                        <circle cx="118" cy="255" r="12" fill="#ec4899"/>
+                        <circle cx="114" cy="251" r="3.5" fill="rgba(255,255,255,0.65)"/>
+                    </g>
+                    <g class="ny-ornament">
+                        <line x1="242" y1="234" x2="242" y2="244" stroke="#fde68a" stroke-width="1.5"/>
+                        <circle cx="242" cy="255" r="12" fill="#22c55e"/>
+                        <circle cx="238" cy="251" r="3.5" fill="rgba(255,255,255,0.65)"/>
+                    </g>
+                    <g class="ny-ornament">
+                        <line x1="184" y1="252" x2="184" y2="262" stroke="#fde68a" stroke-width="1.5"/>
+                        <circle cx="184" cy="273" r="12" fill="#ef4444"/>
+                        <circle cx="180" cy="269" r="3.5" fill="rgba(255,255,255,0.65)"/>
+                    </g>
+                    <g class="ny-ornament">
+                        <line x1="160" y1="132" x2="160" y2="139" stroke="#fde68a" stroke-width="1.4"/>
+                        <circle cx="160" cy="146" r="8" fill="#a855f7"/>
+                        <circle cx="157" cy="143" r="2.5" fill="rgba(255,255,255,0.75)"/>
+                    </g>
+                    <g class="ny-ornament">
+                        <line x1="201" y1="135" x2="201" y2="142" stroke="#fde68a" stroke-width="1.4"/>
+                        <circle cx="201" cy="149" r="8" fill="#fb923c"/>
+                        <circle cx="198" cy="146" r="2.5" fill="rgba(255,255,255,0.75)"/>
+                    </g>
+                    <g class="ny-ornament">
+                        <line x1="146" y1="211" x2="146" y2="219" stroke="#fde68a" stroke-width="1.4"/>
+                        <circle cx="146" cy="227" r="8" fill="#38bdf8"/>
+                        <circle cx="143" cy="224" r="2.5" fill="rgba(255,255,255,0.75)"/>
+                    </g>
+                    <g class="ny-ornament">
+                        <line x1="219" y1="207" x2="219" y2="215" stroke="#fde68a" stroke-width="1.4"/>
+                        <circle cx="219" cy="223" r="8" fill="#facc15"/>
+                        <circle cx="216" cy="220" r="2.5" fill="rgba(255,255,255,0.75)"/>
+                    </g>
+                    <g class="ny-ornament">
+                        <line x1="100" y1="258" x2="100" y2="266" stroke="#fde68a" stroke-width="1.4"/>
+                        <circle cx="100" cy="274" r="8" fill="#38bdf8"/>
+                        <circle cx="97" cy="271" r="2.5" fill="rgba(255,255,255,0.75)"/>
+                    </g>
+                    <g class="ny-ornament">
+                        <line x1="261" y1="256" x2="261" y2="264" stroke="#fde68a" stroke-width="1.4"/>
+                        <circle cx="261" cy="272" r="8" fill="#a855f7"/>
+                        <circle cx="258" cy="269" r="2.5" fill="rgba(255,255,255,0.75)"/>
+                    </g>
+
+                    <g class="ny-tree-glint" transform="translate(104 173)">
+                        <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z" fill="#fff7ae"/>
+                    </g>
+                    <g class="ny-tree-glint" transform="translate(260 180)">
+                        <path d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2Z" fill="#bae6fd"/>
+                    </g>
+                    <g class="ny-tree-glint" transform="translate(121 300)">
+                        <path d="M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5Z" fill="#fef08a"/>
+                    </g>
+                    <g class="ny-tree-glint" transform="translate(240 310)">
+                        <path d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2Z" fill="#fbcfe8"/>
+                    </g>
+
+                    <g transform="translate(96, 332)">
+                        <rect x="0" y="6" width="34" height="30" rx="4" fill="#ef4444"/>
+                        <rect x="14" y="6" width="6" height="30" fill="#fde047"/>
+                        <rect x="0" y="18" width="34" height="6" fill="#fde047"/>
+                        <path d="M17 6 C11 -2, 4 0, 10 6 Z" fill="#fde047"/>
+                        <path d="M17 6 C23 -2, 30 0, 24 6 Z" fill="#fde047"/>
+                    </g>
+                    <g transform="translate(228, 334)">
+                        <rect x="0" y="6" width="36" height="28" rx="4" fill="#38bdf8"/>
+                        <rect x="15" y="6" width="6" height="28" fill="#ffffff"/>
+                        <rect x="0" y="17" width="36" height="6" fill="#ffffff"/>
+                    </g>
+                    <g transform="translate(164, 344)">
+                        <rect x="0" y="4" width="32" height="24" rx="4" fill="#a855f7"/>
+                        <rect x="13" y="4" width="6" height="24" fill="#fde047"/>
+                    </g>
+
+                    <g class="ny-tree-star">
+                        <polygon
+                            points="180,8 187,25 206,25 191,36 197,54 180,43 163,54 169,36 154,25 173,25"
+                            fill="#fde047"
+                            stroke="#fef08a"
+                            stroke-width="2"
+                        />
+                    </g>
+                </svg>
+            </div>
+
+            <div class="ny-char-spot spot-gaster" data-char="gaster"><img src="images/gaster_sprite.jpg" alt="Гастер"><span>Гастер</span></div>
+            <div class="ny-char-spot spot-kinger" data-char="kinger"><img src="images/kinger_spite.jpg" alt="Королёр"><span>Королёр</span></div>
+            <div class="ny-char-spot spot-charlie" data-char="charlie"><img src="images/charliemorningstar_spite.jpg" alt="Чарли"><span>Чарли</span></div>
+            <div class="ny-char-spot spot-caine" data-char="caine"><img src="images/caine_spite.jpg" alt="Кейн"><span>Кейн</span></div>
+            <div class="ny-char-spot spot-dave" data-char="dave"><img src="images/crazydave_sprite.jpg" alt="Безумный Дэйв"><span>Безумный Дэйв</span></div>
+            <div class="ny-char-spot spot-pomni" data-char="pomni"><img src="images/pomni_spite.jpg" alt="Помни"><span>Помни</span></div>
+            <div class="ny-char-spot spot-sans" data-char="sans"><img src="images/Sprite_Sans.jpg" alt="Санс"><span>Санс</span></div>
+            <div class="ny-char-spot spot-papyrus" data-char="papyrus"><img src="images/papyrus_spite.jpg" alt="Папирус"><span>Папирус</span></div>
+            <div class="ny-scene-toast" id="nyTagToast" role="status" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <div class="ny-bottom-drift" aria-hidden="true"></div>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const SUPPORTED_LANGS = ["ru", "kk", "cs", "en", "de", "fr", "es", "it", "pl", "nl"];
+            const STORAGE_KEY = "site_lang";
+
+            const BASE_PARAGRAPHS = {
+                ru: [
+                    "Доброго времени суток, дамы и господа!",
+                    "Заканчивается ещё один долгожданный год, и начинается следующий. Продвигаясь вперёд сквозь время, мы шли к этому дню, не покладая рук. Ведь вспомните: казалось, совсем недавно начинался 2026 год, а сегодня он уже подходит к своему завершению. Время летит быстро, словно астероиды, проносящиеся сквозь бескрайние просторы космоса.",
+                    "Тем не менее именно сегодня настало время подвести итоги. Каждый год оставляет после себя множество воспоминаний, событий, достижений и уроков. И, конечно же, хочется верить, что наш путь продолжится ещё долгие годы, месяцы и дни, а будущее откроет перед нами новые возможности.",
+                    "Правду говорят: каждый год приносит с собой как хорошие, так и плохие моменты. Но пусть всё негативное останется в прошлом, а светлые воспоминания сопровождают вас и дальше. И помните: ошибки, совершённые вами, независимо от того, когда это произошло, — всего лишь уроки, а не тяжёлая ноша, которая должна преследовать вас всю жизнь, словно тень.",
+                    "Ведь тот, кто никогда не ошибается, зачастую просто ничего не пробует. А тот, кто умеет извлекать уроки из собственных ошибок, способен преодолевать самые сложные препятствия. Секунды, минуты, часы, дни, месяцы, годы и даже века — всё это части огромного пути, который учит нас жизни.",
+                    "И вот 2026 год отработал своё время. Пусть все его неприятности, разочарования и отрицательные воспоминания останутся позади. Освободите место для новых событий, впечатлений, открытий и свершений, которые принесёт нам наступающий год.",
+                    "И теперь от всего сердца я хочу пожелать вам, чтобы 2027 год и все последующие годы вашей жизни стали лучше предыдущих!",
+                    "Какими бы ни были препятствия, у вас всё получится, если рядом есть надёжная команда. Когда люди объединены общей целью, их единство, сплочённость, трудолюбие, целеустремлённость, сила, интеллект, справедливость, упорство, порядочность, решимость и храбрость способны преодолеть практически любые трудности.",
+                    "Продолжайте познавать этот удивительный мир, учиться новому, развиваться и, несмотря на преграды, уверенно идти вперёд. Не бойтесь неизвестности, ведь именно за ней порой скрываются самые удивительные приключения!",
+                    "С новым, 2027 годом, товарищи!",
+                    "Пусть впереди вас ждут великие открытия, незабываемые приключения, искренние улыбки и исполнение самых заветных желаний."
+                ],
+                kk: [
+                    "Қайырлы күн, ханымдар мен мырзалар!",
+                    "Көптен күткен тағы бір жыл аяқталып, жаңа жыл басталғалы тұр. Біз осы күнге жету үшін уақытпен бірге алға жылжып, аянбай еңбек еттік. Естеріңізге түсіріңіздерші: 2026 жылдың басталғаны кеше ғана сияқты еді, ал бүгін ол өз мәресіне жетіп отыр. Уақыт ғарыш кеңістігінде жүйткіген астероидтардай зымырап өтеді.",
+                    "Дегенмен дәл бүгін өткен жылға қорытынды жасайтын кез келді. Әр жыл өзімен бірге көптеген естеліктерді, оқиғаларды, жетістіктер мен өмірлік сабақтарды алып келеді. Біздің жолымыз әлі талай жыл, ай мен күн жалғасады деп сенемін. Ал болашақ бізге жаңа мүмкіндіктер сыйлайды.",
+                    "Шынында да, әр жыл жақсы да, жаман да сәттерге толы болады. Бірақ барлық жағымсыз нәрсе өткен шақта қалсын, ал жарқын естеліктер сіздермен бірге болсын. Естеріңізде болсын: қашан жасалғанына қарамастан, қателіктеріңіз — өмір бойы артыңыздан қалмайтын ауыр жүк емес, тек сабақ қана.",
+                    "Өйткені ешқашан қателеспейтін адам көбіне ештеңеге талпынып көрмейді. Ал өз қателіктерінен сабақ ала білетін адам ең қиын кедергілерді де еңсере алады. Секундтар, минуттар, сағаттар, күндер, айлар, жылдар, тіпті ғасырлар — мұның барлығы бізге өмірді үйрететін ұлы жолдың бір бөлігі.",
+                    "Міне, 2026 жыл да өз міндетін атқарып, тарих қойнауына кетіп барады. Оның барлық қиындықтары, көңілсіз сәттері мен жағымсыз естеліктері артта қалсын. Алда келе жатқан жыл әкелетін жаңа оқиғаларға, әсерлерге, жаңалықтар мен жетістіктерге орын босатайық.",
+                    "Енді мен сіздерге шын жүректен 2027 жыл және одан кейінгі барлық жылдарыңыз бұрынғыдан да жақсы болсын деп тілеймін!",
+                    "Қандай кедергілер кездессе де, жаныңызда сенімді команда болса, бәрін еңсере аласыз. Ортақ мақсатқа біріккен адамдардың ынтымағы, ауызбіршілігі, еңбекқорлығы, табандылығы, күші, ақыл-парасаты, әділдігі, қайсарлығы, адалдығы, батылдығы мен жігері кез келген қиындықты жеңуге көмектеседі.",
+                    "Осы ғажайып әлемді танып-білуді, жаңа нәрселерді үйренуді, дамуды жалғастырыңыздар. Қандай кедергі кездессе де, алға сенімді қадам басыңыздар. Белгісіздіктен қорықпаңыздар, өйткені оның ар жағында кейде ең керемет оқиғалар жасырынып жатады!",
+                    "Жаңа 2027 жыл құтты болсын, достар!",
+                    "Алда сіздерді ұлы жаңалықтар, ұмытылмас оқиғалар, шынайы қуаныш пен ең асыл армандарыңыздың орындалуы күтіп тұрсын."
+                ],
+                cs: [
+                    "Dobrý den, dámy a pánové!",
+                    "Další dlouho očekávaný rok končí a začíná nový. Celou dobu jsme kráčeli vpřed, překonávali překážky a usilovně pracovali, abychom se dostali až k tomuto okamžiku. Vzpomeňte si: zdá se, jako by rok 2026 začal teprve včera, a dnes už se pomalu chýlí ke konci. Čas letí rychle jako asteroidy prolétající nekonečným vesmírem.",
+                    "Právě dnes však nastal čas ohlédnout se zpět a zhodnotit uplynulý rok. Každý rok nám přináší spoustu vzpomínek, událostí, úspěchů a životních lekcí. Věřím, že naše cesta bude pokračovat ještě mnoho dalších let, měsíců a dní a že nám budoucnost otevře nové možnosti.",
+                    "Říká se, že každý rok přináší dobré i špatné okamžiky. Ať tedy všechno negativní zůstane v minulosti a krásné vzpomínky vás provázejí i nadále. Pamatujte, že chyby, kterých jste se dopustili, bez ohledu na to, kdy se staly, jsou pouze lekcemi, nikoli těžkým břemenem, které by vás mělo pronásledovat celý život jako stín.",
+                    "Člověk, který nikdy nedělá chyby, se často ani o nic nepokusí. Ten, kdo se však dokáže poučit z vlastních chyb, může překonat i ty nejtěžší překážky. Sekundy, minuty, hodiny, dny, měsíce, roky a dokonce i staletí — to všechno jsou části dlouhé cesty, která nás učí žít.",
+                    "A tak rok 2026 splnil svou úlohu a odchází do historie. Ať všechny jeho nepříjemnosti, zklamání a negativní vzpomínky zůstanou za námi. Udělejme místo novým událostem, zážitkům, objevům a úspěchům, které nám přinese nadcházející rok.",
+                    "A nyní vám z celého srdce přeji, aby byl rok 2027 a všechny následující roky vašeho života lepší než ty předchozí!",
+                    "Ať už vám osud postaví do cesty jakékoli překážky, dokážete je překonat, pokud budete mít po svém boku spolehlivý tým. Jednota, soudržnost, pracovitost, cílevědomost, síla, inteligence, spravedlnost, vytrvalost, čestnost, odhodlání a odvaha dokážou společně překonat téměř každou překážku.",
+                    "Pokračujte v poznávání tohoto úžasného světa, učte se novým věcem, rozvíjejte se a navzdory překážkám kráčejte sebevědomě vpřed. Nebojte se neznáma, protože právě za ním se někdy skrývají ta nejúžasnější dobrodružství!",
+                    "Šťastný nový rok 2027, přátelé!",
+                    "Ať vás čekají velké objevy, nezapomenutelná dobrodružství, upřímné úsměvy a splnění těch nejkrásnějších přání."
+                ],
+                en: [
+                    "Good day, ladies and gentlemen!",
+                    "Another long-awaited year is coming to an end, and a new one is about to begin. We have continued moving forward through time, working hard and overcoming challenges to reach this very day. Just think about it: it feels as though 2026 only began yesterday, yet today it is already drawing to a close. Time flies as swiftly as asteroids racing through the endless depths of space.",
+                    "Nevertheless, today is the time to look back and reflect on everything we have experienced. Every year brings countless memories, events, achievements, and valuable life lessons. I hope our journey will continue for many more years, months, and days, and that the future will open the door to new opportunities.",
+                    "It is true that every year brings both good and bad moments. But let everything negative remain in the past, while the wonderful memories stay with you. Remember: the mistakes you have made, no matter when they happened, are simply lessons to learn from, not a heavy burden that should follow you throughout your life like a shadow.",
+                    "After all, those who never make mistakes often never try anything at all. But those who learn from their mistakes can overcome even the greatest obstacles. Seconds, minutes, hours, days, months, years, and even centuries — all of them are parts of a tremendous journey that teaches us how to live.",
+                    "And now, 2026 has completed its course and is becoming a part of history. Let all its troubles, disappointments, and unpleasant memories remain behind us. Let us make room for the new events, experiences, discoveries, and achievements that the coming year will bring.",
+                    "And now, from the bottom of my heart, I wish you a wonderful 2027 and hope that every year that follows will be better than the last!",
+                    "Whatever obstacles you may encounter, you can overcome them if you have a reliable team by your side. Unity, solidarity, hard work, determination, strength, intelligence, justice, perseverance, integrity, courage, and resolve can help you overcome almost any challenge.",
+                    "Keep exploring this amazing world, learning new things, growing, and moving confidently forward despite every obstacle. Do not be afraid of the unknown, because sometimes the greatest adventures are waiting just beyond it!",
+                    "Happy New Year 2027, comrades!",
+                    "May the year ahead bring you great discoveries, unforgettable adventures, genuine smiles, and the fulfillment of your dearest dreams."
+                ],
+                de: [
+                    "Guten Tag, meine Damen und Herren!",
+                    "Ein weiteres lang ersehntes Jahr geht zu Ende und ein neues beginnt. Wir haben uns durch die Zeit vorwärts bewegt, unermüdlich gearbeitet und Hindernisse überwunden, um diesen Tag zu erreichen. Denken Sie einmal daran: Es scheint, als hätte das Jahr 2026 gerade erst begonnen, und heute neigt es sich bereits seinem Ende zu. Die Zeit vergeht so schnell wie Asteroiden, die durch die unendlichen Weiten des Weltalls rasen.",
+                    "Dennoch ist heute der richtige Zeitpunkt, um zurückzublicken und Bilanz zu ziehen. Jedes Jahr bringt zahlreiche Erinnerungen, Ereignisse, Erfolge und wertvolle Lebenserfahrungen mit sich. Ich hoffe, dass unsere Reise noch viele weitere Jahre, Monate und Tage andauern wird und dass die Zukunft uns neue Möglichkeiten eröffnet.",
+                    "Es stimmt: Jedes Jahr bringt sowohl schöne als auch schwierige Momente mit sich. Doch alles Negative soll in der Vergangenheit bleiben, während die schönen Erinnerungen euch weiterhin begleiten. Denkt daran: Fehler, die ihr gemacht habt, ganz gleich, wann sie geschehen sind, sind lediglich Lektionen und keine schwere Last, die euch wie ein Schatten euer ganzes Leben lang verfolgen sollte.",
+                    "Denn wer niemals Fehler macht, versucht oft auch gar nichts. Wer jedoch aus seinen Fehlern lernt, kann selbst die schwierigsten Hindernisse überwinden. Sekunden, Minuten, Stunden, Tage, Monate, Jahre und sogar Jahrhunderte – all das sind Teile eines gewaltigen Weges, der uns das Leben lehrt.",
+                    "Und nun hat das Jahr 2026 seine Aufgabe erfüllt und wird Teil der Geschichte. Mögen all seine Schwierigkeiten, Enttäuschungen und negativen Erinnerungen hinter uns bleiben. Schaffen wir Platz für neue Ereignisse, Erlebnisse, Entdeckungen und Erfolge, die das kommende Jahr mit sich bringen wird.",
+                    "Und nun wünsche ich euch von ganzem Herzen, dass das Jahr 2027 und alle darauffolgenden Jahre eures Lebens besser werden als die vergangenen!",
+                    "Ganz gleich, welche Hindernisse euch begegnen: Mit einem zuverlässigen Team an eurer Seite könnt ihr alles schaffen. Zusammenhalt, Gemeinschaft, Fleiß, Zielstrebigkeit, Stärke, Intelligenz, Gerechtigkeit, Ausdauer, Ehrlichkeit, Entschlossenheit und Mut können gemeinsam nahezu jede Herausforderung überwinden.",
+                    "Erkundet weiterhin diese erstaunliche Welt, lernt Neues, entwickelt euch weiter und geht trotz aller Hindernisse selbstbewusst voran. Fürchtet euch nicht vor dem Unbekannten, denn manchmal verbergen sich gerade dahinter die wunderbarsten Abenteuer!",
+                    "Frohes neues Jahr 2027, Kameraden!",
+                    "Mögen euch große Entdeckungen, unvergessliche Abenteuer, aufrichtige Freude und die Erfüllung eurer sehnlichsten Wünsche erwarten."
+                ],
+                fr: [
+                    "Bonjour à toutes et à tous, mesdames et messieurs !",
+                    "Une nouvelle année tant attendue touche à sa fin, et une autre s'apprête à commencer. Nous avons avancé à travers le temps, sans relâche, en travaillant dur et en surmontant les obstacles pour arriver jusqu'à ce jour. Souvenez-vous : on pourrait croire que l'année 2026 a commencé hier, et pourtant, elle arrive déjà à son terme. Le temps file aussi vite que des astéroïdes traversant les immensités de l'espace.",
+                    "Cependant, aujourd'hui est le moment de regarder en arrière et de faire le bilan de cette année. Chaque année nous apporte de nombreux souvenirs, des événements, des réussites et de précieuses leçons de vie. J'espère que notre chemin continuera encore pendant de longues années, de nombreux mois et de nombreux jours, et que l'avenir nous ouvrira de nouvelles possibilités.",
+                    "Il est vrai que chaque année apporte son lot de bons et de mauvais moments. Mais que tout ce qui est négatif reste dans le passé, tandis que les beaux souvenirs continuent de vous accompagner. N'oubliez pas que les erreurs que vous avez commises, peu importe le moment où elles se sont produites, ne sont que des leçons et non un lourd fardeau destiné à vous poursuivre toute votre vie comme une ombre.",
+                    "Car celui qui ne fait jamais d'erreurs ne tente souvent rien du tout. En revanche, celui qui sait apprendre de ses erreurs est capable de surmonter même les obstacles les plus difficiles. Les secondes, les minutes, les heures, les jours, les mois, les années et même les siècles : toutes ces périodes font partie d'un immense voyage qui nous apprend à vivre.",
+                    "Et voilà que l'année 2026 a accompli sa mission et rejoint désormais l'histoire. Que ses difficultés, ses déceptions et ses souvenirs négatifs restent derrière nous. Faisons place aux nouveaux événements, aux nouvelles expériences, aux découvertes et aux réussites que nous apportera la nouvelle année.",
+                    "Et maintenant, je souhaite de tout cœur que l'année 2027 et toutes celles qui suivront soient meilleures que les précédentes !",
+                    "Quels que soient les obstacles qui se dresseront sur votre chemin, vous pourrez les surmonter si vous êtes entourés d'une équipe de confiance. L'unité, la solidarité, le travail, la détermination, la force, l'intelligence, la justice, la persévérance, l'honnêteté et le courage permettent de venir à bout de presque toutes les difficultés.",
+                    "Continuez à découvrir ce monde extraordinaire, à apprendre de nouvelles choses, à vous développer et à avancer avec confiance malgré les obstacles. N'ayez pas peur de l'inconnu, car c'est parfois derrière lui que se cachent les aventures les plus merveilleuses !",
+                    "Bonne année 2027, camarades !",
+                    "Que cette nouvelle année vous apporte de grandes découvertes, des aventures inoubliables, des sourires sincères et la réalisation de vos rêves les plus chers."
+                ],
+                es: [
+                    "¡Muy buenos días, damas y caballeros!",
+                    "Otro año tan esperado está llegando a su fin y uno nuevo está a punto de comenzar. Hemos seguido avanzando a través del tiempo, trabajando incansablemente y superando obstáculos para llegar hasta este día. Recordadlo: parece que fue ayer cuando comenzó el año 2026 y, sin embargo, hoy ya está llegando a su final. El tiempo vuela tan rápido como los asteroides que atraviesan la inmensidad del espacio.",
+                    "No obstante, hoy ha llegado el momento de mirar atrás y hacer balance de todo lo vivido. Cada año nos deja numerosos recuerdos, acontecimientos, logros y valiosas lecciones de vida. Espero que nuestro camino continúe durante muchos años, meses y días más, y que el futuro nos abra las puertas a nuevas oportunidades.",
+                    "Es cierto que cada año trae consigo momentos buenos y malos. Pero que todo lo negativo permanezca en el pasado y que los recuerdos felices os acompañen siempre. Recordad que los errores que habéis cometido, sin importar cuándo ocurrieron, son simplemente lecciones que aprender y no una pesada carga que deba perseguiros durante toda la vida como una sombra.",
+                    "Porque quien nunca comete errores muchas veces tampoco se atreve a intentar nada. En cambio, quien aprende de sus propios errores es capaz de superar incluso los obstáculos más difíciles. Segundos, minutos, horas, días, meses, años e incluso siglos: todos forman parte de un enorme camino que nos enseña a vivir.",
+                    "Y así, el año 2026 ha cumplido su ciclo y pasa a formar parte de la historia. Que todas sus dificultades, decepciones y experiencias negativas queden atrás. Hagamos espacio para los nuevos acontecimientos, experiencias, descubrimientos y logros que nos traerá el año que comienza.",
+                    "Y ahora, de todo corazón, deseo que el año 2027 y todos los años que vengan después sean mejores que los anteriores.",
+                    "Sean cuales sean los obstáculos que encontréis en vuestro camino, podréis superarlos si contáis con un equipo de confianza a vuestro lado. La unión, la solidaridad, el esfuerzo, la determinación, la fuerza, la inteligencia, la justicia, la perseverancia, la honestidad y la valentía pueden ayudaros a superar prácticamente cualquier dificultad.",
+                    "Seguid descubriendo este mundo maravilloso, aprendiendo cosas nuevas, creciendo y avanzando con confianza a pesar de los obstáculos. No tengáis miedo a lo desconocido, porque a veces las aventuras más extraordinarias se esconden precisamente detrás de ello.",
+                    "¡Feliz Año Nuevo 2027, compañeros!",
+                    "Que os esperen grandes descubrimientos, aventuras inolvidables, sonrisas sinceras y el cumplimiento de vuestros sueños más queridos."
+                ],
+                it: [
+                    "Buongiorno, signore e signori!",
+                    "Un altro anno tanto atteso sta per concludersi e un nuovo anno è pronto a iniziare. Abbiamo continuato ad andare avanti attraverso il tempo, lavorando instancabilmente e superando ostacoli per arrivare fino a questo giorno. Pensateci: sembra che il 2026 sia iniziato soltanto ieri, e invece oggi sta già giungendo al termine. Il tempo vola veloce come gli asteroidi che attraversano gli sconfinati spazi del cosmo.",
+                    "Tuttavia, proprio oggi è arrivato il momento di guardarci indietro e fare un bilancio dell'anno trascorso. Ogni anno porta con sé innumerevoli ricordi, avvenimenti, successi e preziose lezioni di vita. Spero che il nostro cammino continui ancora per molti anni, mesi e giorni e che il futuro ci apra nuove possibilità.",
+                    "È vero, ogni anno porta con sé momenti belli e momenti difficili. Ma lasciamo che tutto ciò che è negativo rimanga nel passato, mentre i ricordi più belli continuino ad accompagnarvi. Ricordate: gli errori che avete commesso, indipendentemente da quando siano accaduti, sono soltanto lezioni da cui imparare e non un pesante fardello destinato a perseguitarvi per tutta la vita come un'ombra.",
+                    "Dopotutto, chi non commette mai errori spesso non prova nemmeno a fare qualcosa. Chi invece sa imparare dai propri errori può superare persino gli ostacoli più difficili. Secondi, minuti, ore, giorni, mesi, anni e persino secoli: sono tutti frammenti di un enorme viaggio che ci insegna a vivere.",
+                    "E così il 2026 ha completato il suo percorso ed entra a far parte della storia. Che tutte le sue difficoltà, delusioni e memorie negative rimangano alle nostre spalle. Facciamo spazio ai nuovi eventi, alle esperienze, alle scoperte e ai successi che il nuovo anno porterà con sé.",
+                    "E ora, con tutto il cuore, vi auguro che il 2027 e tutti gli anni a venire siano migliori di quelli passati!",
+                    "Qualunque ostacolo incontriate lungo il cammino, potrete superarlo se avrete al vostro fianco una squadra affidabile. Unità, solidarietà, impegno, determinazione, forza, intelligenza, giustizia, perseveranza, onestà, risolutezza e coraggio possono aiutarvi a superare praticamente qualsiasi difficoltà.",
+                    "Continuate a esplorare questo mondo meraviglioso, a imparare cose nuove, a crescere e ad andare avanti con fiducia nonostante gli ostacoli. Non abbiate paura dell'ignoto, perché a volte è proprio lì che si nascondono le avventure più straordinarie!",
+                    "Buon anno 2027, compagni!",
+                    "Che vi attendano grandi scoperte, avventure indimenticabili, sorrisi sinceri e la realizzazione dei vostri sogni più cari."
+                ],
+                pl: [
+                    "Dzień dobry, szanowni państwo!",
+                    "Kolejny długo wyczekiwany rok dobiega końca i zaczyna się następny. Idąc naprzód przez czas, nieustannie pracowaliśmy i pokonywaliśmy trudności, aby dotrzeć do tego dnia. Przypomnijmy sobie: wydaje się, że rok 2026 zaczął się dopiero wczoraj, a dziś już zmierza ku końcowi. Czas biegnie szybko niczym asteroidy mknące przez bezkres kosmosu.",
+                    "A jednak właśnie dziś nadszedł czas na podsumowania. Każdy rok zostawia po sobie mnóstwo wspomnień, wydarzeń, osiągnięć i życiowych lekcji. Wierzę, że nasza droga będzie trwała jeszcze przez wiele lat, miesięcy i dni, a przyszłość otworzy przed nami nowe możliwości.",
+                    "Prawdą jest, że każdy rok przynosi zarówno dobre, jak i trudne chwile. Niech jednak wszystko, co złe, zostanie w przeszłości, a piękne wspomnienia towarzyszą wam dalej. Pamiętajcie: popełnione błędy, niezależnie od tego, kiedy się zdarzyły, są tylko lekcjami, a nie ciężarem, który ma ścigać was przez całe życie jak cień.",
+                    "Przecież ten, kto nigdy nie popełnia błędów, często po prostu niczego nie próbuje. A ten, kto potrafi wyciągać wnioski ze swoich błędów, jest w stanie pokonać najtrudniejsze przeszkody. Sekundy, minuty, godziny, dni, miesiące, lata, a nawet stulecia — to wszystko części wielkiej drogi, która uczy nas życia.",
+                    "I oto rok 2026 wypełnił swój czas i przechodzi do historii. Niech wszystkie jego kłopoty, rozczarowania i przykre wspomnienia zostaną za nami. Zróbmy miejsce na nowe wydarzenia, wrażenia, odkrycia i sukcesy, które przyniesie nadchodzący rok.",
+                    "I teraz z całego serca życzę wam, aby rok 2027 i wszystkie kolejne lata waszego życia były lepsze od poprzednich!",
+                    "Jakiekolwiek przeszkody napotkacie, uda wam się je pokonać, jeśli obok jest zaufany zespół. Gdy ludzi łączy wspólny cel, ich jedność, solidarność, pracowitość, determinacja, siła, rozum, sprawiedliwość, wytrwałość, uczciwość i odwaga potrafią przezwyciężyć niemal każdą trudność.",
+                    "Kontynuujcie poznawanie tego niezwykłego świata, uczcie się nowego, rozwijajcie i mimo przeszkód śmiało idźcie naprzód. Nie bójcie się nieznanego, bo właśnie za nim czasem kryją się najbardziej niesamowite przygody!",
+                    "Szczęśliwego Nowego Roku 2027, towarzysze!",
+                    "Niech przed wami czekają wielkie odkrycia, niezapomniane przygody, szczere uśmiechy i spełnienie najskrytszych marzeń."
+                ],
+                nl: [
+                    "Goedendag, dames en heren!",
+                    "Weer een langverwacht jaar loopt ten einde en een nieuw jaar begint. Al bewegend door de tijd hebben we hard gewerkt en obstakels overwonnen om deze dag te bereiken. Denk eens terug: het lijkt alsof 2026 gisteren pas begon, en vandaag loopt het alweer op zijn eind. De tijd vliegt voorbij als asteroïden door de eindeloze ruimte.",
+                    "Toch is het vandaag tijd om de balans op te maken. Elk jaar laat talloze herinneringen, gebeurtenissen, prestaties en levenslessen achter. Ik hoop dat onze weg nog vele jaren, maanden en dagen doorgaat en dat de toekomst nieuwe kansen voor ons opent.",
+                    "Het is waar: elk jaar brengt zowel mooie als moeilijke momenten. Laat alles wat negatief is in het verleden blijven en laat fijne herinneringen met u meegaan. Vergeet niet: gemaakte fouten, wanneer ze ook zijn gebeurd, zijn slechts lessen en geen zware last die u uw hele leven als een schaduw achtervolgt.",
+                    "Wie nooit fouten maakt, probeert vaak gewoon niets. Maar wie leert van zijn fouten, kan de moeilijkste obstakels overwinnen. Seconden, minuten, uren, dagen, maanden, jaren en zelfs eeuwen — het zijn allemaal delen van een grote reis die ons leert leven.",
+                    "En nu heeft 2026 zijn tijd gehad en wordt het geschiedenis. Laat alle tegenslagen, teleurstellingen en nare herinneringen achter ons. Maak ruimte voor nieuwe gebeurtenissen, ervaringen, ontdekkingen en successen die het nieuwe jaar brengt.",
+                    "En nu wens ik u van harte dat 2027 en alle volgende jaren van uw leven beter worden dan de voorgaande!",
+                    "Welke obstakels er ook komen, u slaagt als er een hecht team naast u staat. Eenheid, saamhorigheid, hard werken, vastberadenheid, kracht, verstand, rechtvaardigheid, volharding, eerlijkheid en moed overwinnen bijna elke uitdaging.",
+                    "Blijf deze wonderlijke wereld ontdekken, nieuwe dingen leren, groeien en ondanks obstakels vol vertrouwen vooruitgaan. Wees niet bang voor het onbekende, want juist daarachter schuilen soms de mooiste avonturen!",
+                    "Gelukkig nieuwjaar 2027, kameraden!",
+                    "Mogen er grote ontdekkingen, onvergetelijke avonturen, oprechte glimlachen en het vervullen van uw liefste wensen op u wachten."
+                ]
+            };
+
+            const ANCIENT_GREEK_EASTER_EGG = {
+                title: "Χαιρετισμὸς περὶ τοῦ Νέου Ἔτους — 2027 · Ἀρχαία Ἑλληνική",
+                paragraphs: [
+                    "Χαίρετε, ὦ κυρίαι καὶ κύριοι!",
+                    "Ἄλλο ἓν πολυπόθητον ἔτος τελευτᾷ, καὶ ἕτερον μέλλει ἄρχεσθαι. Προϊόντες διὰ τοῦ χρόνου, ἐπορευόμεθα πρὸς τὴν ἡμέραν ταύτην, οὐκ ἀργοῦντες, ἀλλὰ μετὰ πόνου καὶ σπουδῆς ἐργαζόμενοι. Ἀναμνήσθητε γάρ· ἔδοξεν ἂν ὡς χθὲς ἤρξατο τὸ ἔτος δύο χιλιάδες καὶ εἴκοσι ἕξ, καὶ ἤδη σήμερον πρὸς τὸ τέλος αὐτοῦ βαίνει. Ὁ χρόνος ταχέως φέρεται, ὥσπερ οἱ ἀστέρες οἱ περιπλανώμενοι διὰ τῶν ἀπείρων τοῦ κόσμου χώρων.",
+                    "Ὅμως, ἐν τῇδε τῇ ἡμέρᾳ καιρὸς ἐστὶν ἀναλογίσασθαι τὰ πεπραγμένα καὶ τὸν παρελθόντα χρόνον ἀποτιμῆσαι. Ἕκαστον ἔτος μεθ᾽ ἑαυτοῦ φέρει πολλὰς μνήμας, πράξεις, κατορθώματα καὶ μαθήματα τοῦ βίου. Ἐλπίζω δὲ ὅτι ἡ ὁδὸς ἡμῶν ἔτι πολλὰ ἔτη, μῆνας καὶ ἡμέρας συνεχισθήσεται, καὶ τὸ μέλλον νέας ἡμῖν δυνατότητας ἀνοίξει.",
+                    "Ἀληθὲς γάρ ἐστιν ὅτι πᾶν ἔτος καὶ ἀγαθὰ καὶ κακὰ συμβάντα φέρει. Ἀλλὰ τὰ μὲν λυπηρὰ πάντα ἐν τῷ παρελθόντι μενέτω, τὰ δὲ καλὰ μνημόσυνα μεθ᾽ ὑμῶν ἔστωσαν. Μνημονεύετε δὲ ὅτι τὰ ὑφ᾽ ὑμῶν ἡμαρτημένα, ὁπότε ἂν γένηται, μαθήματά ἐστι μόνον, οὐ βαρὺ φορτίον ὃ χρὴ διὰ παντὸς τοῦ βίου ὑμᾶς ὥσπερ σκιὰν διώκειν.",
+                    "Ὁ γὰρ μηδέποτε ἁμαρτάνων πολλάκις οὐδὲν ἐπιχειρεῖ. Ὁ δὲ ἐκ τῶν ἑαυτοῦ ἁμαρτημάτων μανθάνων καὶ τὰ χαλεπώτατα κωλύματα δύναται νικᾶν. Αἱ δευτερόλεπτοι, αἱ λεπτοί, αἱ ὧραι, αἱ ἡμέραι, οἱ μῆνες, τὰ ἔτη καὶ αἰῶνες αὐτοί — πάντα ταῦτα μόριά ἐστι μεγάλης ὁδοῦ, ἥτις ἡμᾶς διδάσκει ζῆν.",
+                    "Καὶ νῦν τὸ ἔτος δύο χιλιάδες καὶ εἴκοσι ἕξ τὸν ἑαυτοῦ κύκλον ἐπλήρωσε καὶ εἰς τὴν ἱστορίαν χωρεῖ. Πάντα τὰ δυσχερῆ, τὰς ἀπογοητεύσεις καὶ τὰς λυπηρὰς μνήμας αὐτοῦ ὀπίσω ἡμῶν καταλειπέτωμεν. Χῶρον δὲ ποιήσωμεν τοῖς νέοις συμβάνσι, ταῖς ἐμπειρίαις, ταῖς εὑρέσεσι καὶ τοῖς κατορθώμασιν, ἃ τὸ μέλλον ἔτος ἡμῖν οἴσει.",
+                    "Καὶ νῦν ἐκ πάσης καρδίας εὔχομαι ὑμῖν τὸ ἔτος δύο χιλιάδες καὶ εἴκοσι ἑπτὰ καὶ πάντα τὰ ἐφεξῆς ἔτη τοῦ βίου ὑμῶν κρείττω γενέσθαι τῶν προτέρων!",
+                    "Ὁποῖα ἂν ᾖ τὰ κωλύματα ἃ ἐν τῇ ὁδῷ ὑμῶν ἀπαντήσετε, πάντα νικήσετε, ἐὰν πιστὴν ὁμάδα παρ᾽ ὑμῖν ἔχητε. Ὁμόνοια, σύμπνοια, φιλεργία, προθυμία, ἰσχύς, νοῦς, δικαιοσύνη, καρτερία, εὐσέβεια, ἀπόφασις καὶ ἀνδρεία δύνανται σχεδὸν πάντα τὰ χαλεπὰ νικᾶν.",
+                    "Συνεχίζετε οὖν τὸν θαυμαστὸν τοῦτον κόσμον γιγνώσκειν, καινὰ μανθάνειν, αὐξάνεσθαι καὶ παρὰ τὰ κωλύματα θαρραλέως προϊέναι. Μὴ φοβεῖσθε τὸ ἄγνωστον· πολλάκις γὰρ ὄπισθεν αὐτοῦ τὰ θαυμασιώτατα ἐπιτηδεύματα καὶ αἱ περιπέτειαι κρύπτονται!",
+                    "Εὐτυχὲς τὸ νέον ἔτος δύο χιλιάδες καὶ εἴκοσι ἑπτά, ὦ ἑταῖροι!",
+                    "Μεγάλα εὑρήματα, ἀλησμόνητοι περιπέτειαι, εἰλικρινεῖς μειδιάσεις καὶ ἡ τῶν ποθεινοτάτων ὑμῶν ἐπιθυμιῶν πλήρωσις ὑμᾶς ἐν τῷ μέλλοντι ἀναμενέτωσαν."
+                ],
+                peace: "Εἴη ὁ οὐρανὸς ὁ ὑπὲρ τῶν κεφαλῶν ὑμῶν εἰρηνικός!"
+            };
+
+            const I18N = {
+                ru: {
+                    backBtn: "← На главную",
+                    toggleLightsBtn: "💡 Гирлянда на ёлке",
+                    blizzardBtn: "🌨️ Метель и вьюга",
+                    sparklerBtn: "✨ Бенгальские огни",
+                    crackerBtn: "🎉 Хлопушка и серпантин",
+                    fireworkBtn: "🎆 Фейерверк",
+                    clockLabel: "🕛 Полночь:",
+                    chimesBtn: "🔔 Бой курантов",
+                    wishPlaceholder: "Загадай желание под бой курантов...",
+                    wishSubmit: "⭐ Загадать желание",
+                    wishNamed: (w) => `🌠 Загадано желание: «${w}» — звёзды и бой курантов приняли его на 2027 год!`,
+                    wishSecret: "🌠 Загадано тайное новогоднее желание — пусть оно обязательно исполнится в 2027 году!",
+                    badgeTL: "🎅 <strong>Дед Мороз</strong> и 👸 <strong>Снегурочка</strong><br>🦌 <strong>Санта-Клаус</strong> и <strong>олени</strong> в небе<br>⛄ <strong>Снеговик</strong> у сугробов и инея",
+                    badgeTR: "🔥 <strong>Камин</strong>, 🕯️ <strong>свечи</strong> и 🧣 <strong>плед</strong><br>🧶 <strong>Свитер</strong>, 🧢 <strong>шапка</strong>, 🧤 <strong>варежки</strong>, 🥾 <strong>валенки</strong><br>❄️ <strong>Мороз</strong>, 🧊 <strong>сосульки</strong> и <strong>гололёд</strong>",
+                    badgeBL: "🛷 <strong>Санки</strong>, 🛸 <strong>ледянка</strong> и 🍩 <strong>ватрушка (тюбинг)</strong><br>⛸️ <strong>Каток</strong>, 🎿 <strong>лыжи</strong>, 🏂 <strong>сноуборд</strong> и ⚪ <strong>снежки</strong>",
+                    badgeBR: "🥗 <strong>Оливье</strong>, 🐟 <strong>селёдка под шубой</strong>, 🍊 <strong>мандарины</strong><br>🍪 <strong>Имбирные пряники</strong>, 🍷 <strong>глинтвейн</strong>, ☕ <strong>какао</strong> и <strong>корица</strong><br>🥂 <strong>Шампанское</strong> • 🎄 <strong>Рождество</strong> • ✨ <strong>Святки</strong> • 🎊 <strong>Старый Новый год</strong>",
+                    title: "🌌 Новогоднее поздравление — 2027 год",
+                    peace: "Да будет над вашей головой мирное небо!",
+                    chars: { gaster: "Гастер", kinger: "Королёр", charlie: "Чарли", caine: "Кейн", dave: "Безумный Дэйв", pomni: "Помни", sans: "Санс", papyrus: "Папирус" },
+                    speeches: {
+                        gaster: "❄︎ ❄︎ ❄︎ С 2027 годом сквозь звёздный свет и время.",
+                        kinger: "Ой, а... с Новым 2027 годом! Огонёк такой тёплый!",
+                        charlie: "С Новым 2027 годом! Пусть сбудутся самые светлые мечты!",
+                        caine: "Добро пожаловать в самый яркий 2027 год на свете!",
+                        dave: "Вэбби вабо! С 2027-м, крепко держи кастрюлю!",
+                        pomni: "С Новым 2027 годом... пусть всё пройдёт спокойно и весело!",
+                        sans: "с 2027-м, чувак. не забудь как следует отдохнуть.",
+                        papyrus: "НЯ! ВЕЛИКИЙ ПАПИРУС ПОЗДРАВЛЯЕТ С НОВЫМ 2027 ГОДОМ!"
+                    },
+                    categories: [
+                        { title: "🎄 Ёлка, звёзды и украшения", items: [
+                            { icon: "🎄", name: "Ёлка", msg: "Пушистая лесная ёлка сияет в центре зала!", action: "lights" },
+                            { icon: "⭐", name: "Звезда", msg: "Яркая звезда венчает макушку праздничной ёлки!", action: "sparkler" },
+                            { icon: "💡", name: "Гирлянда", msg: "Разноцветная гирлянда переливается огнями!", action: "lights" },
+                            { icon: "🪩", name: "Ёлочные игрушки", msg: "Нарядные ёлочные игрушки блестят на ветках!", action: "sparkler" },
+                            { icon: "✨", name: "Мишура", msg: "Сверкающая мишура украшает каждую ветвь!", action: "sparkler" },
+                            { icon: "🎊", name: "Серпантин", msg: "Цветной серпантин кружится в воздухе!", action: "cracker" },
+                            { icon: "🌲", name: "Хвоя", msg: "Свежий аромат зимней хвои наполняет праздник!", action: "frost" },
+                            { icon: "🎁", name: "Подарки", msg: "Под ёлкой ждут красивые новогодние подарки!", action: "firework" }
+                        ]},
+                        { title: "🎅 Герои и зимние праздники", items: [
+                            { icon: "🎅", name: "Дед Мороз", msg: "Дед Мороз поздравляет всех с наступающим 2027 годом!", action: "frost" },
+                            { icon: "👸", name: "Снегурочка", msg: "Снегурочка приглашает в весёлый хоровод!", action: "sparkler" },
+                            { icon: "🧑‍🎄", name: "Санта-Клаус", msg: "Санта-Клаус летит над ночным городом!", action: "firework" },
+                            { icon: "🦌", name: "Олени", msg: "Северные олени мчат упряжку по звёздному небу!", action: "sparkler" },
+                            { icon: "⛄", name: "Снеговик", msg: "Весёлый снеговик встречает гостей в сугробах!", action: "blizzard" },
+                            { icon: "🕯️", name: "Рождество", msg: "Светлый праздник Рождества приносит тепло и мир!", action: "sparkler" },
+                            { icon: "🌟", name: "Святки", msg: "Волшебные святочные дни полны чудес и колядок!", action: "sparkler" },
+                            { icon: "🥂", name: "Старый Новый год", msg: "Отмечаем уютный и душевный Старый Новый год!", action: "firework" },
+                            { icon: "🎒", name: "Каникулы", msg: "Зимние каникулы — время отдыха и радости!", action: "cracker" }
+                        ]},
+                        { title: "❄️ Зима, снег и мороз", items: [
+                            { icon: "❄️", name: "Снег", msg: "Пушистый белый снег падает без остановки!", action: "blizzard" },
+                            { icon: "🌨️", name: "Снежинка", msg: "Каждая снежинка кружится в зимнем танце!", action: "blizzard" },
+                            { icon: "🥶", name: "Мороз", msg: "Бодрящий мороз рисует ледяные узоры!", action: "frost" },
+                            { icon: "🏔️", name: "Сугробы", msg: "Мягкие глубокие сугробы укрыли землю!", action: "blizzard" },
+                            { icon: "🧊", name: "Сосульки", msg: "Хрустальные сосульки поблёскивают на морозе!", action: "frost" },
+                            { icon: "🌿", name: "Иней", msg: "Серебристый иней покрыл ветки деревьев!", action: "frost" },
+                            { icon: "🌬️", name: "Метель", msg: "Закружила снежная метель!", action: "blizzard" },
+                            { icon: "🌪️", name: "Вьюга", msg: "За окном шумит настоящая зимняя вьюга!", action: "blizzard" },
+                            { icon: "⚠️", name: "Гололёд", msg: "Осторожно, скользкий гололёд — берегите равновесие!", action: "frost" }
+                        ]},
+                        { title: "🛷 Каток, горка и спорт", items: [
+                            { icon: "🛷", name: "Санки", msg: "Быстрый спуск с горки на деревянных санках!", action: "blizzard" },
+                            { icon: "🛸", name: "Ледянка", msg: "Скоростное катание на ледянке!", action: "blizzard" },
+                            { icon: "🍩", name: "Ватрушка (тюбинг)", msg: "Весёлый спуск на надувной ватрушке (тюбинге)!", action: "cracker" },
+                            { icon: "⛸️", name: "Коньки", msg: "Скользим по льду на острых коньках!", action: "frost" },
+                            { icon: "🏟️", name: "Каток", msg: "Зимний каток сияет под огнями!", action: "lights" },
+                            { icon: "🎿", name: "Лыжи", msg: "Лыжная прогулка по заснеженному лесу!", action: "blizzard" },
+                            { icon: "🏂", name: "Сноуборд", msg: "Яркий спуск на сноуборде по свежему снегу!", action: "blizzard" },
+                            { icon: "⚪", name: "Снежки", msg: "Дружная игра в снежки на свежем воздухе!", action: "blizzard" }
+                        ]},
+                        { title: "🕛 Полночь, огни и желание", items: [
+                            { icon: "🕛", name: "Полночь", msg: "Ровно полночь — наступает Новый 2027 год!", action: "chimes" },
+                            { icon: "🔔", name: "Бой курантов", msg: "Торжественный бой курантов встречает новый год!", action: "chimes" },
+                            { icon: "🌠", name: "Желание", msg: "Загадай желание — оно обязательно сбудется!", action: "wish" },
+                            { icon: "🥂", name: "Шампанское", msg: "Праздничное шампанское искрится в бокалах!", action: "cracker" },
+                            { icon: "✨", name: "Бенгальские огни", msg: "Бенгальские огни рассыпают золотые искры!", action: "sparkler" },
+                            { icon: "🎆", name: "Фейерверк", msg: "Красочный фейерверк озаряет ночное небо!", action: "firework" },
+                            { icon: "🎉", name: "Хлопушки", msg: "Праздничные хлопушки запускают конфетти!", action: "cracker" }
+                        ]},
+                        { title: "🍊 Угощения и уют у камина", items: [
+                            { icon: "🍊", name: "Мандарины", msg: "Сладкие мандарины дарят аромат Нового года!", action: "cracker" },
+                            { icon: "🥗", name: "Оливье", msg: "Традиционный салат оливье уже на праздничном столе!", action: "sparkler" },
+                            { icon: "🐟", name: "Селёдка под шубой", msg: "Знаменитая селёдка под шубой к новогоднему ужину!", action: "sparkler" },
+                            { icon: "🍪", name: "Имбирные пряники", msg: "Пряные имбирные пряники с сахарной глазурью!", action: "sparkler" },
+                            { icon: "🍷", name: "Глинтвейн", msg: "Тёплый пряный глинтвейн согревает в мороз!", action: "sparkler" },
+                            { icon: "☕", name: "Какао", msg: "Горячее шоколадное какао с нежной пенкой!", action: "sparkler" },
+                            { icon: "🤎", name: "Корица", msg: "Аромат корицы делает зимний вечер особенным!", action: "sparkler" },
+                            { icon: "🕯️", name: "Свечи", msg: "Тёплый свет новогодних свечей создаёт уют!", action: "lights" },
+                            { icon: "🔥", name: "Камин", msg: "В камине уютно потрескивает живой огонь!", action: "sparkler" },
+                            { icon: "🛋️", name: "Плед", msg: "Мягкий плед согревает прохладным вечером!", action: "frost" },
+                            { icon: "🧣", name: "Шарф", msg: "Тёплый шарф защищает от зимнего ветра!", action: "frost" },
+                            { icon: "🧤", name: "Варежки", msg: "Уютные варежки согревают руки на морозе!", action: "blizzard" },
+                            { icon: "🧢", name: "Шапка", msg: "Тёплая зимняя шапка спасает от стужи!", action: "frost" },
+                            { icon: "🧶", name: "Свитер", msg: "Праздничный свитер с зимним узором!", action: "sparkler" },
+                            { icon: "🥾", name: "Валенки", msg: "Тёплые валенки — для прогулок по сугробам!", action: "frost" }
+                        ]}
+                    ],
+                    paragraphs: BASE_PARAGRAPHS.ru
+                },
+                en: {
+                    backBtn: "← Back to Home",
+                    toggleLightsBtn: "💡 Tree Garland",
+                    blizzardBtn: "🌨️ Blizzard & Snowstorm",
+                    sparklerBtn: "✨ Sparklers",
+                    crackerBtn: "🎉 Party Popper & Streamers",
+                    fireworkBtn: "🎆 Fireworks",
+                    clockLabel: "🕛 Midnight:",
+                    chimesBtn: "🔔 Clock Chimes",
+                    wishPlaceholder: "Make a wish as the clock chimes...",
+                    wishSubmit: "⭐ Make a Wish",
+                    wishNamed: (w) => `🌠 Wish made: “${w}” — the stars and chimes carry it into 2027!`,
+                    wishSecret: "🌠 A secret New Year wish is made — may it come true in 2027!",
+                    badgeTL: "🎅 <strong>Ded Moroz</strong> & 👸 <strong>Snegurochka</strong><br>🦌 <strong>Santa Claus</strong> & <strong>reindeer</strong> in the sky<br>⛄ <strong>Snowman</strong> by snowdrifts & frost",
+                    badgeTR: "🔥 <strong>Fireplace</strong>, 🕯️ <strong>candles</strong> & 🧣 <strong>throw blanket</strong><br>🧶 <strong>Sweater</strong>, 🧢 <strong>beanie</strong>, 🧤 <strong>mittens</strong>, 🥾 <strong>valenki</strong><br>❄️ <strong>Frost</strong>, 🧊 <strong>icicles</strong> & <strong>black ice</strong>",
+                    badgeBL: "🛷 <strong>Sled</strong>, 🛸 <strong>snow slider</strong> & 🍩 <strong>snow tube</strong><br>⛸️ <strong>Ice rink</strong>, 🎿 <strong>skis</strong>, 🏂 <strong>snowboard</strong> & ⚪ <strong>snowballs</strong>",
+                    badgeBR: "🥗 <strong>Olivier salad</strong>, 🐟 <strong>Herring under a fur coat</strong>, 🍊 <strong>tangerines</strong><br>🍪 <strong>Gingerbread</strong>, 🍷 <strong>mulled wine</strong>, ☕ <strong>cocoa</strong> & <strong>cinnamon</strong><br>🥂 <strong>Champagne</strong> • 🎄 <strong>Christmas</strong> • ✨ <strong>Yule / Svyatki</strong> • 🎊 <strong>Old New Year</strong>",
+                    title: "🌌 New Year's Greeting — 2027",
+                    peace: "May peaceful skies always be above your heads!",
+                    chars: { gaster: "Gaster", kinger: "Kinger", charlie: "Charlie", caine: "Caine", dave: "Crazy Dave", pomni: "Pomni", sans: "Sans", papyrus: "Papyrus" },
+                    speeches: {
+                        gaster: "❄︎ ❄︎ ❄︎ Happy 2027 across the starlight and time.",
+                        kinger: "Oh, uh... Happy New Year 2027! Those lights are so cozy!",
+                        charlie: "Happy New Year 2027! May your brightest dreams come true!",
+                        caine: "Welcome to the most dazzling 2027 imaginable!",
+                        dave: "Webby wabo! Happy 2027, hold onto your pot!",
+                        pomni: "Happy 2027... hoping for a calm and fun year ahead!",
+                        sans: "happy 2027, pal. don't forget to take a nice nap.",
+                        papyrus: "NYEH! THE GREAT PAPYRUS WISHES YOU A HAPPY 2027!"
+                    },
+                    categories: [
+                        { title: "🎄 Tree, Stars & Ornaments", items: [
+                            { icon: "🎄", name: "Christmas Tree", msg: "The evergreen tree shines brightly in the center!", action: "lights" },
+                            { icon: "⭐", name: "Star", msg: "A glowing star crowns the top of the tree!", action: "sparkler" },
+                            { icon: "💡", name: "Garland", msg: "Colorful fairy lights twinkle across the branches!", action: "lights" },
+                            { icon: "🪩", name: "Ornaments", msg: "Festive baubles shimmer on the boughs!", action: "sparkler" },
+                            { icon: "✨", name: "Tinsel", msg: "Sparkling tinsel drapes around the green branches!", action: "sparkler" },
+                            { icon: "🎊", name: "Streamers", msg: "Colorful streamers swirl through the air!", action: "cracker" },
+                            { icon: "🌲", name: "Pine Needles", msg: "Fresh winter pine needles fill the room with scent!", action: "frost" },
+                            { icon: "🎁", name: "Gifts", msg: "Wrapped holiday gifts await beneath the tree!", action: "firework" }
+                        ]},
+                        { title: "🎅 Winter Heroes & Holidays", items: [
+                            { icon: "🎅", name: "Ded Moroz", msg: "Ded Moroz brings winter magic for 2027!", action: "frost" },
+                            { icon: "👸", name: "Snegurochka", msg: "Snegurochka leads the holiday circle dance!", action: "sparkler" },
+                            { icon: "🧑‍🎄", name: "Santa Claus", msg: "Santa Claus soars across the starry night!", action: "firework" },
+                            { icon: "🦌", name: "Reindeer", msg: "Reindeer dash through the sky pulling the sleigh!", action: "sparkler" },
+                            { icon: "⛄", name: "Snowman", msg: "A cheerful snowman smiles among the snowdrifts!", action: "blizzard" },
+                            { icon: "🕯️", name: "Christmas", msg: "Christmas brings warmth, peace, and joy!", action: "sparkler" },
+                            { icon: "🌟", name: "Svyatki", msg: "Festive Svyatki days are filled with tradition!", action: "sparkler" },
+                            { icon: "🥂", name: "Old New Year", msg: "Celebrating the cozy Old New Year tradition!", action: "firework" },
+                            { icon: "🎒", name: "Winter Break", msg: "Winter holidays are time for rest and fun!", action: "cracker" }
+                        ]},
+                        { title: "❄️ Winter Weather & Snow", items: [
+                            { icon: "❄️", name: "Snow", msg: "Soft white snow falls gently over the landscape!", action: "blizzard" },
+                            { icon: "🌨️", name: "Snowflake", msg: "Every snowflake dances in the winter breeze!", action: "blizzard" },
+                            { icon: "🥶", name: "Frost", msg: "Crisp winter frost paints icy patterns!", action: "frost" },
+                            { icon: "🏔️", name: "Snowdrifts", msg: "Deep snowy drifts blanket the ground!", action: "blizzard" },
+                            { icon: "🧊", name: "Icicles", msg: "Crystal icicles sparkle in the cold air!", action: "frost" },
+                            { icon: "🌿", name: "Hoarfrost", msg: "Silver hoarfrost coats the branches!", action: "frost" },
+                            { icon: "🌬️", name: "Blizzard", msg: "A swirling winter blizzard is underway!", action: "blizzard" },
+                            { icon: "🌪️", name: "Snowstorm", msg: "A brisk snowstorm gusts outside!", action: "blizzard" },
+                            { icon: "⚠️", name: "Black Ice", msg: "Watch your step — slick black ice ahead!", action: "frost" }
+                        ]},
+                        { title: "🛷 Rink, Sledding & Sports", items: [
+                            { icon: "🛷", name: "Sled", msg: "Racing down the hill on a classic sled!", action: "blizzard" },
+                            { icon: "🛸", name: "Snow Slider", msg: "Fast ride down the slope on a snow slider!", action: "blizzard" },
+                            { icon: "🍩", name: "Snow Tube", msg: "Bouncy winter fun on a snow tube!", action: "cracker" },
+                            { icon: "⛸️", name: "Ice Skates", msg: "Gliding across the ice on sharp skates!", action: "frost" },
+                            { icon: "🏟️", name: "Ice Rink", msg: "The outdoor ice rink glows under festive lights!", action: "lights" },
+                            { icon: "🎿", name: "Skis", msg: "Hit the snowy trail on winter skis!", action: "blizzard" },
+                            { icon: "🏂", name: "Snowboard", msg: "Carving fresh snow on a snowboard!", action: "blizzard" },
+                            { icon: "⚪", name: "Snowballs", msg: "A playful snowball toss in the crisp air!", action: "blizzard" }
+                        ]},
+                        { title: "🕛 Midnight, Sparks & Wishes", items: [
+                            { icon: "🕛", name: "Midnight", msg: "Midnight strikes — welcome to 2027!", action: "chimes" },
+                            { icon: "🔔", name: "Clock Chimes", msg: "The grand chimes ring in the new year!", action: "chimes" },
+                            { icon: "🌠", name: "Wish", msg: "Make a wish — may it come true in 2027!", action: "wish" },
+                            { icon: "🥂", name: "Champagne", msg: "Sparkling champagne to toast the new year!", action: "cracker" },
+                            { icon: "✨", name: "Sparklers", msg: "Golden sparklers shower bright stars!", action: "sparkler" },
+                            { icon: "🎆", name: "Fireworks", msg: "Brilliant fireworks light up the night sky!", action: "firework" },
+                            { icon: "🎉", name: "Party Poppers", msg: "Party poppers burst with confetti!", action: "cracker" }
+                        ]},
+                        { title: "🍊 Feast & Fireside Warmth", items: [
+                            { icon: "🍊", name: "Tangerines", msg: "Sweet tangerines bring classic New Year aroma!", action: "cracker" },
+                            { icon: "🥗", name: "Olivier Salad", msg: "Classic Olivier salad is ready on the table!", action: "sparkler" },
+                            { icon: "🐟", name: "Herring Under a Fur Coat", msg: "Festive layered herring salad for the feast!", action: "sparkler" },
+                            { icon: "🍪", name: "Gingerbread", msg: "Spiced gingerbread cookies with icing!", action: "sparkler" },
+                            { icon: "🍷", name: "Mulled Wine", msg: "Warm spiced mulled wine for chilly nights!", action: "sparkler" },
+                            { icon: "☕", name: "Cocoa", msg: "Rich hot cocoa to warm up after the snow!", action: "sparkler" },
+                            { icon: "🤎", name: "Cinnamon", msg: "Warm cinnamon spice fills the cozy room!", action: "sparkler" },
+                            { icon: "🕯️", name: "Candles", msg: "Soft candlelight creates holiday coziness!", action: "lights" },
+                            { icon: "🔥", name: "Fireplace", msg: "Warm fire crackles gently in the hearth!", action: "sparkler" },
+                            { icon: "🛋️", name: "Throw Blanket", msg: "A soft blanket wraps you in warmth!", action: "frost" },
+                            { icon: "🧣", name: "Scarf", msg: "A cozy scarf shields against winter wind!", action: "frost" },
+                            { icon: "🧤", name: "Mittens", msg: "Warm mittens keep hands toasty in the snow!", action: "blizzard" },
+                            { icon: "🧢", name: "Beanie", msg: "A snug winter hat for cold days!", action: "frost" },
+                            { icon: "🧶", name: "Sweater", msg: "Festive knit sweater with winter patterns!", action: "sparkler" },
+                            { icon: "🥾", name: "Valenki", msg: "Warm felt boots for walking through snowdrifts!", action: "frost" }
+                        ]}
+                    ],
+                    paragraphs: BASE_PARAGRAPHS.en
+                }
+            };
+
+            // Наследуем переводы интерфейса для остальных языков с локализованными заголовками/подписями
+            const EXTRA_LANG_META = {
+                kk: { backBtn: "← Басты бетке", toggleLightsBtn: "💡 Шыршадағы гирлянда", blizzardBtn: "🌨️ Боран", sparklerBtn: "✨ Бенгал оттары", crackerBtn: "🎉 Серпантин", fireworkBtn: "🎆 Отшашу", clockLabel: "🕛 Түн ортасы:", chimesBtn: "🔔 Курант соғуы", wishPlaceholder: "2027 жылға тілек тілеңіз...", wishSubmit: "⭐ Тілек тілеу", title: "🌌 Жаңа жылдық құттықтау — 2027 жыл", peace: "Басымыздан бейбіт аспан кетпесін!" },
+                cs: { backBtn: "← Na hlavní stránku", toggleLightsBtn: "💡 Světýlka", blizzardBtn: "🌨️ Vánice", sparklerBtn: "✨ Prskavky", crackerBtn: "🎉 Konfety", fireworkBtn: "🎆 Ohňostroj", clockLabel: "🕛 Půlnoc:", chimesBtn: "🔔 Zvonění", wishPlaceholder: "Přijďte si něco přát...", wishSubmit: "⭐ Přát si", title: "🌌 Novoroční přání — rok 2027", peace: "Ať nad vašimi hlavami vždy září mírové nebe!" },
+                de: { backBtn: "← Zur Startseite", toggleLightsBtn: "💡 Lichterkette", blizzardBtn: "🌨️ Schneesturm", sparklerBtn: "✨ Wunderkerzen", crackerBtn: "🎉 Konfetti", fireworkBtn: "🎆 Feuerwerk", clockLabel: "🕛 Mitternacht:", chimesBtn: "🔔 Glockenschlag", wishPlaceholder: "Wünsch dir etwas für 2027...", wishSubmit: "⭐ Wunsch senden", title: "🌌 Neujahrsgruß — 2027", peace: "Möge stets ein friedlicher Himmel über euren Köpfen sein!" },
+                fr: { backBtn: "← Accueil", toggleLightsBtn: "💡 Guirlande", blizzardBtn: "🌨️ Blizzard", sparklerBtn: "✨ Cierges magiques", crackerBtn: "🎉 Confettis", fireworkBtn: "🎆 Feu d'artifice", clockLabel: "🕛 Minuit :", chimesBtn: "🔔 Les douze coups", wishPlaceholder: "Faites un vœu pour 2027...", wishSubmit: "⭐ Faire un vœu", title: "🌌 Vœux du Nouvel An — 2027", peace: "Que le ciel au-dessus de vos têtes reste toujours un ciel de paix !" },
+                es: { backBtn: "← Inicio", toggleLightsBtn: "💡 Guirnalda", blizzardBtn: "🌨️ Ventisca", sparklerBtn: "✨ Bengala", crackerBtn: "🎉 Serpentinas", fireworkBtn: "🎆 Fuegos artificiales", clockLabel: "🕛 Medianoche:", chimesBtn: "🔔 Campanadas", wishPlaceholder: "Pide un deseo para 2027...", wishSubmit: "⭐ Pedir deseo", title: "🌌 Felicitación de Año Nuevo — 2027", peace: "¡Que siempre tengáis un cielo de paz sobre vuestras cabezas!" },
+                it: { backBtn: "← Home", toggleLightsBtn: "💡 Lucine", blizzardBtn: "🌨️ Bufera", sparklerBtn: "✨ Scintille", crackerBtn: "🎉 Stelle filanti", fireworkBtn: "🎆 Fuochi d'artificio", clockLabel: "🕛 Mezzanotte:", chimesBtn: "🔔 Rintocchi", wishPlaceholder: "Esprimi un desiderio per il 2027...", wishSubmit: "⭐ Esprimi desiderio", title: "🌌 Auguri di Buon Anno — 2027", peace: "Che un cielo di pace possa sempre essere sopra le vostre teste!" },
+                pl: { backBtn: "← Strona główna", toggleLightsBtn: "💡 Lampki", blizzardBtn: "🌨️ Zamieć", sparklerBtn: "✨ Zimne ognie", crackerBtn: "🎉 Konfetti", fireworkBtn: "🎆 Fajerwerki", clockLabel: "🕛 Północ:", chimesBtn: "🔔 Bicie zegara", wishPlaceholder: "Złóż życzenie na 2027...", wishSubmit: "⭐ Złóż życzenie", title: "🌌 Noworoczne życzenia — 2027", peace: "Niech nad waszymi głowami zawsze będzie spokojne niebo!" },
+                nl: { backBtn: "← Naar home", toggleLightsBtn: "💡 Lampjes", blizzardBtn: "🌨️ Sneeuwstorm", sparklerBtn: "✨ Sterretjes", crackerBtn: "🎉 Slingers", fireworkBtn: "🎆 Vuurwerk", clockLabel: "🕛 Middernacht:", chimesBtn: "🔔 Klokslag", wishPlaceholder: "Doe een wens voor 2027...", wishSubmit: "⭐ Wens doen", title: "🌌 Nieuwjaarswens — 2027", peace: "Moge er altijd een vredige hemel boven uw hoofd zijn!" }
+            };
+
+            const EXTRA_LANG_CONTENT = {
+                kk: {
+                    pageTitle: "Жаңа жылдық құттықтау — 2027",
+                    languageLabel: "Құттықтау тілін таңдаңыз",
+                    midnightAria: "Түн ортасы, курант үні және тілек",
+                    wishAria: "Жаңа жылдық тілек",
+                    treeAria: "Шырша шамдармен және әшекейлермен безендірілген",
+                    collectionAria: "Жаңа жылдық топтама",
+                    wishNamed: (w) => `🌠 2027 жылға тілегіңіз қабыл болсын: «${w}»!`,
+                    wishSecret: "🌠 Іштей тілеген жаңа жылдық арманыңыз орындалсын!",
+                    badges: ["🎅 Аяз ата мен Ақшақар<br>🦌 Санта-Клаус пен бұғылар<br>⛄ Қарлы төбешіктегі аққала", "🔥 Камин мен шамдар<br>🧣 Жылы киімдер мен жайлы жамылғы<br>❄️ Аяз, сүңгілер және көктайғақ", "🛷 Шана, мұзша және қар түтігі<br>⛸️ Мұз айдыны, шаңғы және сноуборд", "🥗 Мерекелік дәмдер мен мандариндер<br>🍪 Пряник, какао және даршын<br>🎄 Рождество мен Жаңа жыл"],
+                    categoryTitles: ["🎄 Шырша, жұлдыздар және әшекейлер", "🎅 Қысқы кейіпкерлер мен мерекелер", "❄️ Қыс, қар және аяз", "🛷 Мұз айдыны, сырғанақ және спорт", "🕛 Түн ортасы, шамдар және тілек", "🍊 Дәмдер мен камин жанындағы жайлылық"],
+                    itemNames: ["Шырша", "Жұлдыз", "Шырша шамдары", "Шырша ойыншықтары", "Мишура", "Түрлі түсті таспалар", "Қылқан жапырақ", "Сыйлықтар", "Аяз ата", "Ақшақар", "Санта-Клаус", "Бұғылар", "Аққала", "Рождество", "Рождестволық мерекелер", "Ескі Жаңа жыл", "Қысқы демалыс", "Қар", "Қар ұлпасы", "Аяз", "Қар үйінділері", "Сүңгілер", "Қырау", "Боран", "Ақтүтек боран", "Көктайғақ", "Шана", "Мұзша", "Қар түтігі", "Коньки", "Мұз айдыны", "Шаңғы", "Сноуборд", "Қар кесектері", "Түн ортасы", "Курант үні", "Тілек", "Шампан", "Бенгал оттары", "Отшашу", "Конфетти хлопушкасы", "Мандариндер", "Оливье салаты", "Тон астындағы майшабақ", "Зімбір печеньесі", "Глинтвейн", "Какао", "Даршын", "Шамдар", "Камин", "Жамылғы", "Мойынорағыш", "Қолғаптар", "Бас киім", "Свитер", "Киіз етіктер"],
+                    itemMessage: (name) => `✨ ${name} мерекелік кешке қысқы сиқыр сыйлайды!`,
+                    characters: { gaster: "Гастер", kinger: "Патшашы", charlie: "Чарли", caine: "Кейн", dave: "Жынды Дэйв", pomni: "Помни", sans: "Санс", papyrus: "Папирус" },
+                    speeches: { gaster: "❄︎ ❄︎ ❄︎ Жаңа 2027 жыл құтты болсын!", kinger: "Ой, Жаңа жыл құтты болсын! Шамдар қандай жайлы!", charlie: "Жаңа жыл құтты болсын! Барлық армандарыңыз орындалсын!", caine: "Ең жарқын 2027 жылға қош келдіңіздер!", dave: "Жаңа жыл құтты болсын! Қазанды мықтап ұста!", pomni: "Жаңа жыл құтты болсын... бәрі тыныш әрі көңілді өтсін!", sans: "2027 жыл құтты болсын, досым. Жақсылап демалуды ұмытпа.", papyrus: "НЯ! ҰЛЫ ПАПИРУС СІЗДЕРДІ ЖАҢА ЖЫЛМЕН ҚҰТТЫҚТАЙДЫ!" }
+                },
+                cs: {
+                    pageTitle: "Novoroční přání — 2027",
+                    languageLabel: "Vyberte jazyk přání",
+                    midnightAria: "Půlnoc, zvonění a novoroční přání",
+                    wishAria: "Novoroční přání",
+                    treeAria: "Vánoční stromek ozdobený světýlky a dekoracemi",
+                    collectionAria: "Novoroční kolekce",
+                    wishNamed: (w) => `🌠 Vaše přání pro rok 2027: „${w}“ — ať se splní!`,
+                    wishSecret: "🌠 Ať se vaše tajné novoroční přání splní!",
+                    badges: ["🎅 Děda Mráz a Sněhurka<br>🦌 Santa a sobi<br>⛄ Sněhulák u závějí", "🔥 Krb a svíčky<br>🧣 Teplé oblečení a měkká deka<br>❄️ Mrazík, rampouchy a náledí", "🛷 Sáňky a sněhové kluzáky<br>⛸️ Kluziště, lyže a snowboard", "🥗 Sváteční dobroty a mandarinky<br>🍪 Perníčky, kakao a skořice<br>🎄 Vánoce a Nový rok"],
+                    categoryTitles: ["🎄 Stromek, hvězdy a ozdoby", "🎅 Zimní postavy a svátky", "❄️ Zima, sníh a mráz", "🛷 Kluziště, svah a sporty", "🕛 Půlnoc, světla a přání", "🍊 Dobroty a pohodlí u krbu"],
+                    itemNames: ["Vánoční stromek", "Hvězda", "Světelný řetěz", "Vánoční ozdoby", "Lameta", "Serpentiny", "Jehličí", "Dárky", "Děda Mráz", "Sněhurka", "Santa Claus", "Sobi", "Sněhulák", "Vánoce", "Vánoční svátky", "Starý Nový rok", "Prázdniny", "Sníh", "Sněhová vločka", "Mráz", "Závěje", "Rampouchy", "Jinovatka", "Sněhová vánice", "Sněhová bouře", "Náledí", "Sáňky", "Kluzák", "Sněhová tuba", "Brusle", "Kluziště", "Lyže", "Snowboard", "Sněhové koule", "Půlnoc", "Hodiny odbíjejí", "Přání", "Šampaňské", "Prskavky", "Ohňostroj", "Konfety", "Mandarinky", "Bramborový salát Olivier", "Sleď v kožichu", "Perníčky", "Svařené víno", "Kakao", "Skořice", "Svíčky", "Krb", "Deka", "Šála", "Palčáky", "Čepice", "Svetr", "Plstěné válenky"],
+                    itemMessage: (name) => `✨ ${name} přináší do oslavy zimní kouzlo!`,
+                    characters: { gaster: "Gaster", kinger: "Kinger", charlie: "Charlie", caine: "Caine", dave: "Šílený Dave", pomni: "Pomni", sans: "Sans", papyrus: "Papyrus" },
+                    speeches: { gaster: "❄︎ ❄︎ ❄︎ Šťastný nový rok 2027!", kinger: "Ehm... šťastný nový rok! Ta světýlka jsou tak útulná.", charlie: "Šťastný nový rok! Ať se splní vaše nejkrásnější sny!", caine: "Vítejte v tom nejzářivějším roce 2027!", dave: "Šťastný nový rok — pevně se držte svého hrnce!", pomni: "Šťastný nový rok... ať je klidný a veselý!", sans: "šťastný nový rok, kámo. nezapomeň si pořádně odpočinout.", papyrus: "NYEH! VELKÝ PAPYRUS VÁM PŘEJE ŠŤASTNÝ NOVÝ ROK!" }
+                },
+                de: {
+                    pageTitle: "Neujahrsgruß — 2027",
+                    languageLabel: "Sprache des Grußes auswählen",
+                    midnightAria: "Mitternacht, Glockenschlag und Neujahrswunsch",
+                    wishAria: "Neujahrswunsch",
+                    treeAria: "Weihnachtsbaum mit Lichterkette und Schmuck",
+                    collectionAria: "Neujahrssammlung",
+                    wishNamed: (w) => `🌠 Dein Wunsch für 2027: „${w}“ — möge er in Erfüllung gehen!`,
+                    wishSecret: "🌠 Möge dein geheimer Neujahrswunsch in Erfüllung gehen!",
+                    badges: ["🎅 Väterchen Frost und Schneeflöckchen<br>🦌 Weihnachtsmann und Rentiere<br>⛄ Schneemann in der Winterlandschaft", "🔥 Kamin und Kerzen<br>🧣 Warme Kleidung und Kuscheldecke<br>❄️ Frost, Eiszapfen und Glatteis", "🛷 Schlitten und Schneerutscher<br>⛸️ Eisbahn, Ski und Snowboard", "🥗 Festessen und Mandarinen<br>🍪 Lebkuchen, Kakao und Zimt<br>🎄 Weihnachten und Neujahr"],
+                    categoryTitles: ["🎄 Weihnachtsbaum, Sterne und Schmuck", "🎅 Winterfiguren und Feiertage", "❄️ Winter, Schnee und Frost", "🛷 Eisbahn, Rodeln und Sport", "🕛 Mitternacht, Lichter und Wünsche", "🍊 Leckereien und Gemütlichkeit am Kamin"],
+                    itemNames: ["Weihnachtsbaum", "Stern", "Lichterkette", "Christbaumschmuck", "Lametta", "Luftschlangen", "Tannengrün", "Geschenke", "Väterchen Frost", "Schneeflöckchen", "Weihnachtsmann", "Rentiere", "Schneemann", "Weihnachten", "Rauhnächte", "Altes Neujahr", "Winterferien", "Schnee", "Schneeflocke", "Frost", "Schneeverwehungen", "Eiszapfen", "Raureif", "Schneesturm", "Schneegestöber", "Glatteis", "Schlitten", "Schneerutscher", "Snowtube", "Schlittschuhe", "Eisbahn", "Ski", "Snowboard", "Schneebälle", "Mitternacht", "Glockenschlag", "Wunsch", "Sekt", "Wunderkerzen", "Feuerwerk", "Knallbonbons", "Mandarinen", "Oliviersalat", "Hering im Pelzmantel", "Lebkuchen", "Glühwein", "Kakao", "Zimt", "Kerzen", "Kamin", "Decke", "Schal", "Fäustlinge", "Mütze", "Pullover", "Filzstiefel"],
+                    itemMessage: (name) => `✨ ${name} bringt festlichen Winterzauber!`,
+                    characters: { gaster: "Gaster", kinger: "Kinger", charlie: "Charlie", caine: "Caine", dave: "Crazy Dave", pomni: "Pomni", sans: "Sans", papyrus: "Papyrus" },
+                    speeches: { gaster: "❄︎ ❄︎ ❄︎ Frohes neues Jahr 2027!", kinger: "Oh, äh... frohes neues Jahr! Das Licht ist so gemütlich.", charlie: "Frohes neues Jahr! Mögen eure schönsten Träume wahr werden!", caine: "Willkommen im strahlendsten Jahr 2027!", dave: "Frohes neues Jahr — halt deinen Topf gut fest!", pomni: "Frohes neues Jahr... auf ein ruhiges und fröhliches Jahr!", sans: "frohes neues, kumpel. vergiss nicht, dich gut auszuruhen.", papyrus: "NYEH! DER GROSSE PAPYRUS WÜNSCHT EUCH EIN FROHES NEUES JAHR!" }
+                },
+                fr: {
+                    pageTitle: "Vœux du Nouvel An — 2027",
+                    languageLabel: "Choisir la langue des vœux",
+                    midnightAria: "Minuit, les douze coups et un vœu",
+                    wishAria: "Vœu du Nouvel An",
+                    treeAria: "Sapin décoré de guirlandes et d'ornements",
+                    collectionAria: "Collection du Nouvel An",
+                    wishNamed: (w) => `🌠 Votre vœu pour 2027 : « ${w} » — qu'il se réalise !`,
+                    wishSecret: "🌠 Que votre vœu secret du Nouvel An se réalise !",
+                    badges: ["🎅 Le Père Noël et la Fille des neiges<br>🦌 Le Père Noël et ses rennes<br>⛄ Un bonhomme de neige dans les congères", "🔥 Cheminée et bougies<br>🧣 Vêtements chauds et couverture douillette<br>❄️ Gel, glaçons et verglas", "🛷 Luge et bouée de neige<br>⛸️ Patinoire, skis et snowboard", "🥗 Repas de fête et mandarines<br>🍪 Pain d'épices, cacao et cannelle<br>🎄 Noël et Nouvel An"],
+                    categoryTitles: ["🎄 Sapin, étoiles et décorations", "🎅 Personnages et fêtes d'hiver", "❄️ Hiver, neige et gel", "🛷 Patinoire, glisse et sports", "🕛 Minuit, lumières et vœux", "🍊 Gourmandises et douceur au coin du feu"],
+                    itemNames: ["Sapin de Noël", "Étoile", "Guirlande lumineuse", "Décorations de Noël", "Guirlande brillante", "Serpentins", "Branches de sapin", "Cadeaux", "Père Gel", "Fille des neiges", "Père Noël", "Rennes", "Bonhomme de neige", "Noël", "Fêtes de Noël", "Ancien Nouvel An", "Vacances d'hiver", "Neige", "Flocon de neige", "Gel", "Congères", "Glaçons", "Givre", "Tempête de neige", "Tourmente de neige", "Verglas", "Luge", "Luge plate", "Bouée de neige", "Patins", "Patinoire", "Skis", "Snowboard", "Bataille de boules de neige", "Minuit", "Les douze coups", "Vœu", "Champagne", "Cierges magiques", "Feu d'artifice", "Cotillons", "Mandarines", "Salade Olivier", "Hareng en manteau de fourrure", "Pain d'épices", "Vin chaud", "Cacao", "Cannelle", "Bougies", "Cheminée", "Plaid", "Écharpe", "Moufles", "Bonnet", "Pull", "Bottes de feutre"],
+                    itemMessage: (name) => `✨ ${name} apporte une touche de magie aux fêtes !`,
+                    characters: { gaster: "Gaster", kinger: "Kinger", charlie: "Charlie", caine: "Caine", dave: "Crazy Dave", pomni: "Pomni", sans: "Sans", papyrus: "Papyrus" },
+                    speeches: { gaster: "❄︎ ❄︎ ❄︎ Bonne année 2027 !", kinger: "Oh, euh... bonne année ! Ces lumières sont si chaleureuses.", charlie: "Bonne année ! Que vos plus beaux rêves se réalisent !", caine: "Bienvenue dans l'année 2027 la plus éblouissante !", dave: "Bonne année — tiens bien ta marmite !", pomni: "Bonne année... qu'elle soit calme et joyeuse !", sans: "bonne année, mon pote. pense à bien te reposer.", papyrus: "NYEH ! LE GRAND PAPYRUS VOUS SOUHAITE UNE BONNE ANNÉE !" }
+                },
+                es: {
+                    pageTitle: "Felicitación de Año Nuevo — 2027",
+                    languageLabel: "Elige el idioma del saludo",
+                    midnightAria: "Medianoche, campanadas y deseos",
+                    wishAria: "Deseo de Año Nuevo",
+                    treeAria: "Árbol de Navidad con luces y adornos",
+                    collectionAria: "Colección de Año Nuevo",
+                    wishNamed: (w) => `🌠 Tu deseo para 2027: «${w}» — ¡que se cumpla!`,
+                    wishSecret: "🌠 ¡Que se cumpla tu deseo secreto de Año Nuevo!",
+                    badges: ["🎅 Papá Noel y la Doncella de las Nieves<br>🦌 Santa Claus y sus renos<br>⛄ Un muñeco de nieve entre ventisqueros", "🔥 Chimenea y velas<br>🧣 Ropa de abrigo y manta suave<br>❄️ Escarcha, carámbanos y hielo", "🛷 Trineo y flotador de nieve<br>⛸️ Pista de hielo, esquís y snowboard", "🥗 Platos festivos y mandarinas<br>🍪 Pan de jengibre, cacao y canela<br>🎄 Navidad y Año Nuevo"],
+                    categoryTitles: ["🎄 Árbol, estrellas y adornos", "🎅 Personajes y fiestas de invierno", "❄️ Invierno, nieve y heladas", "🛷 Hielo, trineos y deportes", "🕛 Medianoche, luces y deseos", "🍊 Delicias y calor junto a la chimenea"],
+                    itemNames: ["Árbol de Navidad", "Estrella", "Guirnalda luminosa", "Adornos navideños", "Espumillón", "Serpentinas", "Ramas de abeto", "Regalos", "Ded Moroz", "Doncella de las Nieves", "Papá Noel", "Renos", "Muñeco de nieve", "Navidad", "Fiestas navideñas", "Antiguo Año Nuevo", "Vacaciones de invierno", "Nieve", "Copo de nieve", "Helada", "Ventisqueros", "Carámbanos", "Escarcha", "Ventisca", "Tormenta de nieve", "Hielo resbaladizo", "Trineo", "Trineo deslizante", "Flotador de nieve", "Patines", "Pista de hielo", "Esquís", "Snowboard", "Bolas de nieve", "Medianoche", "Campanadas", "Deseo", "Champán", "Bengalas", "Fuegos artificiales", "Petardos", "Mandarinas", "Ensalada Olivier", "Arenque bajo abrigo", "Galletas de jengibre", "Vino caliente", "Cacao", "Canela", "Velas", "Chimenea", "Manta", "Bufanda", "Manoplas", "Gorro", "Jersey", "Botas de fieltro"],
+                    itemMessage: (name) => `✨ ${name} llena la fiesta de magia invernal.`,
+                    characters: { gaster: "Gaster", kinger: "Kinger", charlie: "Charlie", caine: "Caine", dave: "Crazy Dave", pomni: "Pomni", sans: "Sans", papyrus: "Papyrus" },
+                    speeches: { gaster: "❄︎ ❄︎ ❄︎ ¡Feliz Año Nuevo 2027!", kinger: "Eh... ¡feliz Año Nuevo! ¡Qué acogedoras son esas luces!", charlie: "¡Feliz Año Nuevo! ¡Que se cumplan vuestros mejores sueños!", caine: "¡Bienvenidos al 2027 más brillante!", dave: "¡Feliz Año Nuevo, sujeta bien la olla!", pomni: "Feliz Año Nuevo... ¡que sea tranquilo y alegre!", sans: "feliz año, colega. no te olvides de descansar bien.", papyrus: "¡NYEH! ¡EL GRAN PAPYRUS OS DESEA UN FELIZ AÑO NUEVO!" }
+                },
+                it: {
+                    pageTitle: "Auguri di Buon Anno — 2027",
+                    languageLabel: "Scegli la lingua degli auguri",
+                    midnightAria: "Mezzanotte, rintocchi e desideri",
+                    wishAria: "Desiderio di Capodanno",
+                    treeAria: "Albero di Natale decorato con luci e addobbi",
+                    collectionAria: "Collezione di Capodanno",
+                    wishNamed: (w) => `🌠 Il tuo desiderio per il 2027: «${w}» — che si avveri!`,
+                    wishSecret: "🌠 Che il tuo desiderio segreto di Capodanno si avveri!",
+                    badges: ["🎅 Nonno Gelo e Fanciulla di Neve<br>🦌 Babbo Natale e le renne<br>⛄ Un pupazzo di neve tra i cumuli", "🔥 Camino e candele<br>🧣 Abiti caldi e coperta morbida<br>❄️ Gelo, ghiaccioli e lastroni", "🛷 Slitta e ciambella da neve<br>⛸️ Pista di pattinaggio, sci e snowboard", "🥗 Piatti delle feste e mandarini<br>🍪 Pan di zenzero, cacao e cannella<br>🎄 Natale e Capodanno"],
+                    categoryTitles: ["🎄 Albero, stelle e decorazioni", "🎅 Personaggi e feste invernali", "❄️ Inverno, neve e gelo", "🛷 Pista, slitte e sport", "🕛 Mezzanotte, luci e desideri", "🍊 Delizie e calore accanto al camino"],
+                    itemNames: ["Albero di Natale", "Stella", "Luci decorative", "Addobbi natalizi", "Lustrini", "Stelle filanti", "Rami d'abete", "Regali", "Nonno Gelo", "Fanciulla di Neve", "Babbo Natale", "Renna", "Pupazzo di neve", "Natale", "Festività natalizie", "Vecchio Capodanno", "Vacanze invernali", "Neve", "Fiocco di neve", "Gelo", "Cumuli di neve", "Ghiaccioli", "Brina", "Bufera di neve", "Tormenta", "Ghiaccio scivoloso", "Slitta", "Slittino", "Ciambella da neve", "Pattini", "Pista di pattinaggio", "Sci", "Snowboard", "Palle di neve", "Mezzanotte", "Rintocchi", "Desiderio", "Spumante", "Bengala", "Fuochi d'artificio", "Coriandoli", "Mandarini", "Insalata Olivier", "Aringa in pelliccia", "Biscotti allo zenzero", "Vin brulé", "Cacao", "Cannella", "Candele", "Camino", "Coperta", "Sciarpa", "Muffole", "Berretto", "Maglione", "Stivali di feltro"],
+                    itemMessage: (name) => `✨ ${name} porta la magia dell'inverno alla festa!`,
+                    characters: { gaster: "Gaster", kinger: "Kinger", charlie: "Charlie", caine: "Caine", dave: "Crazy Dave", pomni: "Pomni", sans: "Sans", papyrus: "Papyrus" },
+                    speeches: { gaster: "❄︎ ❄︎ ❄︎ Buon anno 2027!", kinger: "Oh, ehm... buon anno! Che luci accoglienti!", charlie: "Buon anno! Che i vostri sogni più belli si avverino!", caine: "Benvenuti nel 2027 più splendente che ci sia!", dave: "Buon anno — tieni stretta la pentola!", pomni: "Buon anno... che sia sereno e pieno di allegria!", sans: "buon anno, amico. non dimenticare di riposarti.", papyrus: "NYEH! IL GRANDE PAPYRUS VI AUGURA UN FELICE ANNO NUOVO!" }
+                },
+                pl: {
+                    pageTitle: "Noworoczne życzenia — 2027",
+                    languageLabel: "Wybierz język życzeń",
+                    midnightAria: "Północ, bicie zegara i noworoczne życzenie",
+                    wishAria: "Noworoczne życzenie",
+                    treeAria: "Choinka ozdobiona lampkami i bombkami",
+                    collectionAria: "Noworoczna kolekcja",
+                    wishNamed: (w) => `🌠 Twoje życzenie na 2027 rok: „${w}” — niech się spełni!`,
+                    wishSecret: "🌠 Niech spełni się twoje sekretne noworoczne życzenie!",
+                    badges: ["🎅 Dziadek Mróz i Śnieżynka<br>🦌 Święty Mikołaj i renifery<br>⛄ Bałwan wśród zasp", "🔥 Kominek i świece<br>🧣 Ciepłe ubrania i miękki koc<br>❄️ Mróz, sople i gołoledź", "🛷 Sanki i ślizgacz<br>⛸️ Lodowisko, narty i snowboard", "🥗 Świąteczne potrawy i mandarynki<br>🍪 Pierniki, kakao i cynamon<br>🎄 Boże Narodzenie i Nowy Rok"],
+                    categoryTitles: ["🎄 Choinka, gwiazdy i ozdoby", "🎅 Zimowi bohaterowie i święta", "❄️ Zima, śnieg i mróz", "🛷 Lodowisko, sanki i sport", "🕛 Północ, światła i życzenia", "🍊 Przysmaki i ciepło przy kominku"],
+                    itemNames: ["Choinka", "Gwiazda", "Lampki", "Ozdoby choinkowe", "Lameta", "Serpentyny", "Gałązki iglaste", "Prezenty", "Dziadek Mróz", "Śnieżynka", "Święty Mikołaj", "Renifery", "Bałwan", "Boże Narodzenie", "Święta Bożego Narodzenia", "Stary Nowy Rok", "Ferie zimowe", "Śnieg", "Płatek śniegu", "Mróz", "Zaspy", "Sople", "Szron", "Zamieć", "Śnieżyca", "Gołoledź", "Sanki", "Ślizgacz", "Dętka śnieżna", "Łyżwy", "Lodowisko", "Narty", "Snowboard", "Śnieżki", "Północ", "Bicie zegara", "Życzenie", "Szampan", "Zimne ognie", "Fajerwerki", "Konfetti", "Mandarynki", "Sałatka Olivier", "Śledź pod pierzynką", "Pierniki", "Grzane wino", "Kakao", "Cynamon", "Świece", "Kominek", "Koc", "Szalik", "Rękawiczki", "Czapka", "Sweter", "Walonki"],
+                    itemMessage: (name) => `✨ ${name} wnosi zimową magię do świętowania!`,
+                    characters: { gaster: "Gaster", kinger: "Kinger", charlie: "Charlie", caine: "Caine", dave: "Szalony Dave", pomni: "Pomni", sans: "Sans", papyrus: "Papyrus" },
+                    speeches: { gaster: "❄︎ ❄︎ ❄︎ Szczęśliwego Nowego Roku 2027!", kinger: "Och, eee... szczęśliwego Nowego Roku! Ale przytulne światełka!", charlie: "Szczęśliwego Nowego Roku! Niech spełnią się wasze marzenia!", caine: "Witajcie w najjaśniejszym 2027 roku!", dave: "Szczęśliwego Nowego Roku — trzymaj mocno garnek!", pomni: "Szczęśliwego Nowego Roku... niech będzie spokojny i radosny!", sans: "szczęśliwego nowego, stary. nie zapomnij porządnie odpocząć.", papyrus: "NYEH! WIELKI PAPYRUS ŻYCZY WAM SZCZĘŚLIWEGO NOWEGO ROKU!" }
+                },
+                nl: {
+                    pageTitle: "Nieuwjaarswens — 2027",
+                    languageLabel: "Kies de taal van de wens",
+                    midnightAria: "Middernacht, klokslag en nieuwjaarswens",
+                    wishAria: "Nieuwjaarswens",
+                    treeAria: "Kerstboom versierd met lichtjes en ornamenten",
+                    collectionAria: "Nieuwjaarscollectie",
+                    wishNamed: (w) => `🌠 Jouw wens voor 2027: ‘${w}’ — moge hij uitkomen!`,
+                    wishSecret: "🌠 Moge jouw geheime nieuwjaarswens uitkomen!",
+                    badges: ["🎅 Vadertje Vorst en Sneeuwmeisje<br>🦌 Kerstman en rendieren<br>⛄ Sneeuwpop tussen de sneeuwduinen", "🔥 Open haard en kaarsen<br>🧣 Warme kleren en een zachte deken<br>❄️ Vorst, ijspegels en gladheid", "🛷 Slee en sneeuwschuiver<br>⛸️ IJsbaan, ski's en snowboard", "🥗 Feestgerechten en mandarijnen<br>🍪 Peperkoek, cacao en kaneel<br>🎄 Kerstmis en Nieuwjaar"],
+                    categoryTitles: ["🎄 Kerstboom, sterren en versiering", "🎅 Winterfiguren en feestdagen", "❄️ Winter, sneeuw en vorst", "🛷 IJsbaan, sleeën en sport", "🕛 Middernacht, lichtjes en wensen", "🍊 Lekkernijen en warmte bij de haard"],
+                    itemNames: ["Kerstboom", "Ster", "Lichtslinger", "Kerstballen", "Lametta", "Serpentines", "Dennentakken", "Cadeaus", "Vadertje Vorst", "Sneeuwmeisje", "Kerstman", "Rendieren", "Sneeuwpop", "Kerstmis", "Kersttijd", "Oud Nieuwjaar", "Wintervakantie", "Sneeuw", "Sneeuwvlok", "Vorst", "Sneeuwduinen", "IJspegels", "Rijm", "Sneeuwstorm", "Sneeuwjacht", "IJzel", "Slee", "Glijplank", "Sneeuwband", "Schaatsen", "IJsbaan", "Ski's", "Snowboard", "Sneeuwballen", "Middernacht", "Klokslag", "Wens", "Champagne", "Sterretjes", "Vuurwerk", "Confettiknallers", "Mandarijnen", "Oliviersalade", "Haring in een bontjas", "Gemberkoekjes", "Glühwein", "Cacao", "Kaneel", "Kaarsen", "Open haard", "Deken", "Sjaal", "Wanten", "Muts", "Trui", "Vilten laarzen"],
+                    itemMessage: (name) => `✨ ${name} brengt winterse feestmagie!`,
+                    characters: { gaster: "Gaster", kinger: "Kinger", charlie: "Charlie", caine: "Caine", dave: "Crazy Dave", pomni: "Pomni", sans: "Sans", papyrus: "Papyrus" },
+                    speeches: { gaster: "❄︎ ❄︎ ❄︎ Gelukkig nieuwjaar 2027!", kinger: "O, eh... gelukkig nieuwjaar! Wat zijn die lichtjes gezellig!", charlie: "Gelukkig nieuwjaar! Mogen jullie mooiste dromen uitkomen!", caine: "Welkom in het schitterendste jaar 2027!", dave: "Gelukkig nieuwjaar — houd je pot stevig vast!", pomni: "Gelukkig nieuwjaar... hopelijk wordt het rustig en vrolijk!", sans: "gelukkig nieuwjaar, maat. vergeet niet goed uit te rusten.", papyrus: "NYEH! DE GROTE PAPYRUS WENST JULLIE EEN GELUKKIG NIEUWJAAR!" }
+                }
+            };
+
+            Object.entries(EXTRA_LANG_META).forEach(([code, meta]) => {
+                const content = EXTRA_LANG_CONTENT[code];
+                let itemIndex = 0;
+                I18N[code] = {
+                    ...I18N.en,
+                    ...meta,
+                    ...content,
+                    pageTitle: content.pageTitle,
+                    chars: content.characters,
+                    speeches: content.speeches,
+                    categories: I18N.en.categories.map((category, categoryIndex) => ({
+                        ...category,
+                        title: content.categoryTitles[categoryIndex],
+                        items: category.items.map((item) => {
+                            const name = content.itemNames[itemIndex++];
+                            return { ...item, name, msg: content.itemMessage(name) };
+                        })
+                    })),
+                    paragraphs: BASE_PARAGRAPHS[code] || BASE_PARAGRAPHS.en
+                };
+            });
+
+            const el = {
+                backBtn: document.getElementById("nyBackBtn"),
+                toggleLightsBtn: document.getElementById("nyToggleLightsBtn"),
+                blizzardBtn: document.getElementById("nyBlizzardBtn"),
+                sparklerBtn: document.getElementById("nySparklerBtn"),
+                crackerBtn: document.getElementById("nyCrackerBtn"),
+                fireworkBtn: document.getElementById("nyFireworkBtn"),
+                clockLabel: document.getElementById("nyClockLabel"),
+                clockTime: document.getElementById("nyClockTime"),
+                chimesBtn: document.getElementById("nyChimesBtn"),
+                wishForm: document.getElementById("nyWishForm"),
+                wishInput: document.getElementById("nyWishInput"),
+                wishSubmit: document.getElementById("nyWishSubmit"),
+                wishStatus: document.getElementById("nyWishStatus"),
+                languageNav: document.getElementById("nyLanguageNav"),
+                midnightBar: document.getElementById("nyMidnightBar"),
+                scene: document.querySelector(".ny-ring-scene"),
+                tree: document.getElementById("nyTree"),
+                sceneCanvas: document.getElementById("nySceneSnow"),
+                itemField: document.getElementById("nyItemField"),
+                badgeTL: document.getElementById("nyBadgeTL"),
+                badgeTR: document.getElementById("nyBadgeTR"),
+                badgeBL: document.getElementById("nyBadgeBL"),
+                badgeBR: document.getElementById("nyBadgeBR"),
+                title: document.getElementById("nyGreetingTitle"),
+                body: document.getElementById("nyGreetingBody"),
+                garland: document.getElementById("nyTopGarland"),
+                canvas: document.getElementById("nyPageCanvas"),
+                tagToast: document.getElementById("nyTagToast"),
+                langBtns: Array.from(document.querySelectorAll(".ny-lang-btn")),
+                charSpots: Array.from(document.querySelectorAll(".ny-char-spot[data-char]"))
+            };
+
+            const charNodes = el.charSpots.map((spot) => {
+                const bubble = document.createElement("div");
+                bubble.className = "ny-speech-bubble";
+                spot.appendChild(bubble);
+                return {
+                    key: spot.dataset.char,
+                    spot,
+                    img: spot.querySelector("img"),
+                    label: spot.querySelector("span"),
+                    bubble,
+                    timer: null
+                };
+            });
+
+            function getInitialLang() {
+                const fromUrl = new URLSearchParams(window.location.search).get("lang");
+                if (fromUrl && SUPPORTED_LANGS.includes(fromUrl)) return fromUrl;
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved && SUPPORTED_LANGS.includes(saved) ? saved : "ru";
+            }
+
+            let easterEggActive = false;
+            let currentLang = "ru";
+
+            const ITEM_ART_PALETTES = [
+                { base: "#14532d", glow: "#22c55e", accent: "#fde047", detail: `<path d="M20 69 Q50 84 80 69 M27 48 Q50 61 73 48" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/><circle cx="30" cy="49" r="2.4" fill="#fb7185"/><circle cx="52" cy="56" r="2.4" fill="#38bdf8"/><circle cx="70" cy="49" r="2.4" fill="#fde047"/>` },
+                { base: "#172554", glow: "#60a5fa", accent: "#fef08a", detail: `<path d="M20 27 L24 31 M77 27 L81 31 M19 71 L23 67 M78 70 L82 66" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="25" r="2" fill="#fff"/><circle cx="79" cy="75" r="2" fill="#fff"/>` },
+                { base: "#164e63", glow: "#38bdf8", accent: "#e0f2fe", detail: `<path d="M18 50 H31 M69 50 H82 M50 18 V30 M50 70 V82 M27 27 L36 36 M64 64 L73 73 M73 27 L64 36 M36 64 L27 73" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#e0f2fe"/>` },
+                { base: "#312e81", glow: "#a78bfa", accent: "#fcd34d", detail: `<path d="M20 71 Q38 65 50 71 T80 71" fill="none" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round"/><path d="M24 77 L76 77" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="3 5"/>` },
+                { base: "#4c1d95", glow: "#c084fc", accent: "#fde047", detail: `<path d="M50 17 V29 M50 71 V83 M17 50 H29 M71 50 H83 M27 27 L36 36 M64 64 L73 73 M73 27 L64 36 M36 64 L27 73" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="#fff"/>` },
+                { base: "#7c2d12", glow: "#fb923c", accent: "#fef08a", detail: `<path d="M21 68 Q35 57 50 68 T79 68" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/><path d="M29 77 Q36 70 42 77 M58 77 Q65 70 71 77" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>` }
+            ];
+            const ITEM_ART_NS = "http://www.w3.org/2000/svg";
+
+            function createItemIllustration(item, categoryIndex, itemIndex) {
+                const palette = ITEM_ART_PALETTES[categoryIndex];
+                const gradientId = `ny-item-art-${categoryIndex}-${itemIndex}`;
+                const svg = document.createElementNS(ITEM_ART_NS, "svg");
+                svg.classList.add("ny-item-art");
+                svg.setAttribute("viewBox", "0 0 100 100");
+                svg.setAttribute("role", "presentation");
+                svg.innerHTML = `
+                    <defs>
+                        <radialGradient id="${gradientId}" cx="36%" cy="28%" r="80%">
+                            <stop offset="0%" stop-color="${palette.glow}" stop-opacity=".48"/>
+                            <stop offset="100%" stop-color="${palette.base}" stop-opacity=".98"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="35" fill="url(#${gradientId})" opacity=".38"/>
+                    <path d="M15 57 Q24 49 32 56 M68 42 Q77 34 85 41" fill="none" stroke="${palette.accent}" stroke-opacity=".56" stroke-width="2" stroke-linecap="round"/>
+                    ${palette.detail}
+                    <circle cx="25" cy="39" r="1.8" fill="#fff" opacity=".8"/>
+                    <circle cx="76" cy="61" r="1.8" fill="#fff" opacity=".8"/>
+                    <circle cx="34" cy="20" r="1.4" fill="${palette.accent}"/>
+                    <circle cx="68" cy="79" r="1.4" fill="${palette.accent}"/>
+                `;
+                const glyph = document.createElementNS(ITEM_ART_NS, "text");
+                glyph.setAttribute("x", "50");
+                glyph.setAttribute("y", "52");
+                glyph.setAttribute("text-anchor", "middle");
+                glyph.setAttribute("dominant-baseline", "central");
+                glyph.setAttribute("font-size", "57");
+                glyph.setAttribute("font-family", '"Segoe UI Emoji", "Apple Color Emoji", sans-serif');
+                glyph.textContent = item.icon;
+                svg.appendChild(glyph);
+                return svg;
+            }
+
+            let itemToastTimer = null;
+
+            function renderScatteredItems(data) {
+                const items = data.categories.flatMap((category, categoryIndex) =>
+                    category.items.map((item) => ({ item, categoryIndex }))
+                );
+                const frag = document.createDocumentFragment();
+                items.forEach(({ item, categoryIndex }, itemIndex) => {
+                    const angle = -Math.PI / 2 + itemIndex * (Math.PI * 2 / items.length);
+                    const outerRing = itemIndex % 2 === 0;
+                    const radiusX = outerRing ? 44 : 37;
+                    const radiusY = outerRing ? 43 : 36;
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "ny-scene-item";
+                    button.setAttribute("aria-label", item.name);
+                    button.title = item.name;
+                    button.style.left = `${50 + Math.cos(angle) * radiusX}%`;
+                    button.style.top = `${50 + Math.sin(angle) * radiusY}%`;
+
+                    const illustration = createItemIllustration(item, categoryIndex, itemIndex);
+                    const name = document.createElement("span");
+                    name.className = "ny-item-name";
+                    name.textContent = item.name;
+                    button.append(illustration, name);
+                    button.addEventListener("click", () => {
+                        el.tagToast.textContent = `${item.icon} ${item.name}: ${item.msg}`;
+                        el.tagToast.classList.add("show");
+                        clearTimeout(itemToastTimer);
+                        itemToastTimer = setTimeout(() => el.tagToast.classList.remove("show"), 3600);
+
+                        if (item.action === "firework") spawnFirework();
+                        else if (item.action === "sparkler") spawnSparklerBurst();
+                        else if (item.action === "cracker") spawnCrackerConfetti();
+                        else if (item.action === "chimes") triggerMidnightChimes();
+                        else if (item.action === "wish") el.wishInput.focus();
+                        else if (item.action === "frost") document.body.classList.toggle("frost-boost");
+                        else if (item.action === "blizzard") {
+                            setBlizzardMode(true);
+                        } else if (item.action === "lights") {
+                            document.body.classList.remove("lights-off");
+                            spawnSparklerBurst();
+                        }
+                    });
+                    frag.appendChild(button);
+                });
+                el.itemField.replaceChildren(frag);
+            }
+
+            function renderLang(lang) {
+                easterEggActive = false;
+                const target = SUPPORTED_LANGS.includes(lang) ? lang : "ru";
+                currentLang = target;
+                const data = I18N[target];
+
+                document.documentElement.lang = target;
+                localStorage.setItem(STORAGE_KEY, target);
+
+                el.backBtn.href = `index.html?lang=${encodeURIComponent(target)}`;
+                el.backBtn.textContent = data.backBtn;
+                el.toggleLightsBtn.textContent = data.toggleLightsBtn;
+                el.blizzardBtn.textContent = data.blizzardBtn;
+                el.sparklerBtn.textContent = data.sparklerBtn;
+                el.crackerBtn.textContent = data.crackerBtn;
+                el.fireworkBtn.textContent = data.fireworkBtn;
+                el.clockLabel.textContent = data.clockLabel;
+                el.chimesBtn.textContent = data.chimesBtn;
+                el.wishInput.placeholder = data.wishPlaceholder;
+                el.wishSubmit.textContent = data.wishSubmit;
+                el.wishInput.setAttribute("aria-label", data.wishAria || (target === "ru" ? "Новогоднее желание" : "New Year wish"));
+                el.languageNav.setAttribute("aria-label", data.languageLabel || (target === "ru" ? "Выбор языка поздравления" : "Choose greeting language"));
+                el.midnightBar.setAttribute("aria-label", data.midnightAria || (target === "ru" ? "Полночь, бой курантов и желание" : "Midnight, clock chimes, and a wish"));
+                el.tree.setAttribute("aria-label", data.treeAria || (target === "ru" ? "Новогодняя ёлка с украшениями" : "Decorated holiday tree"));
+                el.itemField.setAttribute("aria-label", data.collectionAria || (target === "ru" ? "Новогодние украшения вокруг ёлки" : "Holiday decorations around the tree"));
+                el.badgeTL.innerHTML = data.badges ? data.badges[0] : data.badgeTL;
+                el.badgeTR.innerHTML = data.badges ? data.badges[1] : data.badgeTR;
+                el.badgeBL.innerHTML = data.badges ? data.badges[2] : data.badgeBL;
+                el.badgeBR.innerHTML = data.badges ? data.badges[3] : data.badgeBR;
+                el.tagToast.classList.remove("show");
+                el.tagToast.textContent = "";
+                el.title.textContent = data.title;
+                document.title = data.pageTitle || data.title.replace(/^#\s*🌌\s*/, "");
+
+                if (el.wishStatus.classList.contains("show")) {
+                    const wish = el.wishStatus.dataset.wish || "";
+                    el.wishStatus.textContent = wish ? data.wishNamed(wish) : data.wishSecret;
+                }
+
+                charNodes.forEach(({ key, img, label, bubble }) => {
+                    const name = data.chars[key] || key;
+                    if (img) img.alt = name;
+                    if (label) label.textContent = name;
+                    bubble.textContent = data.speeches[key] || "";
+                });
+
+                const frag = document.createDocumentFragment();
+                data.paragraphs.forEach((text) => {
+                    const p = document.createElement("p");
+                    p.textContent = text;
+                    frag.appendChild(p);
+                });
+                const peace = document.createElement("p");
+                peace.className = "ny-peace-line";
+                peace.textContent = data.peace;
+                frag.appendChild(peace);
+                el.body.replaceChildren(frag);
+
+                renderScatteredItems(data);
+                el.langBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === target));
+            }
+
+            function renderEasterEggGreeting() {
+                easterEggActive = true;
+                document.documentElement.lang = "grc";
+                el.title.textContent = ANCIENT_GREEK_EASTER_EGG.title;
+
+                const frag = document.createDocumentFragment();
+                ANCIENT_GREEK_EASTER_EGG.paragraphs.forEach((text) => {
+                    const p = document.createElement("p");
+                    p.textContent = text;
+                    frag.appendChild(p);
+                });
+
+                const peace = document.createElement("p");
+                peace.className = "ny-peace-line";
+                peace.textContent = ANCIENT_GREEK_EASTER_EGG.peace;
+                frag.appendChild(peace);
+
+                el.body.replaceChildren(frag);
+                el.langBtns.forEach((btn) => btn.classList.remove("active"));
+            }
+
+            el.langBtns.forEach((btn) => {
+                btn.addEventListener("click", () => renderLang(btn.dataset.lang));
+            });
+
+            charNodes.forEach((node) => {
+                node.spot.addEventListener("click", () => {
+                    charNodes.forEach((other) => {
+                        other.spot.classList.remove("speaking");
+                        clearTimeout(other.timer);
+                    });
+                    node.spot.classList.add("speaking");
+                    node.timer = setTimeout(() => node.spot.classList.remove("speaking"), 3200);
+
+                    const luckyChar = charNodes[Math.floor(Math.random() * charNodes.length)];
+                    if (luckyChar && node.key === luckyChar.key && Math.random() < 0.5) {
+                        if (easterEggActive) {
+                            renderLang(getInitialLang());
+                        } else {
+                            renderEasterEggGreeting();
+                        }
+                    }
+                });
+            });
+
+            if (el.garland) {
+                const items = [];
+                for (let i = 0; i < 24; i++) {
+                    const bulb = document.createElement("span");
+                    bulb.className = "ny-bulb";
+                    items.push(bulb);
+                    if (i % 3 === 1) {
+                        const icicle = document.createElement("span");
+                        icicle.className = "ny-icicle";
+                        items.push(icicle);
+                    }
+                }
+                el.garland.replaceChildren(...items);
+            }
+
+            el.toggleLightsBtn.addEventListener("click", () => {
+                document.body.classList.toggle("lights-off");
+            });
+
+            const ctx = el.canvas.getContext("2d");
+            const sceneCtx = el.sceneCanvas.getContext("2d");
+            let w = (el.canvas.width = window.innerWidth);
+            let h = (el.canvas.height = window.innerHeight);
+            let blizzardMode = false;
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            function createFlake(width, height, foreground) {
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: foreground ? 1 + Math.random() * 2.8 : 0.7 + Math.random() * 2.2,
+                    vy: foreground ? 0.9 + Math.random() * 2.1 : 0.65 + Math.random() * 1.55,
+                    vx: (Math.random() - 0.5) * (foreground ? 0.8 : 0.65),
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: 0.3 + Math.random() * 0.58,
+                    isCrystal: Math.random() < 0.22
+                };
+            }
+            const flakes = Array.from({ length: reducedMotion ? 0 : 150 }, () => createFlake(w, h, false));
+            const sceneBounds = el.scene.getBoundingClientRect();
+            let sceneWidth = sceneBounds.width;
+            let sceneHeight = sceneBounds.height;
+            const sceneFlakes = Array.from({ length: reducedMotion ? 0 : 110 }, () => createFlake(sceneWidth, sceneHeight, true));
+
+            function resizeCanvases() {
+                w = el.canvas.width = window.innerWidth;
+                h = el.canvas.height = window.innerHeight;
+
+                const bounds = el.scene.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                sceneWidth = bounds.width;
+                sceneHeight = bounds.height;
+                el.sceneCanvas.width = Math.round(sceneWidth * pixelRatio);
+                el.sceneCanvas.height = Math.round(sceneHeight * pixelRatio);
+                sceneCtx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                sceneFlakes.forEach((flake) => {
+                    flake.x = Math.random() * sceneWidth;
+                    flake.y = Math.random() * sceneHeight;
+                });
+            }
+
+            window.addEventListener("resize", resizeCanvases);
+            resizeCanvases();
+
+            function setBlizzardMode(enabled) {
+                blizzardMode = enabled;
+                el.blizzardBtn.classList.toggle("active-mode", enabled);
+                document.body.classList.toggle("frost-boost", enabled);
+                document.body.classList.toggle("blizzard-active", enabled);
+            }
+
+            const sparks = [];
+            const confetti = [];
+            const palette = ["#fde047", "#38bdf8", "#f87171", "#4ade80", "#f472b6", "#ffffff", "#fb923c"];
+
+            function spawnFirework(cx = w * (0.2 + Math.random() * 0.6), cy = h * (0.15 + Math.random() * 0.3)) {
+                const color = palette[Math.floor(Math.random() * palette.length)];
+                for (let i = 0; i < 42; i++) {
+                    const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.15;
+                    const speed = 2.2 + Math.random() * 4.5;
+                    sparks.push({
+                        x: cx, y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        size: 2 + Math.random() * 2.2,
+                        color
+                    });
+                }
+            }
+
+            function spawnSparklerBurst(cx = w * 0.5, cy = h * 0.42) {
+                for (let i = 0; i < 55; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 1.5 + Math.random() * 5.2;
+                    sparks.push({
+                        x: cx + (Math.random() - 0.5) * 80,
+                        y: cy + (Math.random() - 0.5) * 40,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        size: 1.6 + Math.random() * 1.8,
+                        color: i % 2 === 0 ? "#fef08a" : "#ffffff"
+                    });
+                }
+            }
+
+            function spawnCrackerConfetti() {
+                for (let i = 0; i < 70; i++) {
+                    confetti.push({
+                        x: w * (0.15 + Math.random() * 0.7),
+                        y: h * 0.25,
+                        vx: (Math.random() - 0.5) * 6,
+                        vy: -3 - Math.random() * 4,
+                        rot: Math.random() * Math.PI * 2,
+                        vrot: (Math.random() - 0.5) * 0.2,
+                        w: 8 + Math.random() * 6,
+                        h: 4 + Math.random() * 4,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        alpha: 1
+                    });
+                }
+            }
+
+            el.blizzardBtn.addEventListener("click", () => {
+                setBlizzardMode(!blizzardMode);
+            });
+
+            el.sparklerBtn.addEventListener("click", () => {
+                spawnSparklerBurst(w * 0.35, h * 0.4);
+                spawnSparklerBurst(w * 0.65, h * 0.4);
+            });
+
+            el.crackerBtn.addEventListener("click", () => {
+                spawnCrackerConfetti();
+                spawnFirework(w * 0.5, h * 0.22);
+            });
+
+            el.fireworkBtn.addEventListener("click", () => {
+                spawnFirework();
+                setTimeout(() => spawnFirework(), 220);
+                setTimeout(() => spawnFirework(), 440);
+            });
+
+            let countdownSec = 5;
+            let chimesRunning = false;
+
+            function triggerMidnightChimes() {
+                if (chimesRunning) return;
+                chimesRunning = true;
+                el.clockTime.textContent = "00:00:00 🥂";
+                el.chimesBtn.classList.add("active-mode");
+
+                let strikes = 0;
+                const interval = setInterval(() => {
+                    strikes++;
+                    spawnFirework();
+                    spawnSparklerBurst(w * 0.5, h * 0.35);
+                    if (strikes >= 6) {
+                        clearInterval(interval);
+                        chimesRunning = false;
+                        el.chimesBtn.classList.remove("active-mode");
+                    }
+                }, 450);
+            }
+
+            setInterval(() => {
+                if (chimesRunning) return;
+                if (countdownSec > 0) {
+                    const s = String(60 - countdownSec).padStart(2, "0");
+                    el.clockTime.textContent = `23:59:${s}`;
+                    countdownSec--;
+                } else {
+                    el.clockTime.textContent = "00:00:00";
+                }
+            }, 1000);
+
+            el.chimesBtn.addEventListener("click", triggerMidnightChimes);
+
+            el.wishForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const text = el.wishInput.value.trim();
+                const data = I18N[currentLang] || I18N.ru;
+                el.wishStatus.classList.add("show");
+                el.wishStatus.dataset.wish = text;
+                el.wishStatus.textContent = text ? data.wishNamed(text) : data.wishSecret;
+                el.wishInput.value = "";
+                spawnSparklerBurst(w * 0.5, h * 0.3);
+                spawnFirework(w * 0.5, h * 0.2);
+            });
+
+            function drawSnowflakeCrystal(context, x, y, r) {
+                context.strokeStyle = "#e0f2fe";
+                context.lineWidth = 1.2;
+                context.beginPath();
+                for (let a = 0; a < 3; a++) {
+                    const ang = (Math.PI / 3) * a;
+                    context.moveTo(x - Math.cos(ang) * r * 1.6, y - Math.sin(ang) * r * 1.6);
+                    context.lineTo(x + Math.cos(ang) * r * 1.6, y + Math.sin(ang) * r * 1.6);
+                }
+                context.stroke();
+            }
+
+            function loop() {
+                ctx.clearRect(0, 0, w, h);
+
+                const gust = blizzardMode ? 6.5 + Math.sin(performance.now() / 170) * 2.8 : 0;
+                const fallBoost = blizzardMode ? 2.6 : 1;
+
+                for (const f of flakes) {
+                    f.phase += 0.025;
+                    f.x += f.vx + gust + Math.sin(f.phase) * (blizzardMode ? 2 : 0.8);
+                    f.y += f.vy * fallBoost;
+                    if (f.y > h - 14) { f.x = Math.random() * w; f.y = -10; }
+                    if (f.x < -12) f.x = w + 12;
+                    if (f.x > w + 12) f.x = -12;
+
+                    ctx.save();
+                    ctx.globalAlpha = f.alpha;
+                    if (f.isCrystal) {
+                        drawSnowflakeCrystal(ctx, f.x, f.y, f.r);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                sceneCtx.clearRect(0, 0, sceneWidth, sceneHeight);
+                const sceneWind = blizzardMode ? 7 + Math.sin(performance.now() / 150) * 3 : 0;
+                for (const f of sceneFlakes) {
+                    f.phase += 0.035;
+                    f.x += f.vx + sceneWind + Math.sin(f.phase) * (blizzardMode ? 2.4 : 0.9);
+                    f.y += f.vy * (blizzardMode ? 2.8 : 1);
+                    if (f.y > sceneHeight + 8) { f.x = Math.random() * sceneWidth; f.y = -8; }
+                    if (f.x < -12) f.x = sceneWidth + 12;
+                    if (f.x > sceneWidth + 12) f.x = -12;
+
+                    sceneCtx.save();
+                    sceneCtx.globalAlpha = f.alpha * (blizzardMode ? 0.95 : 0.72);
+                    if (blizzardMode && !f.isCrystal) {
+                        sceneCtx.strokeStyle = "#e0f2fe";
+                        sceneCtx.lineWidth = Math.max(0.7, f.r * 0.55);
+                        sceneCtx.beginPath();
+                        sceneCtx.moveTo(f.x, f.y);
+                        sceneCtx.lineTo(f.x - sceneWind * 2.5, f.y - f.vy * 2.4);
+                        sceneCtx.stroke();
+                    } else if (f.isCrystal) {
+                        drawSnowflakeCrystal(sceneCtx, f.x, f.y, f.r);
+                    } else {
+                        sceneCtx.beginPath();
+                        sceneCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        sceneCtx.fillStyle = "#ffffff";
+                        sceneCtx.fill();
+                    }
+                    sceneCtx.restore();
+                }
+
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const s = sparks[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.vy += 0.05;
+                    s.alpha -= 0.018;
+                    if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, s.alpha);
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                    ctx.fillStyle = s.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                for (let i = confetti.length - 1; i >= 0; i--) {
+                    const c = confetti[i];
+                    c.x += c.vx + Math.sin(c.rot) * 0.8;
+                    c.y += c.vy;
+                    c.vy += 0.14;
+                    c.rot += c.vrot;
+                    c.alpha -= 0.008;
+                    if (c.alpha <= 0 || c.y > h) { confetti.splice(i, 1); continue; }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, c.alpha);
+                    ctx.translate(c.x, c.y);
+                    ctx.rotate(c.rot);
+                    ctx.fillStyle = c.color;
+                    ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                    ctx.restore();
+                }
+
+                if (!reducedMotion) requestAnimationFrame(loop);
+            }
+
+            renderLang(getInitialLang());
+            if (!reducedMotion) requestAnimationFrame(loop);
+        })();
+    </script>
+</body>
+</html>

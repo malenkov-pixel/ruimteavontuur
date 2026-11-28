@@ -3,18 +3,19 @@
 
     const W_KEY = "siteWinterTheme";
     const H_KEY = "siteHalloweenTheme";
+    const GREETING_PAGE_URL = "new-year.html"; // <-- при необходимости замени на имя своего файла страницы
 
     const W_TEXT = {
-        ru: { off: "❄️ Зима холода одинокие дома", on: "❄️ Зима холода одинокие дома: ВКЛ" },
-        kk: { off: "❄️ Аяз, суық, жалғыз үйлер", on: "❄️ Аяз, суық, жалғыз үйлер: ҚОСУЛЫ" },
-        cs: { off: "❄️ Zima, mrazy, osamělé domy", on: "❄️ Zima, mrazy, osamělé domy: ZAP" },
-        en: { off: "❄️ Winter, frost, lonely houses", on: "❄️ Winter, frost, lonely houses: ON" },
-        de: { off: "❄️ Winter, Kälte, einsame Häuser", on: "❄️ Winter, Kälte, einsame Häuser: AN" },
-        fr: { off: "❄️ Hiver, froid, maisons solitaires", on: "❄️ Hiver, froid, maisons solitaires : ACTIVÉ" },
-        es: { off: "❄️ Invierno, frío, casas solitarias", on: "❄️ Invierno, frío, casas solitarias: SÍ" },
-        it: { off: "❄️ Inverno, freddo, case solitarie", on: "❄️ Inverno, freddo, case solitarie: ON" },
-        pl: { off: "❄️ Zima, mrozy, samotne domy", on: "❄️ Zima, mrozy, samotne domy: WŁ." },
-        nl: { off: "❄️ Winter, kou, eenzame huizen", on: "❄️ Winter, kou, eenzame huizen: AAN" }
+        ru: { off: "❄️ Зима холода одинокие дома", on: "❄️ Зима холода одинокие дома: ВКЛ", greetingBtn: "Новогоднее поздравление" },
+        kk: { off: "❄️ Аяз, суық, жалғыз үйлер", on: "❄️ Аяз, суық, жалғыз үйлер: ҚОСУЛЫ", greetingBtn: "Жаңа жылдық құттықтау" },
+        cs: { off: "❄️ Zima, mrazy, osamělé domy", on: "❄️ Zima, mrazy, osamělé domy: ZAP", greetingBtn: "Novoroční přání" },
+        en: { off: "❄️ Winter, frost, lonely houses", on: "❄️ Winter, frost, lonely houses: ON", greetingBtn: "New Year Greeting" },
+        de: { off: "❄️ Winter, Kälte, einsame Häuser", on: "❄️ Winter, Kälte, einsame Häuser: AN", greetingBtn: "Neujahrsgruß" },
+        fr: { off: "❄️ Hiver, froid, maisons solitaires", on: "❄️ Hiver, froid, maisons solitaires : ACTIVÉ", greetingBtn: "Vœux du Nouvel An" },
+        es: { off: "❄️ Invierno, frío, casas solitarias", on: "❄️ Invierno, frío, casas solitarias: SÍ", greetingBtn: "Felicitación de Año Nuevo" },
+        it: { off: "❄️ Inverno, freddo, case solitarie", on: "❄️ Inverno, freddo, case solitarie: ON", greetingBtn: "Auguri di Capodanno" },
+        pl: { off: "❄️ Zima, mrozy, samotne domy", on: "❄️ Zima, mrozy, samotne domy: WŁ.", greetingBtn: "Noworoczne życzenia" },
+        nl: { off: "❄️ Winter, kou, eenzame huizen", on: "❄️ Winter, kou, eenzame huizen: AAN", greetingBtn: "Nieuwjaarswens" }
     };
 
     const OLD_IDS = [
@@ -24,7 +25,8 @@
         "persistentDrift",
         "winterSnowFullLayer",
         "winterFullSnowdrift",
-        "winterSnow"
+        "winterSnow",
+        "newYearGreetingModal"
     ];
 
     function cleanupOld() {
@@ -116,6 +118,206 @@
     let h = window.innerHeight;
     let driftHeight = BASE_DRIFT;
     const flakes = [];
+
+    function ensureGreetingStyles() {
+        if (document.getElementById("newYearGlobeButtonStyle")) return;
+        const st = document.createElement("style");
+        st.id = "newYearGlobeButtonStyle";
+        st.textContent = `
+            #newYearGreetingButton {
+                position: fixed;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                min-width: 210px;
+                padding: 10px 22px;
+                border-radius: 999px;
+                border: 1.5px solid rgba(228, 248, 255, 0.85);
+                background:
+                    radial-gradient(135% 100% at 50% 6%, rgba(255, 255, 255, 0.46) 0%, rgba(175, 226, 255, 0.16) 40%, rgba(14, 38, 74, 0.82) 100%),
+                    linear-gradient(180deg, rgba(196, 236, 255, 0.24) 0%, rgba(12, 28, 54, 0.9) 100%);
+                box-shadow:
+                    inset 0 2px 7px rgba(255, 255, 255, 0.72),
+                    inset 0 -9px 15px rgba(185, 230, 255, 0.28),
+                    0 8px 22px rgba(5, 16, 36, 0.58),
+                    0 0 18px rgba(145, 214, 255, 0.28);
+                color: #ffffff;
+                font-size: 0.94rem;
+                font-weight: 700;
+                letter-spacing: 0.2px;
+                text-decoration: none;
+                text-shadow: 0 1px 8px rgba(4, 15, 34, 0.9);
+                cursor: pointer;
+                overflow: hidden;
+                isolation: isolate;
+                z-index: 2147483645;
+                transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            }
+            body.winter-mode #newYearGreetingButton {
+                display: inline-flex;
+            }
+            #newYearGreetingButton::before {
+                content: "";
+                position: absolute;
+                top: -36%;
+                left: 8%;
+                right: 8%;
+                height: 64%;
+                border-radius: 999px;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.04) 100%);
+                pointer-events: none;
+                z-index: 1;
+            }
+            #newYearGreetingButton::after {
+                content: "";
+                position: absolute;
+                left: -6%;
+                right: -6%;
+                bottom: -6px;
+                height: 15px;
+                border-radius: 50%;
+                background: radial-gradient(ellipse at center, rgba(242, 251, 255, 0.98) 0%, rgba(198, 232, 255, 0.62) 65%, transparent 100%);
+                box-shadow: 0 0 10px rgba(225, 245, 255, 0.75);
+                pointer-events: none;
+                z-index: 2;
+            }
+            #newYearGreetingButton:hover {
+                transform: translateX(-50%) translateY(-2px) scale(1.02);
+                border-color: rgba(255, 255, 255, 0.98);
+                box-shadow:
+                    inset 0 2px 8px rgba(255, 255, 255, 0.85),
+                    inset 0 -9px 16px rgba(195, 235, 255, 0.36),
+                    0 12px 26px rgba(8, 24, 52, 0.68),
+                    0 0 24px rgba(170, 226, 255, 0.45);
+            }
+            #newYearGreetingButton:active {
+                transform: translateX(-50%) translateY(0) scale(0.99);
+            }
+            .ny-globe-snow {
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                z-index: 1;
+            }
+            .ny-globe-flake {
+                position: absolute;
+                top: -8px;
+                border-radius: 50%;
+                background: #ffffff;
+                box-shadow: 0 0 4px rgba(255, 255, 255, 0.92);
+                animation: nyGlobeFall linear infinite;
+            }
+            .ny-globe-label {
+                position: relative;
+                z-index: 3;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                white-space: nowrap;
+            }
+            @keyframes nyGlobeFall {
+                0% {
+                    transform: translate3d(0, -6px, 0);
+                    opacity: 0.95;
+                }
+                85% {
+                    opacity: 0.95;
+                }
+                100% {
+                    transform: translate3d(var(--ny-drift, 6px), 46px, 0);
+                    opacity: 0.45;
+                }
+            }
+        `;
+        (document.head || document.documentElement).appendChild(st);
+    }
+
+    function populateGlobeSnow(btn) {
+        if (!btn || btn.querySelector(".ny-globe-snow")) return;
+        const snowWrap = document.createElement("span");
+        snowWrap.className = "ny-globe-snow";
+        snowWrap.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < 18; i++) {
+            const flake = document.createElement("span");
+            flake.className = "ny-globe-flake";
+            const size = (2 + Math.random() * 2.4).toFixed(1);
+            const dur = (1.6 + Math.random() * 2.1).toFixed(2);
+            const delay = (-Math.random() * 3).toFixed(2);
+            const drift = ((Math.random() - 0.5) * 16).toFixed(1);
+            flake.style.width = `${size}px`;
+            flake.style.height = `${size}px`;
+            flake.style.left = `${(6 + Math.random() * 88).toFixed(1)}%`;
+            flake.style.animationDuration = `${dur}s`;
+            flake.style.animationDelay = `${delay}s`;
+            flake.style.setProperty("--ny-drift", `${drift}px`);
+            snowWrap.appendChild(flake);
+        }
+        btn.insertBefore(snowWrap, btn.firstChild);
+    }
+
+    function findEncyclopediaAndAtlas() {
+        const candidates = Array.from(document.querySelectorAll("a, button, div, span"));
+        let encEl = null;
+        let atlasEl = null;
+
+        for (const el of candidates) {
+            if (el.id === "newYearGreetingButton" || el.closest("#newYearGreetingButton")) continue;
+            if (el.children.length > 4) continue;
+            const txt = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+            if (!txt || txt.length > 70) continue;
+
+            if (!encEl && (txt.includes("энциклопед") || txt.includes("encycloped"))) {
+                encEl = el.closest("a, button, .nav-btn, .menu-btn, .home-btn") || el;
+            }
+            if (!atlasEl && (txt.includes("атлас") || txt.includes("atlas"))) {
+                const candidate = el.closest("a, button, .pomni-atlas-btn, .pomni-atlas-card, [class*='atlas' i]") || el;
+                const r = candidate.getBoundingClientRect();
+                if (r.width >= 60 && r.height >= 60) {
+                    atlasEl = candidate;
+                } else if (!atlasEl) {
+                    atlasEl = candidate;
+                }
+            }
+        }
+
+        return { encEl, atlasEl };
+    }
+
+    function positionNewYearButton(btn) {
+        if (!btn) return;
+        const { encEl, atlasEl } = findEncyclopediaAndAtlas();
+        const encRect = encEl ? encEl.getBoundingClientRect() : null;
+        const atlasRect = atlasEl ? atlasEl.getBoundingClientRect() : null;
+
+        const hasEnc = encRect && encRect.width > 0 && encRect.height > 0;
+        const hasAtlas = atlasRect && atlasRect.width > 0 && atlasRect.height > 0;
+        if (!hasEnc && !hasAtlas) return;
+
+        const btnHeight = btn.offsetHeight || 40;
+        let centerX;
+        let topY;
+
+        if (hasEnc && hasAtlas) {
+            centerX = atlasRect.left + atlasRect.width / 2;
+            const gapMid = (encRect.bottom + atlasRect.top) / 2;
+            topY = gapMid - btnHeight / 2;
+        } else if (hasEnc) {
+            centerX = encRect.left + encRect.width / 2;
+            topY = encRect.bottom + 8;
+        } else {
+            centerX = atlasRect.left + atlasRect.width / 2;
+            topY = atlasRect.top - btnHeight - 8;
+        }
+
+        btn.style.left = `${Math.round(centerX)}px`;
+        btn.style.top = `${Math.round(topY)}px`;
+        btn.style.transform = "translateX(-50%)";
+    }
+
+    function ensureNewYearButton() {
+        const existing = document.getElementById("newYearGreetingButton");
+        if (existing) existing.remove();
+    }
 
     function ensureCanvas() {
         if (!document.body) return null;
@@ -365,6 +567,7 @@
             if (!document.getElementById("winterSanta")) {
                 document.body.appendChild(createSantaElement());
             }
+            ensureNewYearButton();
         }
 
         if (!document.getElementById("winterGarland")) {
@@ -405,6 +608,12 @@
         if (!btn) return;
         const dict = W_TEXT[wLang()] || W_TEXT.ru;
         btn.textContent = document.body.classList.contains("winter-mode") ? dict.on : dict.off;
+
+        const nyBtn = document.getElementById("newYearGreetingButton");
+        const nyLabel = nyBtn && nyBtn.querySelector(".ny-globe-label");
+        if (nyLabel && nyLabel.textContent !== dict.greetingBtn) {
+            nyLabel.textContent = dict.greetingBtn;
+        }
     }
 
     function wSetMode(enable) {
@@ -423,6 +632,7 @@
         if (enable) {
             driftHeight = BASE_DRIFT;
             resetFlakes(true);
+            ensureNewYearButton();
         } else if (ctx) {
             ctx.clearRect(0, 0, w, h);
         }
@@ -451,7 +661,9 @@
         if (btn) {
             e.preventDefault();
             wSetMode(!document.body.classList.contains("winter-mode"));
+            return;
         }
+
         const hBtn = e.target && e.target.closest && (e.target.closest("#halloweenThemeButton") || e.target.closest("#gardenThemeBtn"));
         if (hBtn) {
             setTimeout(() => {
@@ -460,7 +672,9 @@
         }
     });
 
-    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("resize", () => {
+        resizeCanvas();
+    });
 
     document.addEventListener("DOMContentLoaded", () => {
         wEnsureNodes();
@@ -469,6 +683,7 @@
 
         setInterval(() => {
             cleanupOld();
+            ensureNewYearButton();
             wUpdateLabel();
             wAddHats();
             if (document.body.classList.contains("winter-mode")) {
