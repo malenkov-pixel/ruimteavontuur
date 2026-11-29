@@ -1,3 +1,4 @@
+document.documentElement.dataset.localizationManaged = "true";
 let kainLanguage=localStorage.getItem("siteLanguage")||"ru";const kainTranslations={ru:{title:"📚 Энциклопедия Кейна",subtitle:"История рождения и развития планет Солнечной системы.",back:"← Космическое приключение",cards:["Рождение Солнечной системы","Формирование каменных планет","Рождение гигантов","Как появилась Земля","Рождение Луны","Миры за Нептуном"],texts:["Около 4,6 млрд лет назад огромное облако газа и пыли начало сжиматься под действием гравитации. В центре сформировалось молодое Солнце, а вокруг него возник вращающийся протопланетный диск.","Во внутренней части диска температура была выше. Здесь сталкивались и объединялись твёрдые частицы, постепенно образуя Меркурий, Венеру, Землю и Марс.","Дальше от Солнца было холоднее, поэтому крупные зародыши могли накопить много льда и газа. Так сформировались Юпитер, Сатурн, Уран и Нептун.","Земля росла из столкновений планетезималей. После формирования она постепенно остыла, сформировались кора, океаны и атмосфера, а позднее возникла жизнь.","Согласно наиболее принятой модели, молодая Земля столкнулась с крупным небесным телом. Из выброшенного материала вокруг Земли сформировалась Луна.","За орбитой Нептуна сохранилось множество ледяных тел. Среди них находятся Плутон и другие карликовые планеты пояса Койпера и рассеянного диска."]},es:{title:"📚 Enciclopedia de Kain",subtitle:"Historia del nacimiento y evolución de los planetas del Sistema Solar.",back:"← Aventura espacial",cards:["Nacimiento del Sistema Solar","Formación de los planetas rocosos","Nacimiento de los gigantes","Cómo apareció la Tierra","Nacimiento de la Luna","Mundos más allá de Neptuno"],texts:["Hace unos 4.600 millones de años, una enorme nube de gas y polvo comenzó a colapsar por la gravedad. En el centro nació el Sol y alrededor se formó un disco protoplanetario.","En la región interior del disco hacía más calor. Las partículas sólidas chocaron y se unieron hasta formar Mercurio, Venus, la Tierra y Marte.","Más lejos del Sol hacía más frío, lo que permitió a grandes núcleos acumular hielo y gas. Así surgieron Júpiter, Saturno, Urano y Neptuno.","La Tierra creció mediante colisiones de planetesimales. Después se enfrió y desarrolló corteza, océanos y atmósfera; mucho más tarde apareció la vida.","Según el modelo más aceptado, la Tierra joven chocó con un cuerpo grande. El material expulsado terminó formando la Luna.","Más allá de Neptuno quedaron muchos cuerpos helados, entre ellos Plutón y otros planetas enanos del cinturón de Kuiper y del disco disperso."]},it:{title:"📚 Enciclopedia di Kain",subtitle:"La storia della nascita e dell'evoluzione dei pianeti del Sistema Solare.",back:"← Avventura spaziale",cards:["Nascita del Sistema Solare","Formazione dei pianeti rocciosi","Nascita dei giganti","Come è nata la Terra","Nascita della Luna","Mondi oltre Nettuno"],texts:["Circa 4,6 miliardi di anni fa, un'enorme nube di gas e polvere iniziò a collassare sotto la gravità. Al centro nacque il giovane Sole e intorno si formò un disco protoplanetario.","Nella parte interna del disco la temperatura era più alta. Le particelle solide si scontrarono e si unirono, formando Mercurio, Venere, la Terra e Marte.","Più lontano dal Sole faceva più freddo, permettendo ai grandi nuclei di accumulare ghiaccio e gas. Nacquero così Giove, Saturno, Urano e Nettuno.","La Terra crebbe attraverso collisioni tra planetesimi. In seguito si raffreddò e sviluppò crosta, oceani e atmosfera; molto più tardi comparve la vita.","Secondo il modello più accettato, la Terra giovane entrò in collisione con un grande corpo celeste. Il materiale espulso formò la Luna.","Oltre Nettuno sono rimasti molti corpi ghiacciati, tra cui Plutone e altri pianeti nani della fascia di Kuiper e del disco diffuso."]}};
 /* Дополняем локализацию энциклопедии Кейна до всех десяти языков. */
 kainTranslations.kk = {
@@ -41,6 +42,74 @@ kainTranslations.nl = {
   cards:["Het ontstaan van het zonnestelsel","De vorming van rotsplaneten","De geboorte van de reuzen","Hoe de aarde ontstond","De geboorte van de maan","Werelden voorbij Neptunus"],
   texts:["Ongeveer 4,6 miljard jaar geleden begon een enorme wolk van gas en stof door de zwaartekracht samen te trekken. In het midden ontstond de jonge zon, met een draaiende protoplanetaire schijf eromheen.","In het binnenste deel van de schijf was het warmer. Vaste deeltjes botsten en klonterden samen en vormden geleidelijk Mercurius, Venus, de aarde en Mars.","Verder van de zon was het kouder, waardoor grote planeetkernen veel ijs en gas konden verzamelen. Zo ontstonden Jupiter, Saturnus, Uranus en Neptunus.","De aarde groeide door botsingen tussen planetesimalen. Later koelde ze geleidelijk af en ontstonden de korst, oceanen en atmosfeer; leven ontstond veel later.","Volgens het meest geaccepteerde model botste de jonge aarde met een groot hemellichaam. Uit het weggeslingerde materiaal vormde zich de maan.","Voorbij de baan van Neptunus zijn veel ijzige objecten overgebleven, waaronder Pluto en andere dwergplaneten in de Kuipergordel en de verstrooide schijf."],
   footer:"🌌 Caines encyclopedie © 2026"
+};
+kainTranslations.uk = {
+    title: "📚 Енциклопедія Кейна",
+    subtitle: "Історія народження та розвитку планет Сонячної системи.",
+    back: "← Космічна пригода",
+    cards: [
+        "Народження Сонячної системи",
+        "Формування кам'янистих планет",
+        "Народження гігантів",
+        "Як з'явилася Земля",
+        "Народження Місяця",
+        "Світи за Нептуном"
+    ],
+    texts: [
+        "Близько 4,6 мільярда років тому величезна хмара газу й пилу почала стискатися під дією гравітації. У центрі сформувалося молоде Сонце, а навколо нього виник протопланетний диск.",
+        "У внутрішній частині диска температура була вищою. Тут стикалися й об'єднувалися тверді частинки, поступово утворивши Меркурій, Венеру, Землю та Марс.",
+        "Далі від Сонця було холодніше, тому великі зародки планет змогли накопичити багато льоду й газу. Так сформувалися Юпітер, Сатурн, Уран і Нептун.",
+        "Земля зростала внаслідок зіткнень планетезималей. Після формування вона поступово охолола, утворилися кора, океани та атмосфера, а згодом виникло життя.",
+        "Згідно з найпоширенішою моделлю, молода Земля зіткнулася з великим небесним тілом. З викинутого матеріалу навколо Землі сформувався Місяць.",
+        "За орбітою Нептуна збереглося багато крижаних тіл. Серед них — Плутон та інші карликові планети поясу Койпера й розсіяного диска."
+    ],
+    footer: "🌌 Енциклопедія Кейна © 2026"
+};
+
+kainTranslations.bg = {
+    title: "📚 Енциклопедия на Кейн",
+    subtitle: "История на раждането и развитието на планетите в Слънчевата система.",
+    back: "← Космическо приключение",
+    cards: [
+        "Раждане на Слънчевата система",
+        "Формиране на скалистите планети",
+        "Раждане на гигантите",
+        "Как се е появила Земята",
+        "Раждане на Луната",
+        "Светове отвъд Нептун"
+    ],
+    texts: [
+        "Преди около 4,6 милиарда години огромен облак от газ и прах започнал да се свива под действието на гравитацията. В центъра се формирало младото Слънце, а около него — протопланетен диск.",
+        "Във вътрешната част на диска температурата била по-висока. Там твърдите частици се сблъсквали и сливали, образувайки Меркурий, Венера, Земята и Марс.",
+        "По-далеч от Слънцето било по-студено, затова големите зародиши натрупали много лед и газ. Така се образували Юпитер, Сатурн, Уран и Нептун.",
+        "Земята нараснала чрез сблъсъци на планетезимали. След формирането си постепенно изстинала, появили се кора, океани и атмосфера, а по-късно — и живот.",
+        "Според най-приетия модел младата Земя се е сблъскала с голямо небесно тяло. От изхвърления материал около Земята се е образувала Луната.",
+        "Отвъд орбитата на Нептун са се запазили много ледени тела. Сред тях са Плутон и други планети джуджета от пояса на Кайпер и разсеяния диск."
+    ],
+    footer: "🌌 Енциклопедия на Кейн © 2026"
+};
+
+kainTranslations.mn = {
+    title: "📚 Кейний нэвтэрхий толь",
+    subtitle: "Нарны аймгийн гарагуудын үүсэл ба хөгжлийн түүх.",
+    back: "← Сансрын адал явдал",
+    cards: [
+        "Нарны аймгийн үүсэл",
+        "Чулуурхаг гарагуудын бүрэлдэлт",
+        "Аварга гарагуудын үүсэл",
+        "Дэлхий хэрхэн үүссэн бэ",
+        "Сарны үүсэл",
+        "Далайн вангийн цаадах ертөнцүүд"
+    ],
+    texts: [
+        "Ойролцоогоор 4.6 тэрбум жилийн өмнө хий болон тоосны аварга үүл таталцлын хүчээр агшиж эхэлжээ. Төвд нь залуу Нар үүсэж, эргэн тойронд нь гараг үүсэх диск тогтсон байна.",
+        "Дискийн дотоод хэсэгт температур илүү өндөр байв. Тэнд хатуу хэсгүүд мөргөлдөн нэгдсээр Буд, Сугар, Дэлхий болон Ангараг гарагийг үүсгэжээ.",
+        "Нарнаас цааш илүү хүйтэн байсан тул том цөмүүд их хэмжээний мөс, хий хуримтлуулж чаджээ. Ийнхүү Бархасбадь, Санчир, Тэнгэрийн ван, Далайн ван үүссэн юм.",
+        "Дэлхий планетезималуудын мөргөлдөөнөөр томорчээ. Үүссэнийхээ дараа аажмаар хөрч, царцдас, далай болон агаар мандал бий болж, хожим амьдрал үүссэн.",
+        "Хамгийн түгээмэл загвараар залуу Дэлхий том сансрын биеттэй мөргөлдсөн байна. Цацагдсан материалаас Дэлхийг тойрон Сар бүрэлджээ.",
+        "Далайн вангийн тойргоос цааш олон мөсөн биет хадгалагдан үлдсэн. Тэдгээрийн дунд Плутон болон Койперын бүс, сарнисан дискэд орших бусад одой гараг бий."
+    ],
+    footer: "🌌 Кейний нэвтэрхий толь © 2026"
 };
 kainTranslations.es.title = "📚 Enciclopedia de Caine";
 kainTranslations.es.cards = ["Nacimiento del Sistema Solar","Formación de los planetas rocosos","Nacimiento de los gigantes","Cómo se formó la Tierra","Nacimiento de la Luna","Mundos más allá de Neptuno"];

@@ -264,6 +264,21 @@
                 Nederlands
             </button>
 
+            <button onclick="changeLanguage('uk')">
+                <img src="images/ukraine.jpg" alt="Українська">
+                Українська
+            </button>
+
+            <button onclick="changeLanguage('bg')">
+                <img src="images/Bulgaria.jpg" alt="Български">
+                Български
+            </button>
+
+            <button onclick="changeLanguage('mn')">
+                <img src="images/Mongolia.jpg" alt="Монгол">
+                Монгол
+            </button>
+
         </div>
 
     </div>
@@ -560,7 +575,7 @@
                 <p id="planet-desc-pluto">Карликовая планета пояса Койпера.</p>
             </div>
 
-        </div><span class="ny-globe-label">Новогоднее вымвымвмпоздравлениеееее</span>
+        </div><span class="ny-globe-label"></span>
 
     </section>
 
@@ -1088,13 +1103,15 @@
     </div>
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261129"></script>
 <script src="winter-theme.js"></script>
+<script src="site-new-localizations.js?v=20261129"></script>
+<script src="index-language-extras.js?v=20261129"></script>
 <script>
 (() => {
     "use strict";
 
-    const LANGS = ["ru", "kk", "cs", "en", "de", "fr", "es", "it", "pl", "nl"];
+    const LANGS = ["ru", "kk", "cs", "en", "de", "fr", "es", "it", "pl", "nl", "uk", "bg", "mn"];
     const STORAGE_KEY = "site_lang";
     const REQUIRED_ATLAS_ACHIEVEMENTS = [
         "first-explorer",
@@ -1119,7 +1136,10 @@
         es: "🎄 Felicitación de Año Nuevo",
         it: "🎄 Auguri di Capodanno",
         pl: "🎄 Życzenia noworoczne",
-        nl: "🎄 Nieuwjaarswens"
+        nl: "🎄 Nieuwjaarswens",
+        uk: "🎄 Новорічне привітання",
+        bg: "🎄 Новогодишно поздравление",
+        mn: "🎄 Шинэ жилийн мэндчилгээ"
     };
 
     const isValidLang = (lang) => typeof lang === "string" && LANGS.includes(lang);

@@ -140,7 +140,7 @@
                 "эй, привет. заценил? тут кое-что свеженькое завезли.",
                 "добавился сад Королёра где ты можешь послушать его советы.",
                 "подкрутили зимнее настроение — сугробы, холода, всё как положено. если захочется уюта или праздничного вайба — включай и смотри, как преобразился космос.",
-                "ещё причесали переводы, чтобы ничего не отваливалось при смене языка — даже польский и нидерландский теперь в строю.",
+                "ещё причесали переводы, чтобы ничего не отваливалось при смене языка — теперь в строю 13 языков, включая польский, нидерландский, украинский, болгарский и монгольский.",
                 "заходи, осматривайся, жми кнопки. только в сугробах надолго не застревай — в космосе мороз не шутит.",
                 "и под конец мне обновили фон теперь чтобы выйти ты можешь на меня нажать.",
             ]
@@ -151,7 +151,7 @@
                 "әй, сәлем. байқадың ба? мұнда біраз жаңалық әкелінді.",
                 "патшашының бағы қосылды оның кеңестерін қайдан тыңдауға болады.",
                 "қысқы көңіл-күйді күшейттік — күртік қар, аяз, бәрі орнында. жылылық немесе мерекелік атмосфера қаласаң — қосып, ғарыштың қалай өзгергенін көр.",
-                "тіл ауыстырғанда ештеңе түсіп қалмас үшін аудармаларды да реттедік — тіпті поляк пен нидерланд тілдері де сапта.",
+                "тіл ауыстырғанда ештеңе түсіп қалмас үшін аудармаларды да реттедік — енді украин, болгар және моңғол тілдерімен қатар барлығы 13 тіл сапта.",
                 "кір, қара, батырмаларды бас. бірақ қар құрсауында ұзақ қалып қойма — ғарышта аяз әзілдемейді.",
                 "соңында менің фоным жаңартылды, енді шығу үшін маған басуға болады.",
             ]
@@ -162,7 +162,7 @@
                 "hej, čau. všiml sis? přivezli jsme sem pár čerstvých novinek.",
                     "přibyla Kingerova zahrada, kde si můžeš poslechnout jeho rady.",
                 "vyladili jsme zimní náladu — závěje, mráz, všechno jak má být. až budeš chtít útulno nebo sváteční atmosféru, zapni to a koukni, jak se vesmír proměnil.",
-                "upravili jsme i překlady, aby při změně jazyka nic nepadalo — v provozu už je i polština a nizozemština.",
+                "upravili jsme i překlady, aby při změně jazyka nic nepadalo — nyní je k dispozici 13 jazyků, včetně ukrajinštiny, bulharštiny a mongolštiny.",
                 "pojď dál, rozhlédni se, klikej. jen nezapadni moc hluboko do závějí — ve vesmíru mráz nežertuje.",
                 "a nakonec mi obnovili pozadí, teď už můžeš odejít, když na mě stiskneš."
             ]
@@ -173,7 +173,7 @@
                 "hey there. noticed? we rolled out some fresh updates.",
                 "the Kinger Garden has arrived, where you can listen to his advice.",
                 "tuned up the winter mood — snowdrifts, cold, the whole deal. whenever you want cozy vibes or holiday spirit, flip it on and see how space transformed.",
-                "tidied up the translations too so nothing breaks when switching languages — even Polish and Dutch are back in action.",
+                "tidied up the translations too so nothing breaks when switching languages — now 13 languages are available, including Ukrainian, Bulgarian, and Mongolian.",
                 "come on in, look around, press buttons. just don't get stuck in the snowdrifts too long — space frost doesn't mess around.",
                 "and finally, my background got updated, now you can exit by clicking on me."
             ]
@@ -184,7 +184,7 @@
                 "hey, na. gemerkt? wir haben ein paar frische Sachen mitgebracht.",
                 "die Kinger Gärten sind angekommen, wo du seine Ratschläge hören kannst.",
                 "die Winterstimmung aufgedreht — Schneeverwehungen, Kälte, alles wie es sein soll. wenn dir nach Gemütlichkeit oder Festtagsstimmung ist, mach es an und schau, wie sich das Weltall verwandelt hat.",
-                "auch die Übersetzungen wurden aufgeräumt, damit beim Sprachenwechsel nichts verloren geht — selbst Polnisch und Niederländisch sind wieder am Start.",
+                "auch die Übersetzungen wurden aufgeräumt, damit beim Sprachenwechsel nichts verloren geht — jetzt sind 13 Sprachen verfügbar, darunter Ukrainisch, Bulgarisch und Mongolisch.",
                 "komm rein, schau dich um, drück die Knöpfe. bleib nur nicht zu lange in den Schneeverwehungen stecken — im Weltall ist mit dem Frost nicht zu spaßen.",
                 "und schließlich wurde mein Hintergrund aktualisiert, jetzt kannst du durch Klicken auf mich beenden."
             ]
@@ -195,7 +195,7 @@
                 "hé, salut. tu as remarqué ? on a ramené du nouveau.",
                 "la Kinger Garden est arrivée, où tu peux écouter ses conseils.",
                 "on a peaufiné l'ambiance d'hiver — congères, froid, tout comme il faut. si tu veux de la chaleur ou l'esprit des fêtes, active-la et regarde comment l'espace a changé.",
-                "on a aussi remis les traductions d'équerre pour que rien ne saute en changeant de langue — même le polonais et le néerlandais sont de la partie.",
+                "on a aussi remis les traductions d'équerre pour que rien ne saute en changeant de langue — 13 langues sont disponibles, dont l'ukrainien, le bulgare et le mongol.",
                 "entre, fais le tour, appuie sur les boutons. évite juste de rester coincé trop longtemps dans la neige — dans l'espace, le gel ne rigole pas.",
                 "et enfin, mon arrière-plan a été mis à jour, maintenant tu peux sortir en cliquant sur moi."
             ]
@@ -206,7 +206,7 @@
                 "oye, hola. ¿lo notaste? trajimos cositas nuevas.",
                 "la Kinger Garden ha llegado, donde puedes escuchar sus consejos.",
                 "ajustamos el ambiente invernal — ventisqueros, frío, todo como toca. si buscas calidez o espíritu festivo, actívalo y mira cómo cambió el espacio.",
-                "también peinamos las traducciones para que nada falle al cambiar de idioma — hasta el polaco y el neerlandés ya están listos.",
+                "también peinamos las traducciones para que nada falle al cambiar de idioma — ya hay 13 idiomas disponibles, incluidos ucraniano, búlgaro y mongol.",
                 "pasa, echa un vistazo, pulsa los botones. solo no te quedes atascado mucho tiempo en la nieve — en el espacio el frío no perdona.",
                 "y por último, mi fondo se actualizó, ahora puedes salir haciendo clic en mí."
             ]
@@ -217,7 +217,7 @@
                 "ehi, ciao. hai notato? abbiamo portato un po' di novità fresche.",
                 "la Kinger Garden è arrivata, dove puoi ascoltare i suoi consigli.",
                 "abbiamo sistemato l'atmosfera invernale — cumuli di neve, freddo, tutto al posto giusto. se hai voglia di calore o spirito delle feste, attivala e guarda come è cambiato lo spazio.",
-                "abbiamo anche sistemato le traduzioni così non salta nulla cambiando lingua — anche polacco e olandese sono di nuovo operativi.",
+                "abbiamo anche sistemato le traduzioni così non salta nulla cambiando lingua — ora ci sono 13 lingue, incluse ucraino, bulgaro e mongolo.",
                 "entra, guardati intorno, premi i pulsanti. solo non restare troppo a lungo nella neve — nello spazio il gelo non scherza.",
                 "e infine, il mio sfondo è stato aggiornato, ora puoi uscire cliccando su di me."
             ]
@@ -228,7 +228,7 @@
                 "hej, cześć. zauważyłeś? przywieźliśmy trochę świeżych rzeczy.",
                 "Kinger Garden jest już dostępna, gdzie możesz słuchać jej porad.",
                 "podkręciliśmy zimowy klimat — zaspy, chłód, wszystko jak należy. jak zachce ci się przytulności albo świątecznego nastroju, włącz to i zobacz, jak zmienił się kosmos.",
-                "ogarnęliśmy też tłumaczenia, żeby nic się nie sypało przy zmianie języka — nawet polski i niderlandzki są już w komplecie.",
+                "ogarnęliśmy też tłumaczenia, żeby nic się nie sypało przy zmianie języka — teraz działa 13 języków, w tym ukraiński, bułgarski i mongolski.",
                 "wchodź, rozglądaj się, klikaj. tylko nie utknij na długo w zaspach — w kosmosie mróz nie żartuje.",
                 "i na końcu, mój tło został zaktualizowany, teraz możesz wyjść klikając na mnie."
             ]
@@ -239,9 +239,42 @@
                 "hé, hallo. valt het op? we hebben wat nieuws meegebracht.",
                 "de Kinger Garden is beschikbaar, waar je haar adviezen kunt beluisteren.",
                 "de wintersfeer bijgesteld — sneeuwduinen, kou, alles zoals het hoort. als je zin hebt in warmte of feeststemming, zet het aan en kijk hoe de ruimte is veranderd.",
-                "ook de vertalingen zijn netjes gemaakt zodat er niets wegvalt bij het wisselen van taal — zelfs Pools en Nederlands doen weer mee.",
+                "ook de vertalingen zijn netjes gemaakt zodat er niets wegvalt bij het wisselen van taal — nu zijn er 13 talen beschikbaar, waaronder Oekraïens, Bulgaars en Mongools.",
                 "kom binnen, kijk rond, druk op knoppen. blijf alleen niet te lang vastzitten in de sneeuw — in de ruimte is vorst geen grapje.",
                 "en tenslotte is mijn achtergrond geüpdatet, nu kun je uitgaan door op mij te klikken."
+            ]
+        },
+        uk: {
+            title: "❄️ Свіжі новини",
+            lines: [
+                "йоу, привіт. зацінив? тут завезли трохи нового.",
+                "додалися сад Корольора, де ти можеш послухати його поради.",
+                "налаштували зимовий настрій — снігові кучугури, холод і святковий вайб. увімкни зимову тему й подивись, як змінився космос.",
+                "розібралися з перекладами, щоб усе працювало при зміні мови — тепер тут є українська, болгарська та монгольська.",
+                "заходь, оглядайся, натискай кнопки. тільки не застрягай у заметах надовго — у космосі мороз не жартує.",
+                "і наприкінці оновили фон: тепер можна натиснути на мене, щоб вийти."
+            ]
+        },
+        bg: {
+            title: "❄️ Свежи новини",
+            lines: [
+                "йо, здравай. забеляза ли? тук пристигна малко ново.",
+                "Добавена е градината на Кингър, където можеш да чуеш неговите съвети.",
+                "Подготвена е зимна атмосфера — преспи, студ и празнично настроение. Включи зимната тема и виж как се промени космосът.",
+                "Подредихме преводите, така че да не се счупи нищо при смяна на езика — вече има украински, български и монголски.",
+                "Разгледай се, натискай бутоните. Само не оставай твърде дълго в преспите — космосът не шегува със студа.",
+                "Накрая обновихме фона ми: вече можеш да натиснеш върху мен, за да излезеш."
+            ]
+        },
+        mn: {
+            title: "❄️ Шинэ мэдээ",
+            lines: [
+                "йо, сайн уу. харсан уу? энд шинэ зүйлс ирлээ.",
+                "Кингерийн цэцэрлэг нэмэгдлээ. Тэндээс түүний зөвлөмжийг сонсож болно.",
+                "Өвлийн уур амьсгал нэмэгдсэн — цасан шуурга, хүйтэн, баярын гоо сайхан. Өвлийн сэдвийг асааж сансар хэрхэн өөрчлөгдсөнийг хараарай.",
+                "Хэл солиход бүх зүйл эвдрэхгүй байхаар орчуулгуудыг заслаа — Одоо Украйн, Болгар, Монгол хэл нэмэгдсэн.",
+                "Сайтад эргэлдэж, товчлууруудыг дарж үзээрэй. Гэхдээ цасан шуурганд удаан үлдэх хэрэггүй — сансарт хүйтэн нь шууд тоглож чаддаг.",
+                "Мөн арын дэвсгэрийг шинэчиллээ. Одоо намайг дарвал цонхоос гарч болно."
             ]
         }
     };
@@ -546,6 +579,50 @@ const languages = {
 };
 (function ensurePlAndNlLanguages() {
     if (typeof languages !== "object" || !languages) return;
+
+    const fallbackUk = {
+        kingerGardenTitle: "♛ Сад Корольора ♛", siteTitle: "🌌 Космічна пригода Папайруса",
+        siteSubtitle: "Досліджуй Сонячну систему 🚀", welcomeTitle: "Ласкаво просимо в космос!",
+        welcomeText: "Відправляйся в подорож Сонячною системою, досліджуй планети та відкривай цікаві факти.",
+        startButton: "Розпочати подорож 🚀", moonsButton: "🌙 Досліджувати супутники",
+        constellationButton: "✨ Мрії Чарлі Морнінгстар", spaceObjectsButton: "🌌 Космічні об'єкти",
+        kainButton: "🎪 Енциклопедія Кейна", atlasButton: "АТЛАС<br>ПОМНІ", daveLabButton: "Лабораторія<br>божевільного<br>Дейва",
+        dwarfButton: "🪐 Карликові планети", planetsTitle: "🪐 Планети",
+        temperature: "Температура:", diameter: "Діаметр:", mass: "Маса:",
+        distance: "Відстань від Сонця:", day: "Тривалість дня:", year: "Тривалість року:",
+        moons: "Супутники:", rings: "Кільця:", atmosphere: "Атмосфера:",
+        fact: "🔭 Цікава інформація", footer: "🌌 Космічна пригода Папайруса © 2026", close: "Закрити"
+    };
+    const fallbackBg = {
+        kingerGardenTitle: "♛ Градината на Кингър ♛", siteTitle: "🌌 Космическото приключение на Папирус",
+        siteSubtitle: "Разгледай Слънчевата система 🚀", welcomeTitle: "Добре дошъл в космоса!",
+        welcomeText: "Пътувай из Слънчевата система, изследвай планетите и открий интересни факти.",
+        startButton: "Започни пътуването 🚀", moonsButton: "🌙 Изследвай луните",
+        constellationButton: "✨ Мечтите на Чарли Морнингстар", spaceObjectsButton: "🌌 Космически обекти",
+        kainButton: "🎪 Енциклопедия на Кейн", atlasButton: "АТЛАС<br>НА ПОМНИ", daveLabButton: "Лабораторията<br>на лудия<br>Дейв",
+        dwarfButton: "🪐 Джудже планети", planetsTitle: "🪐 Планети",
+        temperature: "Температура:", diameter: "Диаметър:", mass: "Маса:",
+        distance: "Разстояние от Слънцето:", day: "Продължителност на деня:", year: "Продължителност на годината:",
+        moons: "Спътници:", rings: "Пръстени:", atmosphere: "Атмосфера:",
+        fact: "🔭 Интересен факт", footer: "🌌 Космическото приключение на Папирус © 2026", close: "Затвори"
+    };
+    const fallbackMn = {
+        kingerGardenTitle: "♛ Кингерийн цэцэрлэг ♛", siteTitle: "🌌 Папирусын сансрын адал явдал",
+        siteSubtitle: "Нарны системийг судлаарай 🚀", welcomeTitle: "Сансарт тавтай морил!",
+        welcomeText: "Нарны системээр аялж, гаригуудыг судалж сонирхолтой баримтуудыг нээ.",
+        startButton: "Аяллыг эхлүүлэх 🚀", moonsButton: "🌙 Сансар огторгуйн дагуулууд",
+        constellationButton: "✨ Чарли Морнингстарын мөрөөдөл", spaceObjectsButton: "🌌 Сансар огторгуйн объектууд",
+        kainButton: "🎪 Кейн нэвтэрхий толь", atlasButton: "ПОМНИ<br>АТЛАС", daveLabButton: "Тэнэг Дэйвийн<br>туршилтын<br> лаборатори",
+        dwarfButton: "🪐 Одой гаригууд", planetsTitle: "🪐 Гаригууд",
+        temperature: "Температур:", diameter: "Диаметр:", mass: "Жин:",
+        distance: "Нарнаас тээш зай:", day: "Өдрийн урт:", year: "Жилийн урт:",
+        moons: "Дагуулууд:", rings: "Бөгж:", atmosphere: "Агаар мандал:",
+        fact: "🔭 Сонирхолтой баримт", footer: "🌌 Папирусын сансрын адал явдал © 2026", close: "Хаах"
+    };
+
+    languages.uk = Object.assign({}, fallbackUk, languages.uk || {});
+    languages.bg = Object.assign({}, fallbackBg, languages.bg || {});
+    languages.mn = Object.assign({}, fallbackMn, languages.mn || {});
 
     const fallbackPl = {
         kingerGardenTitle: "♛ Ogród Kingera ♛",
@@ -3295,6 +3372,69 @@ Object.assign(languages, {
         day: "Lengte van de dag:", year: "Lengte van het jaar:", moons: "Manen:", rings: "Ringen:", atmosphere: "Atmosfeer:",
         fact: "🔭 Interessant feit", footer: "🌌 Papyrus’ ruimteavontuur © 2026", close: "Sluiten",
         encyclopediaButton: "📚 Caines encyclopedie"
+    },
+    uk: {
+        kingerGardenTitle: "♛ Сад Корольора ♛",
+        siteTitle: "🌌 Космічна пригода Папайруса",
+        siteSubtitle: "Досліджуй Сонячну систему 🚀",
+        welcomeTitle: "Ласкаво просимо в космос!",
+        welcomeText: "Відправляйся в подорож Сонячною системою, досліджуй планети та відкривай цікаві факти.",
+        startButton: "Розпочати подорож 🚀",
+        moonsButton: "🌙 Досліджувати супутники",
+        constellationButton: "✨ Мрії Чарлі Морнінгстар",
+        spaceObjectsButton: "🌌 Космічні об'єкти",
+        kainButton: "🎪 Енциклопедія Кейна",
+        atlasButton: "АТЛАС<br>ПОМНІ",
+        daveLabButton: "Лабораторія<br>божевільного<br>Дейва",
+        dwarfButton: "🪐 Карликові планети",
+        planetsTitle: "🪐 Планети",
+        temperature: "Температура:", diameter: "Діаметр:", mass: "Маса:",
+        distance: "Відстань від Сонця:", day: "Тривалість дня:", year: "Тривалість року:",
+        moons: "Супутники:", rings: "Кільця:", atmosphere: "Атмосфера:",
+        fact: "🔭 Цікава інформація", footer: "🌌 Космічна пригода Папайруса © 2026", close: "Закрити",
+        encyclopediaButton: "📚 Енциклопедія Кейна"
+    },
+    bg: {
+        kingerGardenTitle: "♛ Градината на Кингър ♛",
+        siteTitle: "🌌 Космическото приключение на Папирус",
+        siteSubtitle: "Разгледай Слънчевата система 🚀",
+        welcomeTitle: "Добре дошъл в космоса!",
+        welcomeText: "Пътувай из Слънчевата система, изследвай планетите и открий интересни факти.",
+        startButton: "Започни пътуването 🚀",
+        moonsButton: "🌙 Изследвай луните",
+        constellationButton: "✨ Мечтите на Чарли Морнингстар",
+        spaceObjectsButton: "🌌 Космически обекти",
+        kainButton: "🎪 Енциклопедия на Кейн",
+        atlasButton: "АТЛАСЪТ<br>НА ПОМНИ",
+        daveLabButton: "Лабораторията<br>на лудия<br>Дейв",
+        dwarfButton: "🪐 Джудже планети",
+        planetsTitle: "🪐 Планети",
+        temperature: "Температура:", diameter: "Диаметър:", mass: "Маса:",
+        distance: "Разстояние от Слънцето:", day: "Продължителност на деня:", year: "Продължителност на годината:",
+        moons: "Спътници:", rings: "Пръстени:", atmosphere: "Атмосфера:",
+        fact: "🔭 Интересен факт", footer: "🌌 Космическото приключение на Папирус © 2026", close: "Затвори",
+        encyclopediaButton: "📚 Енциклопедия на Кейн"
+    },
+    mn: {
+        kingerGardenTitle: "♛ Кингерийн цэцэрлэг ♛",
+        siteTitle: "🌌 Папирусын сансрын адал явдал",
+        siteSubtitle: "Нарны системийг судлаарай 🚀",
+        welcomeTitle: "Сансарт тавтай морил!",
+        welcomeText: "Нарны системээр аялж, гаригуудыг судалж сонирхолтой баримтуудыг нээ.",
+        startButton: "Аяллыг эхлүүлэх 🚀",
+        moonsButton: "🌙 Сансар огторгуйн дагуулууд",
+        constellationButton: "✨ Чарли Морнингстарын мөрөөдөл",
+        spaceObjectsButton: "🌌 Сансар огторгуйн объектууд",
+        kainButton: "🎪 Кейн нэвтэрхий толь",
+        atlasButton: "ПОМНИНЫ<br>АТЛАС",
+        daveLabButton: "Тэнэг Дэйвийн<br>туршилтын лаборатори",
+        dwarfButton: "🪐 Одой гаригууд",
+        planetsTitle: "🪐 Гаригууд",
+        temperature: "Температур:", diameter: "Диаметр:", mass: "Жин:",
+        distance: "Нарнаас тээш зай:", day: "Өдрийн урт:", year: "Жилийн урт:",
+        moons: "Дагуулууд:", rings: "Бөгж:", atmosphere: "Агаар мандал:",
+        fact: "🔭 Сонирхолтой баримт", footer: "🌌 Папирусын сансрын адал явдал © 2026", close: "Хаах",
+        encyclopediaButton: "📚 Кейн нэвтэрхий толь"
     }
 });
 
@@ -3582,6 +3722,57 @@ const newSectionsTranslations = {
         updatesTitle: "💀 Sans heeft nieuws",
         updatesText: "yo. er zijn nieuwe dingen op de site verschenen: Pomni's Atlas, nieuwe sterrenbeelden, het lab van Gekke Dave, dwergplaneten en ruimteobjecten. Er worden ook meer talen toegevoegd. kom af en toe terug — wie weet wat er hierna verschijnt?",
         closeHint: "Klik op Sans om het venster te sluiten."
+    },
+    uk: {
+        dwarfTitle: "♇ Карликові планети", dwarfButton: "🪐 Карликові планети",
+        dwarfText: "Досліджуй карликові планети та далекі світи Сонячної системи.",
+        newMoonTitle: "🌙 Нові супутники", newMoonText: "Ще більше цікавих супутників для дослідження.",
+        spaceObjectsButton: "🌌 Космічні об'єкти", kainButton: "🎪 Енциклопедія Кейна",
+        encyclopedia: "📚 Енциклопедія Кейна", daveLabButton: "Лабораторія<br>божевільного Дейва", atlasButton: "АТЛАС<br>ПОМНІ",
+        updatesTitle: "💀 Санс повідомляє новини",
+        updatesText: "йоу. на сайті з'явилися Атлас Помні, нові сузір'я, лабораторія Дейва, карликові планети й космічні об'єкти. тепер доступні українська, болгарська та монгольська мови. заглядай час від часу — не знаю, що з'явиться наступним!",
+        closeHint: "Натисни на Санса, щоб закрити вікно.",
+        sansUpdates: [
+            "йоу. знову я, Санс.",
+            "у меню з'явилися космічні об'єкти, енциклопедія Кейна, карликові планети, Атлас Помні та лабораторія Дейва.",
+            "додалися нові сузір'я, супутники й карликові планети.",
+            "тепер сайт підтримує українську, болгарську та монгольську мови.",
+            "натисни на мене, щоб закрити вікно."
+        ]
+    },
+    bg: {
+        dwarfTitle: "♇ Джудже планети", dwarfButton: "🪐 Джудже планети",
+        dwarfText: "Изследвай джуджевидните планети и далечните светове на Слънчевата система.",
+        newMoonTitle: "🌙 Нови луни", newMoonText: "Още няколко интересни луни за откриване.",
+        spaceObjectsButton: "🌌 Космически обекти", kainButton: "🎪 Енциклопедия на Кейн",
+        encyclopedia: "📚 Енциклопедия на Кейн", daveLabButton: "Лабораторията<br>на лудия Дейв", atlasButton: "АТЛАСЪТ<br>НА ПОМНИ",
+        updatesTitle: "💀 Санс съобщава новини",
+        updatesText: "йо. появиха се Атласът на Помни, нови съзвездия, лабораторията на Дейв, джудже планети и космически обекти. вече са налични украински, български и монголски език. поглеждай от време на време — кой знае какво ще се появи след това!",
+        closeHint: "Натисни Санс, за да затвориш прозореца.",
+        sansUpdates: [
+            "йо. отново аз, Санс.",
+            "В менюто има космически обекти, енциклопедия на Кейн, джудже планети, Атлас на Помни и лабораторията на Дейв.",
+            "Добавиха се нови съзвездия, луни и джудже планети.",
+            "Сайтът вече поддържа украински, български и монголски език.",
+            "Натисни ме, за да затвориш прозореца."
+        ]
+    },
+    mn: {
+        dwarfTitle: "♇ Одой гаригууд", dwarfButton: "🪐 Одой гаригууд",
+        dwarfText: "Нарны системийн одой гариг болон алс холын ертөнцүүдийг судлаарай.",
+        newMoonTitle: "🌙 Шинэ дагуулууд", newMoonText: "Судлах олон сонирхолтой дагуулууд.",
+        spaceObjectsButton: "🌌 Сансар огторгуйн объектууд", kainButton: "🎪 Кейн нэвтэрхий толь",
+        encyclopedia: "📚 Кейн нэвтэрхий толь", daveLabButton: "Тэнэг Дэйвийн<br>туршилтын лаборатори", atlasButton: "ПОМНИНЫ<br>АТЛАС",
+        updatesTitle: "💀 Санс шинэ мэдээ хэлж байна",
+        updatesText: "йо. Помнигийн Атлас, шинэ одны зургууд, Дэйвийн лаборатори, одой гаригууд болон сансрын объектууд гарч ирлээ. Одоо Украйн, Болгар, Монгол хэл нэмжээ. Дараа нь юу гарч ирэхийг хэн мэдэхэв!",
+        closeHint: "Цонхыг хаахаар намайг дар.",
+        sansUpdates: [
+            "йо. би дахин Санс.",
+            "Цэс дээр сансрын объект, Кейн нэвтэрхий толь, одой гариг, Помнигийн Атлас, Дэйвийн лаборатори гарч ирлээ.",
+            "Шинэ одны зургууд, дагуулууд болон одой гаригууд нэмэгдлээ.",
+            "Сайт одоо Украйн, Болгар, Монгол хэлийг дэмждэг.",
+            "Цонхыг хаахаар намайг дар."
+        ]
     }
 };
 
@@ -3988,6 +4179,18 @@ console.log(
 nl: {
     name: "Nederlands",
     flag: "images/netherlands.png"
+},
+uk: {
+    name: "Українська",
+    flag: "images/ukraine.jpg"
+},
+bg: {
+    name: "Български",
+    flag: "images/Bulgaria.jpg"
+},
+mn: {
+    name: "Монгол",
+    flag: "images/Mongolia.jpg"
 }
     };
 
@@ -4510,7 +4713,7 @@ changeLanguage(savedLanguage);
 
 <br><br>В Атласе есть поиск по 11 космическим объектам, сведения о них, викторина из 10 вопросов, достижения, сохранение прогресса, звуковые эффекты и космический босс с пятью сложными вопросами. Дэйв тоже ждёт тебя в лаборатории. постарайся не нажимать все кнопки сразу. хотя зрелище было бы неплохое.
 
-<br><br>Теперь сайт поддерживает десять языков: русский, казахский, чешский, английский, немецкий, французский, испанский, итальянский, польский и нидерландский. новые кнопки и страницы помогут найти больше интересного, а кое-где могут прятаться секреты. я ничего не обещал.
+<br><br>Теперь сайт поддерживает 13 языков: русский, казахский, чешский, английский, немецкий, французский, испанский, итальянский, польский, нидерландский, украинский, болгарский и монгольский. новые кнопки и страницы помогут найти больше интересного, а кое-где могут прятаться секреты. я ничего не обещал.
 
 <br><br>короче, осматривайся, исследуй новые разделы и ищи сюрпризы. если найдёшь что-то раньше меня, скажи, что так и было задумано. нажми на меня, чтобы закрыть окно.`,
             closeHint: "Нажми на Санса, чтобы закрыть окно."
@@ -4524,7 +4727,7 @@ changeLanguage(savedLanguage);
 
 <br><br>Атласта 11 ғарыш нысанын іздеуге, олар туралы мәлімет оқуға, 10 сұрақтық викторинадан өтуге, жетістіктер жинауға, прогресті сақтауға, дыбыстарды тыңдауға және бес қиын сұрағы бар ғарыштық боспен шайқасуға болады. Дэйв те зертханасында күтіп отыр. барлық батырманы бірден баспа. дегенмен, қызық болар еді.
 
-<br><br>Енді сайт он тілді қолдайды: орыс, қазақ, чех, ағылшын, неміс, француз, испан, итальян, поляк және нидерланд тілдері. жаңа батырмалар мен беттер зерттейтін дүниелерді көбейтеді. кей жерлерде құпиялар да болуы мүмкін. мен ештеңе уәде еткен жоқпын.
+<br><br>Енді сайт 13 тілді қолдайды: орыс, қазақ, чех, ағылшын, неміс, француз, испан, итальян, поляк, нидерланд, украин, болгар және моңғол тілдері. жаңа батырмалар мен беттер зерттейтін дүниелерді көбейтеді. кей жерлерде құпиялар да болуы мүмкін. мен ештеңе уәде еткен жоқпын.
 
 <br><br>қысқасы, айналаны қарап шық, жаңа бөлімдерді зертте және тосынсыйларды ізде. бірдеңені менен бұрын тапсаң, бәрі жоспар бойынша болды деп айта сал. терезені жабу үшін мені бас.`,
             closeHint: "Терезені жабу үшін Сансқа бас."
@@ -4538,7 +4741,7 @@ changeLanguage(savedLanguage);
 
 <br><br>Atlas nabízí vyhledávání 11 vesmírných objektů, jejich informace, kvíz s 10 otázkami, úspěchy, ukládání postupu, zvukové efekty a kosmického bosse s pěti těžkými otázkami. Dave na tebe čeká v laboratoři. nemačkej všechna tlačítka najednou. i když by to byla podívaná.
 
-<br><br>Web nyní podporuje deset jazyků: ruštinu, kazaštinu, češtinu, angličtinu, němčinu, francouzštinu, španělštinu, italštinu, polštinu a nizozemštinu. Nová tlačítka a stránky ti pomohou najít další zajímavosti. možná se někde skrývají i tajemství. nic jsem neslíbil.
+<br><br>Web nyní podporuje 13 jazyků: ruštinu, kazaštinu, češtinu, angličtinu, němčinu, francouzštinu, španělštinu, italštinu, polštinu, nizozemštinu, ukrajinštinu, bulharštinu a mongolštinu. Nová tlačítka a stránky ti pomohou najít další zajímavosti. možná se někde skrývají i tajemství. nic jsem neslíbil.
 
 <br><br>Tak se rozhlédni, prozkoumej nové sekce a hledej překvapení. když něco objevíš přede mnou, řekni, že to tak bylo v plánu. Kliknutím na mě okno zavřeš.`,
             closeHint: "Kliknutím na Sansa zavřeš okno."
@@ -4552,7 +4755,7 @@ changeLanguage(savedLanguage);
 
 <br><br>The Atlas has a search feature for 11 space objects, information about them, a 10-question quiz, achievements, saved progress, sound effects, and a cosmic boss with five tough questions. Dave is waiting in his lab, too. try not to press every button at once. though I'd probably watch.
 
-<br><br>The site now supports ten languages: Russian, Kazakh, Czech, English, German, French, Spanish, Italian, Polish, and Dutch. New buttons and pages make it easier to find things to explore. there might even be a few secrets hidden around. I promised nothing.
+<br><br>The site now supports 13 languages: Russian, Kazakh, Czech, English, German, French, Spanish, Italian, Polish, Dutch, Ukrainian, Bulgarian, and Mongolian. New buttons and pages make it easier to find things to explore. there might even be a few secrets hidden around. I promised nothing.
 
 <br><br>anyway, look around, explore the new sections, and hunt for surprises. if you find something before me, just say I planned it that way. click me to close this window.`,
             closeHint: "Click Sans to close the window."
@@ -4566,7 +4769,7 @@ changeLanguage(savedLanguage);
 
 <br><br>Der Atlas bietet eine Suche nach 11 Weltraumobjekten, Informationen über sie, ein Quiz mit 10 Fragen, Erfolge, gespeicherten Fortschritt, Soundeffekte und einen kosmischen Boss mit fünf kniffligen Fragen. Dave wartet ebenfalls in seinem Labor. klick besser nicht alle Schaltflächen gleichzeitig. obwohl ... das wäre unterhaltsam.
 
-<br><br>Die Website unterstützt jetzt zehn Sprachen: Russisch, Kasachisch, Tschechisch, Englisch, Deutsch, Französisch, Spanisch, Italienisch, Polnisch und Niederländisch. Neue Schaltflächen und Seiten führen zu weiteren Dingen, die du entdecken kannst. vielleicht sind auch Geheimnisse versteckt. ich habe nichts versprochen.
+<br><br>Die Website unterstützt jetzt 13 Sprachen: Russisch, Kasachisch, Tschechisch, Englisch, Deutsch, Französisch, Spanisch, Italienisch, Polnisch, Niederländisch, Ukrainisch, Bulgarisch und Mongolisch. Neue Schaltflächen und Seiten führen zu weiteren Dingen, die du entdecken kannst. vielleicht sind auch Geheimnisse versteckt. ich habe nichts versprochen.
 
 <br><br>Also, schau dich um, erkunde die neuen Bereiche und such nach Überraschungen. wenn du etwas vor mir findest, behaupte einfach, ich hätte es so geplant. Klick auf mich, um das Fenster zu schließen.`,
             closeHint: "Klicke auf Sans, um das Fenster zu schließen."
@@ -4580,7 +4783,7 @@ changeLanguage(savedLanguage);
 
 <br><br>L'Atlas permet de rechercher parmi 11 objets spatiaux, de consulter leurs fiches, de répondre à un quiz de 10 questions, de gagner des succès, de sauvegarder sa progression, d'écouter des effets sonores et d'affronter un boss cosmique avec cinq questions difficiles. Dave t'attend aussi dans son laboratoire. évite de cliquer sur tous les boutons à la fois. quoique, ça pourrait être drôle.
 
-<br><br>Le site propose maintenant dix langues : russe, kazakh, tchèque, anglais, allemand, français, espagnol, italien, polonais et néerlandais. Les nouveaux boutons et les nouvelles pages donnent encore plus de choses à découvrir. quelques secrets sont peut-être cachés quelque part. je n'ai rien promis.
+<br><br>Le site propose maintenant 13 langues : russe, kazakh, tchèque, anglais, allemand, français, espagnol, italien, polonais, néerlandais, ukrainien, bulgare et mongol. Les nouveaux boutons et les nouvelles pages donnent encore plus de choses à découvrir. quelques secrets sont peut-être cachés quelque part. je n'ai rien promis.
 
 <br><br>bon, fais un tour, explore les nouvelles sections et cherche les surprises. si tu trouves quelque chose avant moi, dis que je l'avais prévu. Clique sur moi pour fermer cette fenêtre.`,
             closeHint: "Clique sur Sans pour fermer la fenêtre."
@@ -4594,7 +4797,7 @@ changeLanguage(savedLanguage);
 
 <br><br>El Atlas permite buscar entre 11 objetos espaciales, leer sus fichas, hacer un cuestionario de 10 preguntas, conseguir logros, guardar el progreso, escuchar efectos de sonido y enfrentarse a un jefe cósmico con cinco preguntas difíciles. Dave también te espera en su laboratorio. intenta no pulsar todos los botones a la vez. aunque sería divertido verlo.
 
-<br><br>La web ahora ofrece diez idiomas: ruso, kazajo, checo, inglés, alemán, francés, español, italiano, polaco y neerlandés. Los nuevos botones y páginas añaden más cosas por explorar. quizá haya secretos escondidos por ahí. no he prometido nada.
+<br><br>La web ahora ofrece 13 idiomas: ruso, kazajo, checo, inglés, alemán, francés, español, italiano, polaco, neerlandés, ucraniano, búlgaro y mongol. Los nuevos botones y páginas añaden más cosas por explorar. quizá haya secretos escondidos por ahí. no he prometido nada.
 
 <br><br>en fin, echa un vistazo, explora las nuevas secciones y busca sorpresas. si descubres algo antes que yo, di que estaba planeado. pulsa sobre mí para cerrar la ventana.`,
             closeHint: "Haz clic en Sans para cerrar la ventana."
@@ -4608,7 +4811,7 @@ changeLanguage(savedLanguage);
 
 <br><br>Nell'Atlante puoi cercare tra 11 oggetti spaziali e leggere le loro schede, affrontare un quiz di 10 domande, ottenere obiettivi, salvare i progressi, ascoltare effetti sonori e sfidare un boss cosmico con cinque domande difficili. Dave ti aspetta anche nel suo laboratorio. cerca di non premere tutti i pulsanti insieme. anche se sarebbe divertente.
 
-<br><br>Il sito ora supporta dieci lingue: russo, kazako, ceco, inglese, tedesco, francese, spagnolo, italiano, polacco e neerlandese. I nuovi pulsanti e le nuove pagine aggiungono altre cose da esplorare. magari ci sono anche dei segreti nascosti. non ho promesso niente.
+<br><br>Il sito ora supporta 13 lingue: russo, kazako, ceco, inglese, tedesco, francese, spagnolo, italiano, polacco, neerlandese, ucraino, bulgaro e mongolo. I nuovi pulsanti e le nuove pagine aggiungono altre cose da esplorare. magari ci sono anche dei segreti nascosti. non ho promesso niente.
 
 <br><br>insomma, dai un'occhiata, esplora le nuove sezioni e cerca sorprese. se trovi qualcosa prima di me, facciamo finta che fosse tutto programmato. clicca su di me per chiudere la finestra.`,
             closeHint: "Clicca su Sans per chiudere la finestra."
@@ -4622,7 +4825,7 @@ changeLanguage(savedLanguage);
 
 <br><br>Atlas ma wyszukiwarkę 11 obiektów kosmicznych, ich opisy, quiz z 10 pytaniami, osiągnięcia, zapisywanie postępów, efekty dźwiękowe oraz kosmicznego bossa z pięcioma trudnymi pytaniami. Dave też czeka w swoim laboratorium. postaraj się nie klikać wszystkiego naraz. chociaż... obejrzałbym to.
 
-<br><br>Strona obsługuje teraz dziesięć języków: rosyjski, kazachski, czeski, angielski, niemiecki, francuski, hiszpański, włoski, polski i niderlandzki. nowe przyciski i strony dają więcej rzeczy do odkrycia. może gdzieś kryją się też sekrety. niczego nie obiecywałem.
+<br><br>Strona obsługuje teraz 13 języków: rosyjski, kazachski, czeski, angielski, niemiecki, francuski, hiszpański, włoski, polski, niderlandzki, ukraiński, bułgarski i mongolski. nowe przyciski i strony dają więcej rzeczy do odkrycia. może gdzieś kryją się też sekrety. niczego nie obiecywałem.
 
 <br><br>no dobra, rozejrzyj się, sprawdź nowe działy i poszukaj niespodzianek. jeśli coś odkryjesz przede mną, powiedzmy, że tak właśnie planowałem. kliknij mnie, żeby zamknąć okno.`,
             closeHint: "Kliknij Sansa, aby zamknąć okno."
@@ -4636,10 +4839,49 @@ changeLanguage(savedLanguage);
 
 <br><br>In de Atlas kun je zoeken tussen 11 ruimteobjecten en hun informatie lezen, een quiz met 10 vragen doen, prestaties behalen, je voortgang opslaan, geluidseffecten horen en een kosmische eindbaas met vijf lastige vragen uitdagen. Dave wacht ook in zijn lab. probeer niet alle knoppen tegelijk in te drukken. al zou dat best grappig zijn.
 
-<br><br>De website ondersteunt nu tien talen: Russisch, Kazachs, Tsjechisch, Engels, Duits, Frans, Spaans, Italiaans, Pools en Nederlands. Met de nieuwe knoppen en pagina's valt er nog meer te ontdekken. misschien liggen er geheimen verstopt. ik heb niets beloofd.
+<br><br>De website ondersteunt nu 13 talen: Russisch, Kazachs, Tsjechisch, Engels, Duits, Frans, Spaans, Italiaans, Pools, Nederlands, Oekraïens, Bulgaars en Mongools. Met de nieuwe knoppen en pagina's valt er nog meer te ontdekken. misschien liggen er geheimen verstopt. ik heb niets beloofd.
 
 <br><br>goed, kijk rond, ontdek de nieuwe onderdelen en zoek naar verrassingen. als jij iets eerder vindt dan ik, doen we alsof ik het zo gepland had. klik op mij om dit venster te sluiten.`,
             closeHint: "Klik op Sans om het venster te sluiten."
+        },
+        uk: {
+            updatesTitle: "💀 Санс повідомляє новини",
+            updatesText: `йоу. знову я, Санс. сайт знову виріс, а я економив сили.
+
+<br><br>У меню з'явилися Космічні об'єкти, Енциклопедія Кейна, Карликові планети, Атлас Помні та лабораторія божевільного Дейва. У «Мріях Чарлі Морнінгстар» більше сузір'їв, нові супутники й чотири карликові планети: Церера, Ерида, Хаумеа і Макемаке.
+
+<br><br>Атлас може шукати 11 космічних об'єктів, показує інформацію, вікторину з 10 питань, досягнення, збережений прогрес, звукові ефекти та космічного боса з п'ятьма складними питаннями.
+
+<br><br>Тепер сайт підтримує 13 мов: українська, болгарська та монгольська додалися до російської, казахської, чеської, англійської, німецької, французької, іспанської, італійської, польської та нідерландської.
+
+<br><br>Осматривайся, досліджуй нові розділи та шукай сюрпризи. Натисни на мене, щоб закрити вікно.`,
+            closeHint: "Натисни на Санса, щоб закрити вікно."
+        },
+        bg: {
+            updatesTitle: "💀 Санс съобщава новини",
+            updatesText: `йо. отново аз, Санс. сайтът отново порасна, докато аз пестех сили.
+
+<br><br>В менюто има Космически обекти, Енциклопедия на Кейн, Джудже планети, Атласът на Помни и лабораторията на лудия Дейв. В „Мечтите на Чарли Морнингстар“ има повече съзвездия, нови луни и четири джудже планети: Церера, Ерида, Хаумея и Макемаке.
+
+<br><br>Атласът има търсене на 11 космически обекта, справки, викторина с 10 въпроса, постижения, запазен напредък, звукови ефекти и космически бос с пет трудни въпроса.
+
+<br><br>Сайтът вече поддържа 13 езика: украински, български и монголски са добавени към руския, казахския, чешкия, английския, немския, французкия, испанския, италианския, полския и нидерландския.
+
+<br><br>Разгледай новите раздели и търси изненади. Натисни Санс, за да затвориш прозореца.`,
+            closeHint: "Натисни Санс, за да затвориш прозореца."
+        },
+        mn: {
+            updatesTitle: "💀 Санс шинэ мэдээ хэлж байна",
+            updatesText: `йо. би дахин Санс. би эрчимээ хэмнэж байхад сайт дахин томорлоо.
+
+<br><br>Цэс дээр Сансар огторгуйн объектууд, Кейн нэвтэрхий толь, Одой гаригууд, Помнигийн Атлас болон Тэнэг Дэйвийн лаборатори гарч ирлээ. Чарли Морнингстарын мөрөөдөлд илүү олон одны зураг, шинэ дагуулууд болон дөрвөн одой гариг: Церера, Эрида, Хаумеа, Макемаке нэмэгдлээ.
+
+<br><br>Атласад 11 сансрын объект хайх, тэдгээрийн мэдээллийг унших, 10 асуулттай викторин, амжилт, ахиц хадгалалт, дууны эффект, таван хүнд асуулттай сансрын дарга байна.
+
+<br><br>Сайт одоо 13 хэлийг дэмжиж байна: Украйн, Болгар, Монгол зэрэг хэлнүүд Орос, Казах, Чех, Англи, Герман, Франц, Испани, Итали, Польш, Голланд хэлтэй нэгдлээ.
+
+<br><br>Шинэ хэсгүүдийг судалж гэнэнээс шилжихийг сонирхоорой. Цонхыг хаахаар намайг дар.`,
+            closeHint: "Цонхыг хаахаар намайг дар."
         }
     };
 // Переводы десяти отдельных абзацев Санса
@@ -4858,6 +5100,18 @@ function updateHalloweenThemeButton() {
         nl: {
             halloween: "🎃 Halloween",
             normal: "🌌 Normaal thema"
+        },
+        uk: {
+            halloween: "🎃 Хелловін",
+            normal: "🌌 Звичайна тема"
+        },
+        bg: {
+            halloween: "🎃 Хелоуин",
+            normal: "🌌 Обикновена тема"
+        },
+        mn: {
+            halloween: "🎃 Хэллоуин",
+            normal: "🌌 Ердийн загвар"
         }
     };
 
@@ -5154,7 +5408,7 @@ if (document.readyState === "loading") {
         ru: [
             "эй, привет. заценил? тут кое-что свеженькое завезли.",
             "подкрутили зимнее настроение — сугробы, холода, всё как положено. если захочется уюта или праздничного вайба — включай и смотри, как преобразился космос.",
-            "ещё причесали переводы, чтобы ничего не отваливалось при смене языка — даже польский и нидерландский теперь в строю.",
+            "ещё причесали переводы, чтобы ничего не отваливалось при смене языка — теперь в строю 13 языков, включая украинский, болгарский и монгольский.",
             "заходи, осматривайся, жми кнопки. только в сугробах надолго не застревай — в космосе мороз не шутит."
         ],
         kk: [
@@ -5166,13 +5420,13 @@ if (document.readyState === "loading") {
         cs: [
             "hej, čau. všiml sis? přivezli jsme sem pár čerstvých novinek.",
             "vyladili jsme zimní náladu — závěje, mráz, všechno jak má být. až budeš chtít útulno nebo sváteční atmosféru, zapni to a koukni, jak se vesmír proměnil.",
-            "upravili jsme i překlady, aby při změně jazyka nic nepadalo — v provozu už je i polština a nizozemština.",
+            "upravili jsme i překlady, aby při změně jazyka nic nepadalo — nyní je k dispozici 13 jazyků, včetně ukrajinštiny, bulharštiny a mongolštiny.",
             "pojď dál, rozhlédni se, klikej. jen nezapadni moc hluboko do závějí — ve vesmíru mráz nežertuje."
         ],
         en: [
             "hey there. noticed? we rolled out some fresh updates.",
             "tuned up the winter mood — snowdrifts, cold, the whole deal. whenever you want cozy vibes or holiday spirit, flip it on and see how space transformed.",
-            "tidied up the translations too so nothing breaks when switching languages — even Polish and Dutch are back in action.",
+            "tidied up the translations too so nothing breaks when switching languages — now 13 languages are available, including Ukrainian, Bulgarian, and Mongolian.",
             "come on in, look around, press buttons. just don't get stuck in the snowdrifts too long — space frost doesn't mess around."
         ],
         de: [
@@ -5190,7 +5444,7 @@ if (document.readyState === "loading") {
         es: [
             "oye, hola. ¿lo notaste? trajimos cositas nuevas.",
             "ajustamos el ambiente invernal — ventisqueros, frío, todo como toca. si buscas calidez o espíritu festivo, actívalo y mira cómo cambió el espacio.",
-            "también peinamos las traducciones para que nada falle al cambiar de idioma — hasta el polaco y el neerlandés ya están listos.",
+            "también peinamos las traducciones para que nada falle al cambiar de idioma — ya hay 13 idiomas disponibles, incluidos ucraniano, búlgaro y mongol.",
             "pasa, echa un vistazo, pulsa los botones. solo no te quedes atascado mucho tiempo en la nieve — en el espacio el frío no perdona."
         ],
         it: [
@@ -5202,7 +5456,7 @@ if (document.readyState === "loading") {
         pl: [
             "hej, cześć. zauważyłeś? przywieźliśmy trochę świeżych rzeczy.",
             "podkręciliśmy zimowy klimat — zaspy, chłód, wszystko jak należy. jak zachce ci się przytulności albo świątecznego nastroju, włącz to i zobacz, jak zmienił się kosmos.",
-            "ogarnęliśmy też tłumaczenia, żeby nic się nie sypało przy zmianie języka — nawet polski i niderlandzki są już w komplecie.",
+            "ogarnęliśmy też tłumaczenia, żeby nic się nie sypało przy zmianie języka — teraz działa 13 języków, w tym ukraiński, bułgarski i mongolski.",
             "wchodź, rozglądaj się, klikaj. tylko nie utknij na długo w zaspach — w kosmosie mróz nie żartuje."
         ],
         nl: [
@@ -5210,6 +5464,24 @@ if (document.readyState === "loading") {
             "de wintersfeer bijgesteld — sneeuwduinen, kou, alles zoals het hoort. als je zin hebt in warmte of feeststemming, zet het aan en kijk hoe de ruimte is veranderd.",
             "ook de vertalingen zijn netjes gemaakt zodat er niets wegvalt bij het wisselen van taal — zelfs Pools en Nederlands doen weer mee.",
             "kom binnen, kijk rond, druk op knoppen. blijf alleen niet te lang vastzitten in de sneeuw — in de ruimte is vorst geen grapje."
+        ],
+        uk: [
+            "йоу, привіт. зацінив? тут завезли трохи нового.",
+            "додали зимову атмосферу та сад Корольора.",
+            "переклади тепер працюють під час зміни мови, тож українська, болгарська та монгольська доступні без проблем.",
+            "осматривайся, натискай кнопки та шукай сюрпризи."
+        ],
+        bg: [
+            "йо, здравай. забеляза ли? тук пристигна малко ново.",
+            "Добавихме зимна атмосфера и градината на Кингър.",
+            "Преводите вече работят при смяна на езика — украински, български и монголски са налични.",
+            "Разгледай се, натискай бутоните и търси изненади."
+        ],
+        mn: [
+            "йо, сайн уу. шинэ зүйлс ирлээ.",
+            "Өвлийн уур амьсгал болон Кингерийн цэцэрлэг нэмэгдлээ.",
+            "Одоо Украйн, Болгар, Монгол хэл солиход ч орчуулга бүтэн ажиллана.",
+            "Сайтаар эргэж, товчлууруудыг дарж гэнэнээс зүйлийг ол."
         ]
     };
 
@@ -5223,7 +5495,10 @@ if (document.readyState === "loading") {
         es: "❄️ Novedades recientes",
         it: "❄️ Novità recenti",
         pl: "❄️ Świeże nowości",
-        nl: "❄️ Nieuwe updates"
+        nl: "❄️ Nieuwe updates",
+        uk: "❄️ Свіжі новини",
+        bg: "❄️ Свежи новини",
+        mn: "❄️ Шинэ мэдээ"
     };
 
     const btns = {
@@ -5296,6 +5571,27 @@ if (document.readyState === "loading") {
             atlasButton: "POMNI<br>ATLAS",
             daveLabButton: "Lab van<br>gekke<br>Dave",
             dwarfButton: "🪐 Dwergplaneten"
+        },
+        uk: {
+            spaceObjectsButton: "🌌 Космічні об'єкти",
+            kainButton: "🎪 Енциклопедія Кейна",
+            atlasButton: "АТЛАС<br>ПОМНІ",
+            daveLabButton: "Лабораторія<br>божевільного<br>Дейва",
+            dwarfButton: "🪐 Карликові планети"
+        },
+        bg: {
+            spaceObjectsButton: "🌌 Космически обекти",
+            kainButton: "🎪 Енциклопедия на Кейн",
+            atlasButton: "АТЛАСЪТ<br>НА ПОМНИ",
+            daveLabButton: "Лабораторията<br>на лудия<br>Дейв",
+            dwarfButton: "🪐 Джудже планети"
+        },
+        mn: {
+            spaceObjectsButton: "🌌 Сансар огторгуйн объектууд",
+            kainButton: "🎪 Кейн нэвтэрхий толь",
+            atlasButton: "ПОМНИНЫ<br>АТЛАС",
+            daveLabButton: "Тэнэг Дэйвийн<br>туршилтын лаборатори",
+            dwarfButton: "🪐 Одой гаригууд"
         }
     };
 
@@ -5383,7 +5679,7 @@ if (document.readyState === "loading") {
             lines: [
                 "эй, привет. заценил? тут кое-что свеженькое завезли.",
                 "подкрутили зимнее настроение — сугробы, холода, всё как положено. если захочется уюта или праздничного вайба — включай и смотри, как преобразился космос.",
-                "ещё причесали переводы, чтобы ничего не отваливалось при смене языка — даже польский и нидерландский теперь в строю.",
+                "ещё причесали переводы, чтобы ничего не отваливалось при смене языка — теперь в строю 13 языков, включая украинский, болгарский и монгольский.",
                 "заходи, осматривайся, жми кнопки. только в сугробах надолго не застревай — в космосе мороз не шутит."
             ]
         },
@@ -5401,7 +5697,7 @@ if (document.readyState === "loading") {
             lines: [
                 "hej, čau. všiml sis? přivezli jsme sem pár čerstvých novinek.",
                 "vyladili jsme zimní náladu — závěje, mráz, všechno jak má být. až budeš chtít útulno nebo sváteční atmosféru, zapni to a koukni, jak se vesmír proměnil.",
-                "upravili jsme i překlady, aby při změně jazyka nic nepadalo — v provozu už je i polština a nizozemština.",
+                "upravili jsme i překlady, aby při změně jazyka nic nepadalo — nyní je k dispozici 13 jazyků, včetně ukrajinštiny, bulharštiny a mongolštiny.",
                 "pojď dál, rozhlédni se, klikej. jen nezapadni moc hluboko do závějí — ve vesmíru mráz nežertuje."
             ]
         },
@@ -5410,7 +5706,7 @@ if (document.readyState === "loading") {
             lines: [
                 "hey there. noticed? we rolled out some fresh updates.",
                 "tuned up the winter mood — snowdrifts, cold, the whole deal. whenever you want cozy vibes or holiday spirit, flip it on and see how space transformed.",
-                "tidied up the translations too so nothing breaks when switching languages — even Polish and Dutch are back in action.",
+                "tidied up the translations too so nothing breaks when switching languages — now 13 languages are available, including Ukrainian, Bulgarian, and Mongolian.",
                 "come on in, look around, press buttons. just don't get stuck in the snowdrifts too long — space frost doesn't mess around."
             ]
         },
@@ -5437,7 +5733,7 @@ if (document.readyState === "loading") {
             lines: [
                 "oye, hola. ¿lo notaste? trajimos cositas nuevas.",
                 "ajustamos el ambiente invernal — ventisqueros, frío, todo como toca. si buscas calidez o espíritu festivo, actívalo y mira cómo cambió el espacio.",
-                "también peinamos las traducciones para que nada falle al cambiar de idioma — hasta el polaco y el neerlandés ya están listos.",
+                "también peinamos las traducciones para que nada falle al cambiar de idioma — ya hay 13 idiomas disponibles, incluidos ucraniano, búlgaro y mongol.",
                 "pasa, echa un vistazo, pulsa los botones. solo no te quedes atascado mucho tiempo en la nieve — en el espacio el frío no perdona."
             ]
         },
@@ -5455,7 +5751,7 @@ if (document.readyState === "loading") {
             lines: [
                 "hej, cześć. zauważyłeś? przywieźliśmy trochę świeżych rzeczy.",
                 "podkręciliśmy zimowy klimat — zaspy, chłód, wszystko jak należy. jak zachce ci się przytulności albo świątecznego nastroju, włącz to i zobacz, jak zmienił się kosmos.",
-                "ogarnęliśmy też tłumaczenia, żeby nic się nie sypało przy zmianie języka — nawet polski i niderlandzki są już w komplecie.",
+                "ogarnęliśmy też tłumaczenia, żeby nic się nie sypało przy zmianie języka — teraz działa 13 języków, w tym ukraiński, bułgarski i mongolski.",
                 "wchodź, rozglądaj się, klikaj. tylko nie utknij na długo w zaspach — w kosmosie mróz nie żartuje."
             ]
         },
@@ -5466,6 +5762,33 @@ if (document.readyState === "loading") {
                 "de wintersfeer bijgesteld — sneeuwduinen, kou, alles zoals het hoort. als je zin hebt in warmte of feeststemming, zet het aan en kijk hoe de ruimte is veranderd.",
                 "ook de vertalingen zijn netjes gemaakt zodat er niets wegvalt bij het wisselen van taal — zelfs Pools en Nederlands doen weer mee.",
                 "kom binnen, kijk rond, druk op knoppen. blijf alleen niet te lang vastzitten in de sneeuw — in de ruimte is vorst geen grapje."
+            ]
+        },
+        uk: {
+            title: "❄️ Свіжі новини",
+            lines: [
+                "йоу. привіт. тут з'явилося трохи нового.",
+                "додали зимову атмосферу — снігові кучугури, холод і святковий настрій.",
+                "тепер доступні українська, болгарська та монгольська мови.",
+                "осматривайся, натискай кнопки та шукай сюрпризи."
+            ]
+        },
+        bg: {
+            title: "❄️ Нови обновления",
+            lines: [
+                "йо. виждаш ли? има свежи новини.",
+                "Зимната атмосфера е подготвена — преспи, студ и празнично настроение.",
+                "Вече са налични украински, български и монголски език.",
+                "Разгледай сайта, натискай бутоните и търси изненади."
+            ]
+        },
+        mn: {
+            title: "❄️ Шинэ шинэчлэлт",
+            lines: [
+                "йо. сайн уу. энд шинэ зүйл гарч ирлээ.",
+                "Өвлийн баярын уур амьсгал нэмэгдсэн — цас, хүйтэн, баярын гоо.",
+                "Одоо Украйн, Болгар, Монгол хэлнүүд ажилладаг.",
+                "Хайж, товчлууруудыг дарж шинэ зүйлийг ол."
             ]
         }
     };
@@ -5497,7 +5820,7 @@ if (document.readyState === "loading") {
             lines: [
                 "эй, привет. заценил? тут кое-что свеженькое завезли.",
                 "подкрутили зимнее настроение — сугробы, холода, всё как положено. если захочется уюта или праздничного вайба — включай и смотри, как преобразился космос.",
-                "ещё причесали переводы, чтобы ничего не отваливалось при смене языка — даже польский и нидерландский теперь в строю.",
+                "ещё причесали переводы, чтобы ничего не отваливалось при смене языка — теперь в строю 13 языков, включая украинский, болгарский и монгольский.",
                 "заходи, осматривайся, жми кнопки. только в сугробах надолго не застревай — в космосе мороз не шутит."
             ]
         },
@@ -5515,7 +5838,7 @@ if (document.readyState === "loading") {
             lines: [
                 "hej, čau. všiml sis? přivezli jsme sem pár čerstvých novinek.",
                 "vyladili jsme zimní náladu — závěje, mráz, všechno jak má být. až budeš chtít útulno nebo sváteční atmosféru, zapni to a koukni, jak se vesmír proměnil.",
-                "upravili jsme i překlady, aby při změně jazyka nic nepadalo — v provozu už je i polština a nizozemština.",
+                "upravili jsme i překlady, aby při změně jazyka nic nepadalo — nyní je k dispozici 13 jazyků, včetně ukrajinštiny, bulharštiny a mongolštiny.",
                 "pojď dál, rozhlédni se, klikej. jen nezapadni moc hluboko do závějí — ve vesmíru mráz nežertuje."
             ]
         },
@@ -5524,7 +5847,7 @@ if (document.readyState === "loading") {
             lines: [
                 "hey there. noticed? we rolled out some fresh updates.",
                 "tuned up the winter mood — snowdrifts, cold, the whole deal. whenever you want cozy vibes or holiday spirit, flip it on and see how space transformed.",
-                "tidied up the translations too so nothing breaks when switching languages — even Polish and Dutch are back in action.",
+                "tidied up the translations too so nothing breaks when switching languages — now 13 languages are available, including Ukrainian, Bulgarian, and Mongolian.",
                 "come on in, look around, press buttons. just don't get stuck in the snowdrifts too long — space frost doesn't mess around."
             ]
         },
@@ -5551,7 +5874,7 @@ if (document.readyState === "loading") {
             lines: [
                 "oye, hola. ¿lo notaste? trajimos cositas nuevas.",
                 "ajustamos el ambiente invernal — ventisqueros, frío, todo como toca. si buscas calidez o espíritu festivo, actívalo y mira cómo cambió el espacio.",
-                "también peinamos las traducciones para que nada falle al cambiar de idioma — hasta el polaco y el neerlandés ya están listos.",
+                "también peinamos las traducciones para que nada falle al cambiar de idioma — ya hay 13 idiomas disponibles, incluidos ucraniano, búlgaro y mongol.",
                 "pasa, echa un vistazo, pulsa los botones. solo no te quedes atascado mucho tiempo en la nieve — en el espacio el frío no perdona."
             ]
         },
@@ -5569,7 +5892,7 @@ if (document.readyState === "loading") {
             lines: [
                 "hej, cześć. zauważyłeś? przywieźliśmy trochę świeżych rzeczy.",
                 "podkręciliśmy zimowy klimat — zaspy, chłód, wszystko jak należy. jak zachce ci się przytulności albo świątecznego nastroju, włącz to i zobacz, jak zmienił się kosmos.",
-                "ogarnęliśmy też tłumaczenia, żeby nic się nie sypało przy zmianie języka — nawet polski i niderlandzki są już w komplecie.",
+                "ogarnęliśmy też tłumaczenia, żeby nic się nie sypało przy zmianie języka — teraz działa 13 języków, w tym ukraiński, bułgarski i mongolski.",
                 "wchodź, rozglądaj się, klikaj. tylko nie utknij na długo w zaspach — w kosmosie mróz nie żartuje."
             ]
         },
@@ -5580,6 +5903,33 @@ if (document.readyState === "loading") {
                 "de wintersfeer bijgesteld — sneeuwduinen, kou, alles zoals het hoort. als je zin hebt in warmte of feeststemming, zet het aan en kijk hoe de ruimte is veranderd.",
                 "ook de vertalingen zijn netjes gemaakt zodat er niets wegvalt bij het wisselen van taal — zelfs Pools en Nederlands doen weer mee.",
                 "kom binnen, kijk rond, druk op knoppen. blijf alleen niet te lang vastzitten in de sneeuw — in de ruimte is vorst geen grapje."
+            ]
+        },
+        uk: {
+            title: "❄️ Свіжі новини",
+            lines: [
+                "йоу. привіт. тут з'явилося трохи нового.",
+                "додали зимову атмосферу та нові розділи.",
+                "тепер доступні українська, болгарська та монгольська мови.",
+                "осматривайся, натискай кнопки та шукай сюрпризи."
+            ]
+        },
+        bg: {
+            title: "❄️ Нови обновления",
+            lines: [
+                "йо. виждаш ли? има свежи новини.",
+                "Добавена е зимна атмосфера и нови раздели.",
+                "Вече са налични украински, български и монголски език.",
+                "Разгледай сайта, натискай бутоните и търси изненади."
+            ]
+        },
+        mn: {
+            title: "❄️ Шинэ шинэчлэлт",
+            lines: [
+                "йо. сайн уу. энд шинэ зүйл гарч ирлээ.",
+                "Өвлийн уур амьсгал болон шинэ хэсгүүд нэмэгдлээ.",
+                "Одоо Украйн, Болгар, Монгол хэлнүүд боломжтой.",
+                "Хайж, товчлууруудыг дарж шинэ зүйлийг ол."
             ]
         }
     };

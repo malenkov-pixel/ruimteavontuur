@@ -15,7 +15,10 @@
         es: { off: "❄️ Invierno, frío, casas solitarias", on: "❄️ Invierno, frío, casas solitarias: SÍ", greetingBtn: "Felicitación de Año Nuevo" },
         it: { off: "❄️ Inverno, freddo, case solitarie", on: "❄️ Inverno, freddo, case solitarie: ON", greetingBtn: "Auguri di Capodanno" },
         pl: { off: "❄️ Zima, mrozy, samotne domy", on: "❄️ Zima, mrozy, samotne domy: WŁ.", greetingBtn: "Noworoczne życzenia" },
-        nl: { off: "❄️ Winter, kou, eenzame huizen", on: "❄️ Winter, kou, eenzame huizen: AAN", greetingBtn: "Nieuwjaarswens" }
+        nl: { off: "❄️ Winter, kou, eenzame huizen", on: "❄️ Winter, kou, eenzame huizen: AAN", greetingBtn: "Nieuwjaarswens" },
+        uk: { off: "❄️ Зима, холод, самотні будинки", on: "❄️ Зима, холод, самотні будинки: УВІМК.", greetingBtn: "Новорічне привітання" },
+        bg: { off: "❄️ Зима, студ, самотни къщи", on: "❄️ Зима, студ, самотни къщи: ВКЛ.", greetingBtn: "Новогодишно поздравление" },
+        mn: { off: "❄️ Өвөл, хүйтэн, ганцаардмал байшингууд", on: "❄️ Өвөл, хүйтэн, ганцаардмал байшингууд: АСААЛТТАЙ", greetingBtn: "Шинэ жилийн мэндчилгээ" }
     };
 
     const OLD_IDS = [

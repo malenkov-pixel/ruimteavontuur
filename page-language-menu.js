@@ -11,7 +11,10 @@
         { code: "es", name: "🇪🇸 Español" },
         { code: "it", name: "🇮🇹 Italiano" },
         { code: "pl", name: "🇵🇱 Polski" },
-        { code: "nl", name: "🇳🇱 Nederlands" }
+        { code: "nl", name: "🇳🇱 Nederlands" },
+        { code: "uk", name: "🇺🇦 Українська" },
+        { code: "bg", name: "🇧🇬 Български" },
+        { code: "mn", name: "🇲🇳 Монгол" }
     ];
 
     const storageKey = "siteLanguage";

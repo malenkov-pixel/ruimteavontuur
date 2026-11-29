@@ -1517,3 +1517,51 @@ body.space-atlas-page .halloween-card-corner {
         transition-duration: .01ms !important;
     }
 }
+
+html[lang="uk"] .info-panel::before {
+    content: "ЦИФРОВИЙ АРХІВ • ДАНІ ОБ'ЄКТА";
+}
+
+html[lang="uk"] body.halloween-theme .info-panel::before {
+    content: "ПРИВИДНИЙ АРХІВ • СЕКРЕТНІ ДАНІ";
+}
+
+html[lang="bg"] .info-panel::before {
+    content: "ЦИФРОВ АРХИВ • ДАННИ ЗА ОБЕКТА";
+}
+
+html[lang="bg"] body.halloween-theme .info-panel::before {
+    content: "ПРИЗРАЧЕН АРХИВ • СЕКРЕТНИ ДАННИ";
+}
+
+html[lang="mn"] .info-panel::before {
+    content: "ЦАХИМ АРХИВ • БИЕТИЙН МЭДЭЭЛЭЛ";
+}
+
+html[lang="mn"] body.halloween-theme .info-panel::before {
+    content: "СҮНСЭН АРХИВ • НУУЦ МЭДЭЭЛЭЛ";
+}
+
+html[lang="uk"] #space-boss::before {
+    content: "УВАГА • АРЕНА БОСА";
+}
+
+html[lang="uk"] body.halloween-theme #space-boss::before {
+    content: "☠ ПРИВИДНА АРЕНА • НЕБЕЗПЕКА ☠";
+}
+
+html[lang="bg"] #space-boss::before {
+    content: "ВНИМАНИЕ • АРЕНА НА БОСА";
+}
+
+html[lang="bg"] body.halloween-theme #space-boss::before {
+    content: "☠ ПРИЗРАЧНА АРЕНА • ОПАСНОСТ ☠";
+}
+
+html[lang="mn"] #space-boss::before {
+    content: "АНХААР • БОССЫН ТУЛААНЫ ТАЛБАР";
+}
+
+html[lang="mn"] body.halloween-theme #space-boss::before {
+    content: "☠ СҮНСНИЙ ТУЛААНЫ ТАЛБАР • АЮУЛ ☠";
+}
