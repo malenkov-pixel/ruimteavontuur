@@ -261,15 +261,21 @@
         const lang = getLang();
         document.documentElement.lang = lang;
 
-        if (document.documentElement.dataset.localizationManaged === "true") return;
+        if (document.documentElement.dataset.localizationManaged === "true") {
+            lockRussianDropdownLabel();
+            return;
+        }
 
-        if (!dictionaries[lang]) return;
+        if (!dictionaries[lang]) {
+            lockRussianDropdownLabel();
+            return;
+        }
 
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
             acceptNode(node) {
                 const parent = node.parentElement;
                 if (!parent) return NodeFilter.FILTER_REJECT;
-                if (parent.closest("script,style,textarea,select,option,code,pre,[data-localization-managed='true']")) return NodeFilter.FILTER_REJECT;
+                if (parent.closest("script,style,textarea,select,option,code,pre,[data-localization-managed='true'],[data-no-translate='true']")) return NodeFilter.FILTER_REJECT;
                 return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
             }
         });
@@ -283,12 +289,29 @@
         });
 
         document.querySelectorAll("[placeholder]").forEach(el => {
-            if (el.closest("[data-localization-managed='true']")) return;
+            if (el.closest("[data-localization-managed='true'],[data-no-translate='true']")) return;
             if (!originalPlaceholders.has(el)) originalPlaceholders.set(el, el.getAttribute("placeholder") || "");
             el.setAttribute("placeholder", translateText(originalPlaceholders.get(el), lang));
         });
 
         document.title = translateText(document.title, lang);
+        lockRussianDropdownLabel();
+    }
+
+    function lockRussianDropdownLabel() {
+        document.querySelectorAll("#languageDropdown button[onclick*=\"changeLanguage('ru')\"], #languageDropdown button[onclick*='changeLanguage(\"ru\")']").forEach(btn => {
+            btn.setAttribute("data-no-translate", "true");
+            const img = btn.querySelector("img");
+            if (img) {
+                img.setAttribute("alt", "Русский");
+                img.setAttribute("data-no-translate", "true");
+            }
+            const label = btn.querySelector("span") || btn;
+            label.setAttribute("data-no-translate", "true");
+            if (label.textContent.trim() !== "Русский") {
+                label.textContent = "Русский";
+            }
+        });
     }
 
     let observerTimer = 0;
@@ -306,6 +329,7 @@
         window.currentLanguage = lang;
         localStorage.setItem(STORAGE_KEY, lang);
         document.documentElement.lang = lang;
+        lockRussianDropdownLabel();
         if (lang === "ru") {
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             const nodes = [];
