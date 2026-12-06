@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070314">
+    <title>Джекс Твой</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --space-bg: #070314;
+            --card-bg: rgba(23, 12, 46, 0.88);
+            --card-bg-2: rgba(36, 18, 70, 0.9);
+            --purple: #9d4edd;
+            --purple-bright: #c77dff;
+            --pink: #ff5ca8;
+            --cyan: #4cc9f0;
+            --gold: #ffd166;
+            --text: #f8f2ff;
+            --muted: #cab8eb;
+            --border: rgba(199, 125, 255, 0.5);
+            --glow-1: rgba(157, 78, 221, 0.32);
+            --glow-2: rgba(76, 201, 240, 0.22);
+            --glow-3: rgba(255, 92, 168, 0.22);
+        }
+
+        body.theme-halloween {
+            --space-bg: #120418;
+            --card-bg: rgba(42, 11, 26, 0.9);
+            --card-bg-2: rgba(66, 16, 36, 0.92);
+            --purple: #f97316;
+            --purple-bright: #fb923c;
+            --pink: #e879f9;
+            --cyan: #facc15;
+            --gold: #fde047;
+            --text: #fff7ed;
+            --muted: #fed7aa;
+            --border: rgba(251, 146, 60, 0.65);
+            --glow-1: rgba(249, 115, 22, 0.36);
+            --glow-2: rgba(168, 85, 247, 0.26);
+            --glow-3: rgba(250, 204, 21, 0.2);
+        }
+
+        body.theme-newyear {
+            --space-bg: #031529;
+            --card-bg: rgba(7, 36, 64, 0.9);
+            --card-bg-2: rgba(12, 54, 92, 0.92);
+            --purple: #0ea5e9;
+            --purple-bright: #38bdf8;
+            --pink: #fb7185;
+            --cyan: #67e8f9;
+            --gold: #fde047;
+            --text: #f0f9ff;
+            --muted: #bae6fd;
+            --border: rgba(103, 232, 249, 0.65);
+            --glow-1: rgba(56, 189, 248, 0.34);
+            --glow-2: rgba(253, 224, 71, 0.22);
+            --glow-3: rgba(251, 113, 133, 0.24);
+        }
+
+        body.theme-halloween.theme-newyear {
+            --space-bg: #140726;
+            --card-bg: rgba(30, 14, 58, 0.92);
+            --card-bg-2: rgba(48, 22, 84, 0.94);
+            --purple: #f97316;
+            --purple-bright: #38bdf8;
+            --pink: #f472b6;
+            --cyan: #fde047;
+            --gold: #fde047;
+            --text: #fffbeb;
+            --muted: #fde68a;
+            --border: rgba(253, 224, 71, 0.72);
+            --glow-1: rgba(249, 115, 22, 0.34);
+            --glow-2: rgba(56, 189, 248, 0.32);
+            --glow-3: rgba(253, 224, 71, 0.24);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            position: relative;
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            padding: 22px 16px 48px;
+            color: var(--text);
+            font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+            background-color: var(--space-bg);
+            background-image:
+                radial-gradient(2px 2px at 12% 18%, #fff, transparent),
+                radial-gradient(2px 2px at 28% 72%, var(--gold), transparent),
+                radial-gradient(1.5px 1.5px at 44% 31%, var(--cyan), transparent),
+                radial-gradient(2px 2px at 67% 14%, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 83% 56%, var(--pink), transparent),
+                radial-gradient(2px 2px at 91% 82%, #fff, transparent),
+                radial-gradient(circle at 18% 12%, var(--glow-1), transparent 46%),
+                radial-gradient(circle at 82% 20%, var(--glow-2), transparent 48%),
+                radial-gradient(circle at 55% 88%, var(--glow-3), transparent 52%);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .festive-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .festive-glyph {
+            position: absolute;
+            top: -40px;
+            opacity: 0;
+            user-select: none;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25));
+            animation: festiveFall linear infinite;
+        }
+
+        body:not(.theme-halloween):not(.theme-newyear) .festive-layer {
+            display: none;
+        }
+
+        @keyframes festiveFall {
+            0% {
+                transform: translate3d(0, -32px, 0) rotate(0deg);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.78;
+            }
+            88% {
+                opacity: 0.72;
+            }
+            100% {
+                transform: translate3d(24px, calc(100vh + 48px), 0) rotate(260deg);
+                opacity: 0;
+            }
+        }
+
+        .container { position: relative; z-index: 1; width: min(1140px, 100%); margin: 0 auto; }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        button, select { font: inherit; }
+        button, select, a { -webkit-tap-highlight-color: transparent; }
+        button:focus-visible, select:focus-visible, a:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .top-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-mini-btn {
+            min-height: 34px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(24, 12, 52, 0.9);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 750;
+            transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .theme-mini-btn:hover { transform: translateY(-1px); }
+        .theme-mini-btn.active {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            box-shadow: 0 0 14px rgba(253, 224, 71, 0.35);
+            color: #fff;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 42px;
+            padding: 9px 18px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(45, 20, 88, 0.92), rgba(24, 12, 52, 0.95));
+            box-shadow: 0 0 18px rgba(157, 78, 221, 0.3);
+            color: var(--text);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+        .lang-btn, select, .action-btn, .tab-btn {
+            min-height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(24, 12, 52, 0.9);
+            color: var(--text);
+        }
+
+        .lang-btn {
+            min-height: 34px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            border-color: #fff;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            color: #fff;
+        }
+
+        .hero {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(210px, 250px) minmax(0, 1fr);
+            align-items: center;
+            gap: 26px;
+            margin-bottom: 22px;
+            padding: clamp(20px, 4vw, 30px);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            background:
+                radial-gradient(circle at 15% 50%, var(--glow-1), transparent 55%),
+                linear-gradient(135deg, var(--card-bg-2), var(--card-bg));
+            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.5), inset 0 0 32px var(--glow-1);
+        }
+
+        .jax-portrait-frame {
+            position: relative;
+            width: 220px;
+            height: 250px;
+            margin: 0 auto;
+            border-radius: 24px;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 35%, rgba(199, 125, 255, 0.35), rgba(13, 6, 28, 0.92));
+            border: 1.5px solid var(--border);
+            box-shadow: 0 0 28px var(--glow-1);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .jax-svg {
+            width: 220px;
+            height: 250px;
+            display: block;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+        }
+
+        .prop-hw, .prop-ny { display: none; }
+        body.theme-halloween .prop-hw { display: inline; }
+        body.theme-newyear .prop-ny { display: inline; }
+        body.theme-halloween .svg-prop-hw { display: block; }
+        body:not(.theme-halloween) .svg-prop-hw { display: none; }
+        body.theme-newyear .svg-prop-ny { display: block; }
+        body:not(.theme-newyear) .svg-prop-ny { display: none; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            padding: 5px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(76, 201, 240, 0.14);
+            color: var(--cyan);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            background: linear-gradient(90deg, #fff, var(--purple-bright), var(--cyan));
+            background-clip: text;
+            color: transparent;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            line-height: 1.1;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-copy { margin: 0; color: var(--muted); }
+        .speech-box {
+            margin-top: 14px;
+            padding: 14px 17px;
+            border: 1px solid rgba(199, 125, 255, 0.35);
+            border-left: 4px solid var(--pink);
+            border-radius: 15px;
+            background: rgba(11, 5, 26, 0.78);
+        }
+
+        .speech-text { min-height: 48px; margin: 0; color: #f6ebff; }
+        .action-btn {
+            padding: 9px 15px;
+            border: 0;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            box-shadow: 0 4px 14px rgba(157, 78, 221, 0.35);
+            color: #fff;
+            cursor: pointer;
+            font-weight: 750;
+        }
+
+        .action-btn.secondary {
+            padding: 6px 11px;
+            min-height: 32px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+
+        .action-btn:hover { filter: brightness(1.1); }
+        .speech-box .action-btn { margin-top: 10px; }
+
+        .tabs { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 16px; }
+        .tab-btn {
+            padding: 9px 14px;
+            color: var(--muted);
+            cursor: pointer;
+            font-weight: 750;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            border-color: var(--cyan);
+            background: linear-gradient(135deg, var(--purple), #5a189a);
+            color: #fff;
+        }
+
+        .panel {
+            display: none;
+            margin-bottom: 22px;
+            padding: clamp(18px, 3vw, 24px);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background: var(--card-bg);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+        }
+
+        .panel.active { display: block; }
+        .panel h2 { margin: 0 0 8px; font-size: clamp(1.3rem, 3vw, 1.7rem); }
+        .muted { color: var(--muted); }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+
+        .card {
+            padding: 17px;
+            border: 1px solid rgba(199, 125, 255, 0.25);
+            border-radius: 17px;
+            background: var(--card-bg-2);
+        }
+
+        .card h3 { margin: 0 0 10px; }
+        .badge-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border: 1px solid rgba(76, 201, 240, 0.45);
+            border-radius: 999px;
+            background: rgba(76, 201, 240, 0.13);
+            color: var(--cyan);
+            font-size: 0.84rem;
+        }
+
+        .badge.locked {
+            border-color: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--muted);
+        }
+
+        select { max-width: 100%; padding: 9px 12px; }
+        .select-row, .game-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .bar-row { margin: 12px 0; }
+        .bar-label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; }
+        .bar-track { height: 10px; margin-top: 5px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.1); }
+        .bar-fill {
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--pink), var(--purple-bright), var(--cyan));
+            transition: width 0.25s ease;
+        }
+
+        .note-item {
+            margin-bottom: 10px;
+            padding: 14px;
+            border-left: 3px solid var(--cyan);
+            border-radius: 14px;
+            background: rgba(12, 6, 28, 0.72);
+        }
+
+        .note-item:last-child { margin-bottom: 0; }
+        .note-item strong { display: block; margin-bottom: 4px; color: var(--gold); }
+        .game-arena {
+            position: relative;
+            height: 240px;
+            margin-top: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 30% 30%, var(--glow-1), transparent 50%),
+                radial-gradient(circle at 75% 70%, var(--glow-2), transparent 50%),
+                #080316;
+        }
+
+        .target-orb {
+            position: absolute;
+            display: grid;
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            place-items: center;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--gold), var(--pink));
+            box-shadow: 0 0 16px rgba(255, 92, 168, 0.8);
+            color: #140724;
+            font-weight: 800;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .stamp-message { min-height: 1.5em; margin: 12px 0 0; color: var(--cyan); font-weight: 700; }
+        .empty-message { color: var(--muted); }
+
+        @media (max-width: 700px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .jax-portrait-frame { width: 220px; }
+        }
+
+        @media (max-width: 460px) {
+            body { padding: 14px 10px 32px; }
+            .lang-bar { justify-content: flex-start; }
+            .lang-btn { padding-inline: 8px; }
+            .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .tab-btn { padding-inline: 8px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+<div class="festive-layer" id="festiveLayer" aria-hidden="true"></div>
+<main class="container">
+    <nav class="top-bar" aria-label="Навигация">
+        <a href="index.html" class="back-link" id="backHomeLink" data-i18n="back">← На главную</a>
+        <div class="top-controls">
+            <button type="button" class="theme-mini-btn" id="hwToggleBtn" aria-pressed="false">🎃 Хэллоуин</button>
+            <button type="button" class="theme-mini-btn" id="nyToggleBtn" aria-pressed="false">🎄 Новый год</button>
+            <div class="lang-bar" id="langBar" aria-label="Язык страницы"></div>
+        </div>
+    </nav>
+
+    <section class="hero" aria-labelledby="pageTitle">
+        <div class="jax-portrait-frame" aria-label="Джекс из УЦЦ">
+            <svg class="jax-svg" viewBox="0 0 240 270" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="jaxSoftHead" cx="42%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#c9b4f2"/>
+                        <stop offset="60%" stop-color="#9e80d1"/>
+                        <stop offset="100%" stop-color="#7658ab"/>
+                    </radialGradient>
+
+                    <linearGradient id="jaxSoftEar" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#bfa8eb"/>
+                        <stop offset="65%" stop-color="#9879cc"/>
+                        <stop offset="100%" stop-color="#7355a6"/>
+                    </linearGradient>
+
+                    <linearGradient id="jaxSoftSmile" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#fff3a8"/>
+                        <stop offset="100%" stop-color="#f2d472"/>
+                    </linearGradient>
+
+                    <linearGradient id="jaxSoftStrap" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ff9ebb"/>
+                        <stop offset="100%" stop-color="#eb7399"/>
+                    </linearGradient>
+
+                    <clipPath id="jaxSoftMouthClip">
+                        <path d="M 70 138 Q 120 145 170 138 Q 162 169 120 169 Q 78 169 70 138 Z"/>
+                    </clipPath>
+                </defs>
+
+                <!-- Мягкие космические искорки -->
+                <circle cx="26" cy="42" r="2.2" fill="#ffe680" opacity="0.85"/>
+                <circle cx="212" cy="56" r="2.5" fill="#4cc9f0" opacity="0.85"/>
+                <circle cx="204" cy="214" r="2" fill="#ff9ebb" opacity="0.8"/>
+
+                <!-- Длинные кроличьи уши -->
+                <path d="M 90 96 C 84 62, 74 24, 70 -4 L 93 -4 C 98 24, 104 62, 108 92 Z"
+                      fill="url(#jaxSoftEar)" stroke="#281742" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M 132 92 C 136 62, 142 24, 147 -4 L 170 -4 C 166 24, 156 62, 150 96 Z"
+                      fill="url(#jaxSoftEar)" stroke="#281742" stroke-width="2.2" stroke-linejoin="round"/>
+
+                <!-- Новогодний колпак между ушами -->
+                <g class="svg-prop-ny">
+                    <path d="M 102 88 L 122 30 L 142 88 Z" fill="#ef4444" stroke="#281742" stroke-width="2.2" stroke-linejoin="round"/>
+                    <rect x="98" y="82" width="48" height="10" rx="5" fill="#f8fafc" stroke="#281742" stroke-width="2"/>
+                    <circle cx="122" cy="27" r="6" fill="#fef08a" stroke="#281742" stroke-width="2"/>
+                </g>
+
+                <!-- Хэллоуинская мини-тыква в углу -->
+                <g class="svg-prop-hw">
+                    <ellipse cx="192" cy="228" rx="18" ry="13" fill="#f97316" stroke="#281742" stroke-width="2"/>
+                    <path d="M 192 215 L 194 209" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="186" cy="226" r="2" fill="#281742"/>
+                    <circle cx="198" cy="226" r="2" fill="#281742"/>
+                </g>
+
+                <!-- Шея и плечи -->
+                <path d="M 111 180 L 111 214 C 92 216, 78 228, 72 264 L 168 264 C 162 228, 148 216, 129 214 L 129 180 Z"
+                      fill="url(#jaxSoftHead)" stroke="#281742" stroke-width="2.4" stroke-linejoin="round"/>
+
+                <!-- Розовые лямки комбинезона -->
+                <path d="M 94 217 Q 96 240 94 264 L 105 264 Q 107 240 104 216 Z"
+                      fill="url(#jaxSoftStrap)" stroke="#281742" stroke-width="2"/>
+                <path d="M 136 216 Q 133 240 135 264 L 146 264 Q 144 240 146 217 Z"
+                      fill="url(#jaxSoftStrap)" stroke="#281742" stroke-width="2"/>
+
+                <!-- Овальная голова -->
+                <ellipse cx="120" cy="134" rx="62" ry="49"
+                         fill="url(#jaxSoftHead)" stroke="#281742" stroke-width="2.5"/>
+
+                <!-- Брови -->
+                <path d="M 66 105 Q 81 88 100 98" fill="none" stroke="#281742" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M 140 98 Q 159 88 174 105" fill="none" stroke="#281742" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- Левый глаз -->
+                <ellipse cx="93" cy="121" rx="16" ry="9" fill="#fff2a6" stroke="#281742" stroke-width="2.2"/>
+                <ellipse cx="97" cy="122" rx="5.5" ry="6.5" fill="#221238"/>
+                <circle cx="95.5" cy="120" r="1.8" fill="#ffffff"/>
+
+                <!-- Правый глаз -->
+                <ellipse cx="147" cy="121" rx="16" ry="9" fill="#fff2a6" stroke="#281742" stroke-width="2.2"/>
+                <ellipse cx="143" cy="122" rx="5.5" ry="6.5" fill="#221238"/>
+                <circle cx="141.5" cy="120" r="1.8" fill="#ffffff"/>
+
+                <!-- Спокойная улыбка с зубами -->
+                <g clip-path="url(#jaxSoftMouthClip)">
+                    <rect x="68" y="135" width="104" height="38" fill="url(#jaxSoftSmile)"/>
+                    <line x1="86" y1="137" x2="88" y2="170" stroke="#3d291c" stroke-width="1.9"/>
+                    <line x1="103" y1="139" x2="104" y2="171" stroke="#3d291c" stroke-width="1.9"/>
+                    <line x1="120" y1="140" x2="120" y2="171" stroke="#3d291c" stroke-width="2"/>
+                    <line x1="137" y1="139" x2="136" y2="171" stroke="#3d291c" stroke-width="1.9"/>
+                    <line x1="154" y1="137" x2="152" y2="170" stroke="#3d291c" stroke-width="1.9"/>
+                </g>
+                <path d="M 70 138 Q 120 145 170 138 Q 162 169 120 169 Q 78 169 70 138 Z"
+                      fill="none" stroke="#281742" stroke-width="2.4" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div>
+            <div class="hero-badge" id="roleTag">
+                <span data-i18n="role">Космос · хаос · кролик</span>
+                <span class="prop-hw">🎃</span>
+                <span class="prop-ny">❄️</span>
+            </div>
+            <h1 id="pageTitle" data-no-translate="true">Джекс Твой</h1>
+            <p class="hero-copy" id="pageSubtitle" data-i18n="subtitle">Секретный космический отсек для ачивок, сравнений и сомнительных решений.</p>
+            <div class="speech-box">
+                <p class="speech-text" id="speechText" aria-live="polite"></p>
+                <button type="button" class="action-btn" id="nextLineBtn" data-i18n="nextLine">Ещё реплику</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Разделы хаба">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-passport" id="tab-passport" data-tab="passport">🪪 Паспорт</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-compare" id="tab-compare" data-tab="compare" tabindex="-1">📊 Сравнение</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-notes" id="tab-notes" data-tab="notes" tabindex="-1">🎭 Заметки</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-favorites" id="tab-favorites" data-tab="favorites" tabindex="-1">⭐ Избранное</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-game" id="tab-game" data-tab="game" tabindex="-1">🕹️ Хаос-патруль</button>
+    </div>
+
+    <section class="panel active" id="panel-passport" role="tabpanel" aria-labelledby="tab-passport" tabindex="0">
+        <h2 id="passportHeading">🪪 Бортовой паспорт</h2>
+        <p class="muted" id="passportDescription"></p>
+        <div class="grid-2">
+            <article class="card">
+                <h3 id="achievementHeading">🏆 Ачивки атласа</h3>
+                <div id="achievementCount" aria-live="polite"></div>
+                <div class="badge-list" id="achievementList"></div>
+            </article>
+            <article class="card">
+                <h3 id="stampHeading">🐰 Штампы выжившего</h3>
+                <p class="muted" id="stampDescription"></p>
+                <button type="button" class="action-btn" id="stampButton">Поставить штамп</button>
+                <p class="stamp-message" id="stampMessage" aria-live="polite"></p>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>
+        <h2 id="compareHeading">📊 Радар сравнения</h2>
+        <p class="muted" id="compareDescription"></p>
+        <div class="select-row">
+            <label><span class="sr-only" id="firstObjectLabel">Первый объект</span><select id="compareA" aria-labelledby="firstObjectLabel"></select></label>
+            <strong aria-hidden="true" style="color: var(--cyan)">VS</strong>
+            <label><span class="sr-only" id="secondObjectLabel">Второй объект</span><select id="compareB" aria-labelledby="secondObjectLabel"></select></label>
+        </div>
+        <div class="grid-2" id="compareCards" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0" hidden>
+        <h2 id="notesHeading">🎭 Заметки экипажа</h2>
+        <div id="notesList"></div>
+    </section>
+
+    <section class="panel" id="panel-favorites" role="tabpanel" aria-labelledby="tab-favorites" tabindex="0" hidden>
+        <h2 id="favoritesHeading">⭐ Избранные объекты</h2>
+        <p class="muted" id="favoritesDescription"></p>
+        <div class="select-row">
+            <label><span class="sr-only" id="favoriteObjectLabel">Объект</span><select id="favoriteSelect" aria-labelledby="favoriteObjectLabel"></select></label>
+            <button type="button" class="action-btn" id="favoriteAdd">Добавить в избранное</button>
+        </div>
+        <div class="badge-list" id="favoriteList" aria-live="polite"></div>
+        <p class="stamp-message" id="favoriteMessage" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="panel-game" role="tabpanel" aria-labelledby="tab-game" tabindex="0" hidden>
+        <h2 id="gameHeading">🕹️ Хаос-патруль</h2>
+        <p class="muted" id="gameDescription"></p>
+        <div class="game-toolbar">
+            <button type="button" class="action-btn" id="gameStart">Начать раунд (15 сек)</button>
+            <strong id="gameScore" style="color: var(--gold)">Очки: 0</strong>
+            <strong id="gameTime" style="color: var(--cyan)">Время: 15 сек.</strong>
+            <span class="muted" id="gameStatus" data-state="ready" aria-live="polite"></span>
+        </div>
+        <div class="game-arena" id="gameArena" aria-label="Игровое поле"></div>
+    </section>
+</main>
+
+<script>
+(() => {
+    "use strict";
+
+    const LANGS = ["ru", "kk", "cs", "en", "de", "fr", "es", "it", "pl", "nl", "uk", "bg", "mn"];
+    const LANG_NAMES = {
+        ru: "Русский", kk: "Қазақша", cs: "Čeština", en: "English", de: "Deutsch",
+        fr: "Français", es: "Español", it: "Italiano", pl: "Polski", nl: "Nederlands",
+        uk: "Українська", bg: "Български", mn: "Монгол"
+    };
+    const JAX_TITLES = {
+        ru: "Джекс Твой",
+        en: "Jax Toy",
+        uk: "Джекс Твій",
+        bg: "Джакс Твой",
+        mn: "Жакс Той",
+        kk: "Джекс Той",
+        cs: "Jax Tvůj",
+        de: "Jax Toy",
+        fr: "Jax Toi",
+        es: "Jax Tuyo",
+        it: "Jax Tuo",
+        pl: "Jax Twój",
+        nl: "Jax Toy"
+    };
+    const ACHIEVEMENTS = [
+        ["first-explorer", "Первый исследователь", "First Explorer"],
+        ["planet-explorer", "Исследователь планет", "Planet Explorer"],
+        ["giant-expert", "Знаток гигантов", "Giant Expert"],
+        ["space-traveler", "Путешественник", "Space Traveler"],
+        ["solar-expert", "Солнечный знаток", "Solar Expert"],
+        ["ice-hunter", "Охотник за ледяными мирами", "Ice Hunter"],
+        ["moon-keeper", "Хранитель спутников", "Moon Keeper"],
+        ["grand-explorer", "Великий исследователь", "Grand Explorer"],
+        ["space-genius", "Гений космоса", "Space Genius"],
+        ["boss-slayer", "Покоритель космоса", "Cosmic Victor"]
+    ];
+    const OBJECTS = [
+        { id: "sun", ru: "Солнце", en: "Sun", size: 1392700, temp: 5778, orbit: 0, sizeText: "1 392 700 км", tempText: "5 778 K", orbitText: "0 а.е." },
+        { id: "mercury", ru: "Меркурий", en: "Mercury", size: 4879, temp: 440, orbit: 0.39, sizeText: "4 879 км", tempText: "440 K", orbitText: "0,39 а.е." },
+        { id: "venus", ru: "Венера", en: "Venus", size: 12104, temp: 737, orbit: 0.72, sizeText: "12 104 км", tempText: "737 K", orbitText: "0,72 а.е." },
+        { id: "earth", ru: "Земля", en: "Earth", size: 12742, temp: 288, orbit: 1, sizeText: "12 742 км", tempText: "288 K", orbitText: "1 а.е." },
+        { id: "mars", ru: "Марс", en: "Mars", size: 6779, temp: 210, orbit: 1.52, sizeText: "6 779 км", tempText: "210 K", orbitText: "1,52 а.е." },
+        { id: "jupiter", ru: "Юпитер", en: "Jupiter", size: 139820, temp: 165, orbit: 5.2, sizeText: "139 820 км", tempText: "165 K", orbitText: "5,2 а.е." },
+        { id: "saturn", ru: "Сатурн", en: "Saturn", size: 116460, temp: 134, orbit: 9.58, sizeText: "116 460 км", tempText: "134 K", orbitText: "9,58 а.е." },
+        { id: "uranus", ru: "Уран", en: "Uranus", size: 50724, temp: 76, orbit: 19.2, sizeText: "50 724 км", tempText: "76 K", orbitText: "19,2 а.е." },
+        { id: "neptune", ru: "Нептун", en: "Neptune", size: 49244, temp: 72, orbit: 30.1, sizeText: "49 244 км", tempText: "72 K", orbitText: "30,1 а.е." },
+        { id: "pluto", ru: "Плутон", en: "Pluto", size: 2377, temp: 44, orbit: 39.5, sizeText: "2 377 км", tempText: "44 K", orbitText: "39,5 а.е." },
+        { id: "moon", ru: "Луна", en: "Moon", size: 3475, temp: 250, orbit: 1, sizeText: "3 475 км", tempText: "250 K", orbitText: "≈ 1 а.е." }
+    ];
+
+    const BASE_STRINGS = {
+        ru: {
+            back: "← На главную",
+            role: "Космос · хаос · кролик",
+            subtitle: "Секретный космический отсек для ачивок, сравнений и сомнительных решений.",
+            lines: [
+                "О, ты нашёл секретный отсек. Либо ты внимательный, либо очень хорошо нажимаешь кнопки.",
+                "Сравнивай планеты сколько угодно. Они всё равно не станут меньше от твоего взгляда.",
+                "Пятнадцать секунд хаоса. Наконец-то задача без длинного инструктажа."
+            ],
+            nextLine: "Ещё реплику",
+            tabs: ["🪪 Бортовой паспорт", "📊 Радар сравнения", "🎭 Заметки экипажа", "⭐ Избранное", "🕹️ Хаос-патруль"],
+            passport: "🪪 Бортовой паспорт",
+            passportDesc: "Ачивки читаются из атласа; штампы хранятся отдельно на этом устройстве.",
+            achievement: "🏆 Ачивки атласа",
+            stamp: "🐰 Штампы выжившего",
+            stampDesc: "Нажми, чтобы добавить отметку в паспорт. Бумажная копия не предусмотрена.",
+            claimStamp: "Поставить штамп «Выжил в хабе»",
+            stampResult: (n) => `Штамп поставлен! Всего отметок: ${n}`,
+            compare: "📊 Радар сравнения",
+            compareDesc: "Выбери два объекта и сравни их размер, температуру и орбиту.",
+            metrics: ["Размер", "Температура", "Расстояние от Солнца"],
+            notes: "🎭 Заметки экипажа",
+            notesList: [
+                ["Кролик, дежурный по хаосу", "Если прибор мигает, сначала проверь, не ты ли его включил. Потом уже паникуй."],
+                ["Ленивый навигатор", "Я бы объяснил маршрут, но он и так нарисован. Назовём это командной работой."],
+                ["Бортовой техник", "Аномалия ведёт себя совершенно нормально! То есть ненормально. Отличный знак."]
+            ],
+            favorites: "⭐ Избранные объекты",
+            favoritesDesc: "Список сохраняется на этом устройстве.",
+            addFavorite: "Добавить в избранное",
+            removeFavorite: "Убрать",
+            noFavorites: "Пока пусто. Даже космос не любит пустые списки.",
+            duplicateFavorite: "Этот объект уже в избранном.",
+            game: "🕹️ Хаос-патруль",
+            gameDesc: "Лови аномалии за 15 секунд. Один клик — одно очко.",
+            startGame: "Начать раунд (15 сек)",
+            again: "Ещё раунд",
+            running: "Лови аномалии!",
+            score: "Очки",
+            time: "Время",
+            ready: "Готов?",
+            seconds: "сек.",
+            ended: (n) => `Раунд окончен. Итог: ${n} очков.`,
+            emptyAchievements: "Открытых ачивок пока нет.",
+            hwBtn: "🎃 Хэллоуин",
+            nyBtn: "🎄 Новый год"
+        },
+        en: {
+            back: "← Back home",
+            role: "Space · mayhem · rabbit",
+            subtitle: "A secret cosmic corner for achievements, comparisons, and questionable decisions.",
+            lines: [
+                "You found the secret corner. Either you're observant or really good at pressing buttons.",
+                "Compare planets all you like. They won't get any smaller just because you're staring.",
+                "Fifteen seconds of mayhem. Finally, a task with no lengthy briefing."
+            ],
+            nextLine: "Another line",
+            tabs: ["🪪 Explorer passport", "📊 Comparison radar", "🎭 Crew notes", "⭐ Favorites", "🕹️ Chaos patrol"],
+            passport: "🪪 Explorer passport",
+            passportDesc: "Achievements come from the atlas; stamps are stored on this device.",
+            achievement: "🏆 Atlas achievements",
+            stamp: "🐰 Survival stamps",
+            stampDesc: "Add a mark to your passport. Paper copies are not available.",
+            claimStamp: "Stamp «Survived the hub»",
+            stampResult: (n) => `Stamped! Total marks: ${n}`,
+            compare: "📊 Comparison radar",
+            compareDesc: "Choose two objects to compare size, temperature, and orbit.",
+            metrics: ["Size", "Temperature", "Distance from Sun"],
+            notes: "🎭 Crew notes",
+            notesList: [
+                ["Rabbit, chaos officer", "If a console is blinking, first check whether you switched it on. Panic later."],
+                ["Lazy navigator", "I'd explain the route, but it's already drawn. Let's call it teamwork."],
+                ["Ship mechanic", "The anomaly is behaving perfectly normally! That is, abnormally. Great sign."]
+            ],
+            favorites: "⭐ Favorite objects",
+            favoritesDesc: "Your list is saved on this device.",
+            addFavorite: "Add to favorites",
+            removeFavorite: "Remove",
+            noFavorites: "Nothing here yet. Even space dislikes an empty list.",
+            duplicateFavorite: "That object is already a favorite.",
+            game: "🕹️ Chaos patrol",
+            gameDesc: "Catch anomalies in 15 seconds. One click earns one point.",
+            startGame: "Start round (15 sec)",
+            again: "Play again",
+            running: "Catch the anomalies!",
+            score: "Score",
+            time: "Time",
+            ready: "Ready?",
+            seconds: "sec",
+            ended: (n) => `Round over. Final score: ${n}.`,
+            emptyAchievements: "No achievements unlocked yet.",
+            hwBtn: "🎃 Halloween",
+            nyBtn: "🎄 New Year"
+        },
+        uk: {
+            back: "← На головну",
+            role: "Космос · хаос · кролик",
+            subtitle: "Секретний космічний відсік для досягнень, порівнянь і сумнівних рішень.",
+            lines: [
+                "Ти знайшов секретний відсік. Або ти уважний, або дуже добре натискаєш кнопки.",
+                "Порівнюй планети скільки завгодно. Від твого погляду вони меншими не стануть.",
+                "П'ятнадцять секунд хаосу. Нарешті завдання без довгого інструктажу."
+            ],
+            nextLine: "Ще репліку",
+            tabs: ["🪪 Паспорт", "📊 Порівняння", "🎭 Нотатки", "⭐ Обране", "🕹️ Хаос-патруль"],
+            passport: "🪪 Бортовий паспорт",
+            passportDesc: "Досягнення читаються з атласу; штампи зберігаються на цьому пристрої.",
+            achievement: "🏆 Досягнення атласу",
+            stamp: "🐰 Штампи виживання",
+            stampDesc: "Додай позначку до паспорта.",
+            claimStamp: "Поставити штамп «Вижив у хабі»",
+            stampResult: (n) => `Штамп поставлено! Усього: ${n}`,
+            compare: "📊 Радар порівняння",
+            compareDesc: "Обери два об'єкти та порівняй їхній розмір, температуру й орбіту.",
+            metrics: ["Розмір", "Температура", "Відстань від Сонця"],
+            notes: "🎭 Нотатки екіпажу",
+            notesList: [
+                ["Кролик, черговий хаосу", "Якщо прилад блимає, спочатку перевір, чи ти його ввімкнув. Потім панікуй."],
+                ["Лінивий навігатор", "Я б пояснив маршрут, але він уже намальований. Назвімо це командною роботою."],
+                ["Бортовий технік", "Аномалія поводиться цілком нормально! Тобто ненормально. Чудова ознака."]
+            ],
+            favorites: "⭐ Обрані об'єкти",
+            favoritesDesc: "Список зберігається на цьому пристрої.",
+            addFavorite: "Додати до обраного",
+            removeFavorite: "Прибрати",
+            noFavorites: "Поки порожньо.",
+            duplicateFavorite: "Цей об'єкт уже в обраному.",
+            game: "🕹️ Хаос-патруль",
+            gameDesc: "Лови аномалії за 15 секунд. Один клік — одне очко.",
+            startGame: "Почати раунд (15 сек)",
+            again: "Ще раунд",
+            running: "Лови аномалії!",
+            score: "Очки",
+            time: "Час",
+            ready: "Готовий?",
+            seconds: "сек.",
+            ended: (n) => `Раунд завершено. Рахунок: ${n}.`,
+            emptyAchievements: "Відкритих досягнень поки немає.",
+            hwBtn: "🎃 Гелловін",
+            nyBtn: "🎄 Новий рік"
+        },
+        bg: {
+            back: "← Към началото",
+            role: "Космос · хаос · заек",
+            subtitle: "Тайно космическо кътче за постижения, сравнения и съмнителни решения.",
+            lines: [
+                "Откри тайното кътче. Или си наблюдателен, или много обичаш да натискаш бутони.",
+                "Сравнявай планети колкото искаш. Няма да станат по-малки от взиране.",
+                "Петнайсет секунди хаос. Най-накрая задача без дълъг инструктаж."
+            ],
+            nextLine: "Още реплика",
+            tabs: ["🪪 Паспорт", "📊 Сравнение", "🎭 Бележки", "⭐ Любими", "🕹️ Хаос патрул"],
+            passport: "🪪 Бордов паспорт",
+            passportDesc: "Постиженията се четат от атласа; печатите се пазят на това устройство.",
+            achievement: "🏆 Постижения от атласа",
+            stamp: "🐰 Печати на оцелял",
+            stampDesc: "Добави отметка в паспорта си.",
+            claimStamp: "Постави печат «Оцелях в хъба»",
+            stampResult: (n) => `Поставен печат! Общо: ${n}`,
+            compare: "📊 Радар за сравнение",
+            compareDesc: "Избери два обекта и сравни размер, температура и орбита.",
+            metrics: ["Размер", "Температура", "Разстояние до Слънцето"],
+            notes: "🎭 Бележки на екипажа",
+            notesList: [
+                ["Заек, дежурен по хаоса", "Ако уредът мига, първо провери дали ти не си го пуснал. После паникьосвай."],
+                ["Мързелив навигатор", "Бих обяснил маршрута, но той вече е нарисуван. Да го наречем екипна работа."],
+                ["Корабен техник", "Аномалията се държи напълно нормално! Тоест ненормално. Отличен знак."]
+            ],
+            favorites: "⭐ Любими обекти",
+            favoritesDesc: "Списъкът се запазва на това устройство.",
+            addFavorite: "Добави в любими",
+            removeFavorite: "Премахни",
+            noFavorites: "Все още е празно.",
+            duplicateFavorite: "Този обект вече е в любими.",
+            game: "🕹️ Хаос патрул",
+            gameDesc: "Хващай аномалии за 15 секунди. Един клик — една точка.",
+            startGame: "Започни рунд (15 сек)",
+            again: "Още един рунд",
+            running: "Хващай аномалиите!",
+            score: "Точки",
+            time: "Време",
+            ready: "Готов ли си?",
+            seconds: "сек.",
+            ended: (n) => `Рундът приключи. Резултат: ${n} точки.`,
+            emptyAchievements: "Все още няма отключени постижения.",
+            hwBtn: "🎃 Хелоуин",
+            nyBtn: "🎄 Нова година"
+        },
+        kk: {
+            back: "← Басты бетке",
+            role: "Ғарыш · хаос · қоян",
+            subtitle: "Жетістіктер, салыстырулар мен күмәнді шешімдерге арналған құпия бөлім.",
+            lines: [
+                "Құпия бөлімді таптың. Не зерексің, не батырманы шебер басасың.",
+                "Планеталарды қалағаныңша салыстыр. Қарағаныңнан кішіреймейді.",
+                "Он бес секунд хаос. Ұзақ нұсқаусыз тапсырма."
+            ],
+            nextLine: "Тағы бір сөз",
+            tabs: ["🪪 Төлқұжат", "📊 Салыстыру", "🎭 Жазбалар", "⭐ Таңдаулы", "🕹️ Хаос патрулі"],
+            passport: "🪪 Борттық төлқұжат",
+            passportDesc: "Жетістіктер атластан алынады; мөрлер осы құрылғыда сақталады.",
+            achievement: "🏆 Атлас жетістіктері",
+            stamp: "🐰 Аман қалғандар мөрі",
+            stampDesc: "Төлқұжатқа белгі қос.",
+            claimStamp: "«Хабта аман қалдым» мөрін бас",
+            stampResult: (n) => `Мөр басылды! Барлығы: ${n}`,
+            compare: "📊 Салыстыру радары",
+            compareDesc: "Екі нысанды таңдап, өлшемін, температурасын және орбитасын салыстыр.",
+            metrics: ["Өлшемі", "Температурасы", "Күнге дейінгі қашықтық"],
+            notes: "🎭 Экипаж жазбалары",
+            notesList: [
+                ["Хаос кезекшісі Қоян", "Құрал жыпылықтаса, алдымен өзің қостың ба, соны тексер."],
+                ["Жалқау навигатор", "Бағытты түсіндірер едім, бірақ ол сызылып тұр."],
+                ["Борт технигі", "Аномалия мүлде қалыпты! Яғни қалыпсыз. Жақсы белгі."]
+            ],
+            favorites: "⭐ Таңдаулы нысандар",
+            favoritesDesc: "Тізім осы құрылғыда сақталады.",
+            addFavorite: "Таңдаулыға қосу",
+            removeFavorite: "Өшіру",
+            noFavorites: "Әзірге бос.",
+            duplicateFavorite: "Бұл нысан таңдаулыда бар.",
+            game: "🕹️ Хаос патрулі",
+            gameDesc: "15 секундта аномалияларды ұста. Бір басу — бір ұпай.",
+            startGame: "Раундты бастау (15 сек)",
+            again: "Тағы бір раунд",
+            running: "Аномалияларды ұста!",
+            score: "Ұпай",
+            time: "Уақыт",
+            ready: "Дайынсың ба?",
+            seconds: "сек.",
+            ended: (n) => `Раунд аяқталды. Нәтиже: ${n} ұпай.`,
+            emptyAchievements: "Ашылған жетістіктер әзірге жоқ.",
+            hwBtn: "🎃 Хэллоуин",
+            nyBtn: "🎄 Жаңа жыл"
+        },
+        cs: {
+            back: "← Na hlavní stránku",
+            role: "Vesmír · chaos · králík",
+            subtitle: "Tajný vesmírný úsek pro úspěchy, srovnání a pochybná rozhodnutí.",
+            lines: [
+                "Našel jsi tajný úsek. Buď jsi pozorný, nebo skvěle mačkáš tlačítka.",
+                "Porovnávej planety, jak chceš. Od pohledu se nezmenší.",
+                "Patnáct vteřin chaosu. Konečně úkol bez dlouhé instruktáže."
+            ],
+            nextLine: "Další hláška",
+            tabs: ["🪪 Pas", "📊 Porovnání", "🎭 Poznámky", "⭐ Oblíbené", "🕹️ Chaos hlídka"],
+            passport: "🪪 Lodní pas",
+            passportDesc: "Úspěchy se čtou z atlasu; razítka se ukládají v tomto zařízení.",
+            achievement: "🏆 Úspěchy z atlasu",
+            stamp: "🐰 Razítka přeživšího",
+            stampDesc: "Přidej si značku do pasu.",
+            claimStamp: "Otisknout razítko «Přežil jsem hub»",
+            stampResult: (n) => `Otištěno! Celkem značek: ${n}`,
+            compare: "📊 Radar porovnání",
+            compareDesc: "Vyber dva objekty a porovnej velikost, teplotu a oběžnou dráhu.",
+            metrics: ["Velikost", "Teplota", "Vzdálenost od Slunce"],
+            notes: "🎭 Poznámky posádky",
+            notesList: [
+                ["Králík, služba chaosu", "Když přístroj bliká, nejdřív zkontroluj, jestli jsi ho nezapnul ty."],
+                ["Líný navigátor", "Trasu bych vysvětlil, ale už je nakreslená."],
+                ["Palubní technik", "Anomálie se chová úplně normálně! Tedy nenormálně. Skvělé."]
+            ],
+            favorites: "⭐ Oblíbené objekty",
+            favoritesDesc: "Seznam se ukládá na tomto zařízení.",
+            addFavorite: "Přidat do oblíbených",
+            removeFavorite: "Odebrat",
+            noFavorites: "Zatím prázdné.",
+            duplicateFavorite: "Tento objekt už v oblíbených je.",
+            game: "🕹️ Chaos hlídka",
+            gameDesc: "Chytej anomálie za 15 sekund. Jedno kliknutí = jeden bod.",
+            startGame: "Spustit kolo (15 s)",
+            again: "Hrát znovu",
+            running: "Chytej anomálie!",
+            score: "Skóre",
+            time: "Čas",
+            ready: "Připraven?",
+            seconds: "s",
+            ended: (n) => `Kolo skončilo. Výsledek: ${n} bodů.`,
+            emptyAchievements: "Zatím žádné odemčené úspěchy.",
+            hwBtn: "🎃 Halloween",
+            nyBtn: "🎄 Nový rok"
+        },
+        de: {
+            back: "← Zur Startseite",
+            role: "Weltall · Chaos · Hase",
+            subtitle: "Geheimer Raumsektor für Erfolge, Vergleiche und fragwürdige Entscheidungen.",
+            lines: [
+                "Du hast den geheimen Sektor gefunden. Entweder aufmerksam oder klickfreudig.",
+                "Vergleiche Planeten, wie du willst. Vom Anschauen schrumpfen sie nicht.",
+                "Fünfzehn Sekunden Chaos. Endlich ohne langes Briefing."
+            ],
+            nextLine: "Noch ein Spruch",
+            tabs: ["🪪 Bordpass", "📊 Vergleich", "🎭 Notizen", "⭐ Favoriten", "🕹️ Chaos-Patrouille"],
+            passport: "🪪 Bordpass",
+            passportDesc: "Erfolge stammen aus dem Atlas; Stempel bleiben auf diesem Gerät.",
+            achievement: "🏆 Atlas-Erfolge",
+            stamp: "🐰 Überlebensstempel",
+            stampDesc: "Setze einen Stempel in deinen Pass.",
+            claimStamp: "Stempel «Hub überlebt» setzen",
+            stampResult: (n) => `Gestempelt! Marken gesamt: ${n}`,
+            compare: "📊 Vergleichsradar",
+            compareDesc: "Wähle zwei Objekte für Größe, Temperatur und Umlaufbahn.",
+            metrics: ["Größe", "Temperatur", "Abstand zur Sonne"],
+            notes: "🎭 Crew-Notizen",
+            notesList: [
+                ["Hase, Chaos-Dienst", "Wenn ein Gerät blinkt, prüfe zuerst, ob du es selbst eingeschaltet hast."],
+                ["Fauler Navigator", "Ich würde den Kurs erklären, aber er ist schon eingezeichnet."],
+                ["Bordtechniker", "Die Anomalie verhält sich völlig normal! Also unnormal. Top."]
+            ],
+            favorites: "⭐ Favoriten",
+            favoritesDesc: "Die Liste wird auf diesem Gerät gespeichert.",
+            addFavorite: "Zu Favoriten",
+            removeFavorite: "Entfernen",
+            noFavorites: "Noch leer.",
+            duplicateFavorite: "Dieses Objekt ist schon ein Favorit.",
+            game: "🕹️ Chaos-Patrouille",
+            gameDesc: "Fange Anomalien in 15 Sekunden. Ein Klick = ein Punkt.",
+            startGame: "Runde starten (15 Sek.)",
+            again: "Nochmal spielen",
+            running: "Fange die Anomalien!",
+            score: "Punkte",
+            time: "Zeit",
+            ready: "Bereit?",
+            seconds: "Sek.",
+            ended: (n) => `Runde vorbei. Endstand: ${n} Punkte.`,
+            emptyAchievements: "Noch keine Erfolge freigeschaltet.",
+            hwBtn: "🎃 Halloween",
+            nyBtn: "🎄 Neujahr"
+        },
+        fr: {
+            back: "← Retour à l'accueil",
+            role: "Espace · chaos · lapin",
+            subtitle: "Coin secret de l'espace pour succès, comparaisons et choix douteux.",
+            lines: [
+                "Tu as trouvé le secteur secret. Soit tu observes bien, soit tu cliques fort.",
+                "Compare les planètes autant que tu veux. Elles ne rétréciront pas.",
+                "Quinze secondes de chaos. Enfin sans long briefing."
+            ],
+            nextLine: "Autre réplique",
+            tabs: ["🪪 Passeport", "📊 Comparaison", "🎭 Notes", "⭐ Favoris", "🕹️ Patrouille chaos"],
+            passport: "🪪 Passeport de bord",
+            passportDesc: "Les succès viennent de l'atlas ; les tampons restent sur cet appareil.",
+            achievement: "🏆 Succès de l'atlas",
+            stamp: "🐰 Tampons de survie",
+            stampDesc: "Ajoute une marque à ton passeport.",
+            claimStamp: "Tamponner « Hub survécu »",
+            stampResult: (n) => `Tamponné ! Total : ${n}`,
+            compare: "📊 Radar de comparaison",
+            compareDesc: "Choisis deux objets pour comparer taille, température et orbite.",
+            metrics: ["Taille", "Température", "Distance au Soleil"],
+            notes: "🎭 Notes d'équipage",
+            notesList: [
+                ["Lapin, officier du chaos", "Si un voyant clignote, vérifie d'abord que tu ne l'as pas allumé."],
+                ["Navigateur paresseux", "J'expliquerais la route, mais elle est déjà tracée."],
+                ["Mécanicien de bord", "L'anomalie se comporte normalement ! Enfin anormalement. Bon signe."]
+            ],
+            favorites: "⭐ Objets favoris",
+            favoritesDesc: "La liste est enregistrée sur cet appareil.",
+            addFavorite: "Ajouter aux favoris",
+            removeFavorite: "Retirer",
+            noFavorites: "Encore vide.",
+            duplicateFavorite: "Cet objet est déjà dans les favoris.",
+            game: "🕹️ Patrouille chaos",
+            gameDesc: "Attrape les anomalies en 15 secondes. Un clic = un point.",
+            startGame: "Lancer la manche (15 s)",
+            again: "Rejouer",
+            running: "Attrape les anomalies !",
+            score: "Score",
+            time: "Temps",
+            ready: "Prêt ?",
+            seconds: "s",
+            ended: (n) => `Manche terminée. Score : ${n}.`,
+            emptyAchievements: "Aucun succès débloqué pour l'instant.",
+            hwBtn: "🎃 Halloween",
+            nyBtn: "🎄 Nouvel an"
+        },
+        es: {
+            back: "← Volver al inicio",
+            role: "Espacio · caos · conejo",
+            subtitle: "Rincón espacial secreto para logros, comparaciones y decisiones dudosas.",
+            lines: [
+                "Encontraste el rincón secreto. O eres observador o pulsas muchos botones.",
+                "Compara planetas lo que quieras. No se harán más pequeños por mirarlos.",
+                "Quince segundos de caos. Por fin sin instrucciones largas."
+            ],
+            nextLine: "Otra frase",
+            tabs: ["🪪 Pasaporte", "📊 Comparar", "🎭 Notas", "⭐ Favoritos", "🕹️ Patrulla caos"],
+            passport: "🪪 Pasaporte de a bordo",
+            passportDesc: "Los logros vienen del atlas; los sellos se guardan en este dispositivo.",
+            achievement: "🏆 Logros del atlas",
+            stamp: "🐰 Sellos de supervivencia",
+            stampDesc: "Añade una marca a tu pasaporte.",
+            claimStamp: "Sellar «Sobreviví al hub»",
+            stampResult: (n) => `¡Sellado! Marcas totales: ${n}`,
+            compare: "📊 Radar de comparación",
+            compareDesc: "Elige dos objetos y compara tamaño, temperatura y órbita.",
+            metrics: ["Tamaño", "Temperatura", "Distancia al Sol"],
+            notes: "🎭 Notas de la tripulación",
+            notesList: [
+                ["Conejo, guardia del caos", "Si algo parpadea, revisa primero si lo encendiste tú."],
+                ["Navegante perezoso", "Explicaría la ruta, pero ya está dibujada."],
+                ["Técnico de a bordo", "La anomalía actúa con total normalidad. Es decir, anormal. Bien."]
+            ],
+            favorites: "⭐ Objetos favoritos",
+            favoritesDesc: "La lista se guarda en este dispositivo.",
+            addFavorite: "Añadir a favoritos",
+            removeFavorite: "Quitar",
+            noFavorites: "Todavía vacío.",
+            duplicateFavorite: "Ese objeto ya está en favoritos.",
+            game: "🕹️ Patrulla caos",
+            gameDesc: "Atrapa anomalías en 15 segundos. Un clic = un punto.",
+            startGame: "Iniciar ronda (15 s)",
+            again: "Jugar de nuevo",
+            running: "¡Atrapa las anomalías!",
+            score: "Puntos",
+            time: "Tiempo",
+            ready: "¿Listo?",
+            seconds: "s",
+            ended: (n) => `Ronda terminada. Total: ${n} puntos.`,
+            emptyAchievements: "Aún no hay logros desbloqueados.",
+            hwBtn: "🎃 Halloween",
+            nyBtn: "🎄 Año nuevo"
+        },
+        it: {
+            back: "← Torna alla home",
+            role: "Spazio · caos · coniglio",
+            subtitle: "Angolo spaziale segreto per traguardi, confronti e scelte discutibili.",
+            lines: [
+                "Hai trovato l'angolo segreto. O sei attento o premi molti pulsanti.",
+                "Confronta i pianeti quanto vuoi. Non diventeranno più piccoli.",
+                "Quindici secondi di caos. Finalmente senza briefing lunghi."
+            ],
+            nextLine: "Altra battuta",
+            tabs: ["🪪 Passaporto", "📊 Confronto", "🎭 Note", "⭐ Preferiti", "🕹️ Pattuglia caos"],
+            passport: "🪪 Passaporto di bordo",
+            passportDesc: "I traguardi arrivano dall'atlante; i timbri restano su questo dispositivo.",
+            achievement: "🏆 Traguardi dell'atlante",
+            stamp: "🐰 Timbri di sopravvivenza",
+            stampDesc: "Aggiungi un segno al passaporto.",
+            claimStamp: "Timbra «Sopravvissuto all'hub»",
+            stampResult: (n) => `Timbrato! Totale segni: ${n}`,
+            compare: "📊 Radar di confronto",
+            compareDesc: "Scegli due oggetti per confrontare dimensione, temperatura e orbita.",
+            metrics: ["Dimensione", "Temperatura", "Distanza dal Sole"],
+            notes: "🎭 Note dell'equipaggio",
+            notesList: [
+                ["Coniglio, turno caos", "Se una spia lampeggia, controlla prima se l'hai accesa tu."],
+                ["Navigatore pigro", "Spiegherei la rotta, ma è già tracciata."],
+                ["Tecnico di bordo", "L'anomalia è del tutto normale! Cioè anormale. Ottimo."]
+            ],
+            favorites: "⭐ Oggetti preferiti",
+            favoritesDesc: "L'elenco viene salvato su questo dispositivo.",
+            addFavorite: "Aggiungi ai preferiti",
+            removeFavorite: "Rimuovi",
+            noFavorites: "Ancora vuoto.",
+            duplicateFavorite: "Questo oggetto è già tra i preferiti.",
+            game: "🕹️ Pattuglia caos",
+            gameDesc: "Cattura le anomalie in 15 secondi. Un clic = un punto.",
+            startGame: "Avvia round (15 s)",
+            again: "Gioca ancora",
+            running: "Cattura le anomalie!",
+            score: "Punti",
+            time: "Tempo",
+            ready: "Pronto?",
+            seconds: "s",
+            ended: (n) => `Round finito. Totale: ${n} punti.`,
+            emptyAchievements: "Nessun traguardo sbloccato finora.",
+            hwBtn: "🎃 Halloween",
+            nyBtn: "🎄 Capodanno"
+        },
+        pl: {
+            back: "← Strona główna",
+            role: "Kosmos · chaos · królik",
+            subtitle: "Sekretny sektor kosmiczny na osiągnięcia, porównania i wątpliwe decyzje.",
+            lines: [
+                "Znalazłeś sekretny sektor. Albo uważnie patrzysz, albo lubisz klikać.",
+                "Porównuj planety ile chcesz. Od patrzenia nie zmaleją.",
+                "Piętnaście sekund chaosu. Wreszcie bez długiej odprawy."
+            ],
+            nextLine: "Kolejna kwestia",
+            tabs: ["🪪 Paszport", "📊 Porównanie", "🎭 Notatki", "⭐ Ulubione", "🕹️ Patrol chaosu"],
+            passport: "🪪 Paszport pokładowy",
+            passportDesc: "Osiągnięcia pochodzą z atlasu; pieczątki zapisują się na tym urządzeniu.",
+            achievement: "🏆 Osiągnięcia z atlasu",
+            stamp: "🐰 Pieczątki ocalałego",
+            stampDesc: "Dodaj wpis do paszportu.",
+            claimStamp: "Przyłóż pieczątkę «Przetrwałem hub»",
+            stampResult: (n) => `Podstemplowano! Razem: ${n}`,
+            compare: "📊 Radar porównania",
+            compareDesc: "Wybierz dwa obiekty i porównaj rozmiar, temperaturę oraz orbitę.",
+            metrics: ["Rozmiar", "Temperatura", "Odległość od Słońca"],
+            notes: "🎭 Notatki załogi",
+            notesList: [
+                ["Królik, dyżurny chaosu", "Gdy coś miga, najpierw sprawdź, czy sam tego nie włączyłeś."],
+                ["Leniwy nawigator", "Wyjaśniłbym trasę, ale już jest narysowana."],
+                ["Mechanik pokładowy", "Anomalia działa zupełnie normalnie! Czyli nienormalnie. Super."]
+            ],
+            favorites: "⭐ Ulubione obiekty",
+            favoritesDesc: "Lista zapisuje się na tym urządzeniu.",
+            addFavorite: "Dodaj do ulubionych",
+            removeFavorite: "Usuń",
+            noFavorites: "Jeszcze pusto.",
+            duplicateFavorite: "Ten obiekt jest już w ulubionych.",
+            game: "🕹️ Patrol chaosu",
+            gameDesc: "Łap anomalie w 15 sekund. Jedno kliknięcie = jeden punkt.",
+            startGame: "Start rundy (15 s)",
+            again: "Zagraj jeszcze raz",
+            running: "Łap anomalie!",
+            score: "Punkty",
+            time: "Czas",
+            ready: "Gotowy?",
+            seconds: "s",
+            ended: (n) => `Koniec rundy. Wynik: ${n} pkt.`,
+            emptyAchievements: "Brak odblokowanych osiągnięć.",
+            hwBtn: "🎃 Halloween",
+            nyBtn: "🎄 Nowy Rok"
+        },
+        nl: {
+            back: "← Naar start",
+            role: "Ruimte · chaos · konijn",
+            subtitle: "Geheime ruimtehoek voor prestaties, vergelijkingen en twijfelachtige keuzes.",
+            lines: [
+                "Je hebt het geheime hoekje gevonden. Goed gekeken of lekker geklikt.",
+                "Vergelijk planeten zoveel je wilt. Ze krimpen niet van het kijken.",
+                "Vijftien seconden chaos. Eindelijk zonder lange uitleg."
+            ],
+            nextLine: "Nog een zin",
+            tabs: ["🪪 Paspoort", "📊 Vergelijken", "🎭 Notities", "⭐ Favorieten", "🕹️ Chaospatrouille"],
+            passport: "🪪 Boordpaspoort",
+            passportDesc: "Prestaties komen uit de atlas; stempels blijven op dit apparaat.",
+            achievement: "🏆 Atlasprestaties",
+            stamp: "🐰 Overlevingsstempels",
+            stampDesc: "Zet een stempel in je paspoort.",
+            claimStamp: "Stempel «Hub overleefd»",
+            stampResult: (n) => `Gestempeld! Totaal: ${n}`,
+            compare: "📊 Vergelijkingsradar",
+            compareDesc: "Kies twee objecten en vergelijk grootte, temperatuur en baan.",
+            metrics: ["Grootte", "Temperatuur", "Afstand tot de Zon"],
+            notes: "🎭 Crew-notities",
+            notesList: [
+                ["Konijn, chaosdienst", "Als er iets knippert, kijk eerst of jij het zelf hebt aangezet."],
+                ["Luie navigator", "Ik zou de route uitleggen, maar die staat er al."],
+                ["Boordmonteur", "De anomalie gedraagt zich heel normaal! Dus abnormaal. Mooi."]
+            ],
+            favorites: "⭐ Favoriete objecten",
+            favoritesDesc: "De lijst wordt op dit apparaat bewaard.",
+            addFavorite: "Aan favorieten",
+            removeFavorite: "Verwijderen",
+            noFavorites: "Nog leeg.",
+            duplicateFavorite: "Dit object staat al bij favorieten.",
+            game: "🕹️ Chaospatrouille",
+            gameDesc: "Vang anomalieën in 15 seconden. Één klik = één punt.",
+            startGame: "Start ronde (15 sec)",
+            again: "Nog een keer",
+            running: "Vang de anomalieën!",
+            score: "Score",
+            time: "Tijd",
+            ready: "Klaar?",
+            seconds: "sec",
+            ended: (n) => `Ronde voorbij. Eindstand: ${n} punten.`,
+            emptyAchievements: "Nog geen prestaties ontgrendeld.",
+            hwBtn: "🎃 Halloween",
+            nyBtn: "🎄 Nieuwjaar"
+        },
+        mn: {
+            back: "← Нүүр хуудас",
+            role: "Сансар · эмх замбараа · туулай",
+            subtitle: "Амжилт, харьцуулалт болон эргэлзээтэй шийдвэрийн нууц хэсэг.",
+            lines: [
+                "Нууц хэсгийг олчихлоо. Эсвэл анзааргатай, эсвэл товч сайн дардаг юм байна.",
+                "Гарагуудыг хүссэнээрээ харьцуул. Ширтээд жижигрэхгүй.",
+                "Арван таван секунд эмх замбараагүй байдал. Урт зааваргүй даалгавар."
+            ],
+            nextLine: "Өөр үг",
+            tabs: ["🪪 Паспорт", "📊 Харьцуулалт", "🎭 Тэмдэглэл", "⭐ Дуртай", "🕹️ Хаос эргүүл"],
+            passport: "🪪 Хөлгийн паспорт",
+            passportDesc: "Амжилтууд атласаас уншигдана; тамга энэ төхөөрөмжид хадгалагдана.",
+            achievement: "🏆 Атласын амжилт",
+            stamp: "🐰 Тэсэж үлдсэн тамга",
+            stampDesc: "Паспортод тэмдэг нэмээрэй.",
+            claimStamp: "«Хабт тэсэв» тамга дарах",
+            stampResult: (n) => `Тамгаллаа! Нийт: ${n}`,
+            compare: "📊 Харьцуулах радар",
+            compareDesc: "Хоёр биет сонгож хэмжээ, температур, тойрог замыг харьцуул.",
+            metrics: ["Хэмжээ", "Температур", "Наран хүртэлх зай"],
+            notes: "🎭 Багийн тэмдэглэл",
+            notesList: [
+                ["Хаос жижүүр Туулай", "Төхөөрөмж анивчвал эхлээд өөрөө асаасан эсэхээ шалга."],
+                ["Залхуу навигатор", "Замыг тайлбарлах байсан ч аль хэдийн зурчихсан байна."],
+                ["Хөлгийн техникч", "Гаж үзэгдэл яг хэвийн байна! Өөрөөр хэлбэл хэвийн бус. Сайн тэмдэг."]
+            ],
+            favorites: "⭐ Дуртай биетүүд",
+            favoritesDesc: "Жагсаалт энэ төхөөрөмжид хадгалагдана.",
+            addFavorite: "Дуртайд нэмэх",
+            removeFavorite: "Хасах",
+            noFavorites: "Одоогоор хоосон байна.",
+            duplicateFavorite: "Энэ биет аль хэдийн дуртайд байна.",
+            game: "🕹️ Хаос эргүүл",
+            gameDesc: "15 секундэд гаж үзэгдэл барь. Нэг даралт — нэг оноо.",
+            startGame: "Үе эхлүүлэх (15 сек)",
+            again: "Дахин тоглох",
+            running: "Гаж үзэгдлийг барь!",
+            score: "Оноо",
+            time: "Хугацаа",
+            ready: "Бэлэн үү?",
+            seconds: "сек.",
+            ended: (n) => `Үе дууслаа. Дүн: ${n} оноо.`,
+            emptyAchievements: "Нээгдсэн амжилт алга.",
+            hwBtn: "🎃 Хэллоуин",
+            nyBtn: "🎄 Шинэ жил"
+        }
+    };
+
+    const FALLBACK_LANG = "en";
+    const STORAGE_LANG_KEY = "siteLanguage";
+    const STORAGE_STAMP_KEY = "jaxStampsCount";
+    const STORAGE_FAV_KEY = "jaxFavoriteObjects";
+
+    let currentLang = "ru";
+    let lineIndex = 0;
+    let stampCount = 0;
+    let favorites = [];
+    let gameTimerId = null;
+    let spawnTimerId = null;
+    let gameScore = 0;
+    let gameTimeLeft = 15;
+    let gameActive = false;
+
+    function getStr(lang) {
+        return BASE_STRINGS[lang] || BASE_STRINGS[FALLBACK_LANG] || BASE_STRINGS.ru;
+    }
+
+    function readStorageSafe(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw === null ? fallback : raw;
+        } catch (_) {
+            return fallback;
+        }
+    }
+
+    function writeStorageSafe(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch (_) {}
+    }
+
+    function detectInitialLang() {
+        const saved = readStorageSafe(STORAGE_LANG_KEY, "");
+        if (LANGS.includes(saved)) return saved;
+        const navLang = (navigator.language || "ru").slice(0, 2).toLowerCase();
+        return LANGS.includes(navLang) ? navLang : "ru";
+    }
+
+    function getObjectLabel(obj) {
+        if (currentLang === "ru" || currentLang === "uk" || currentLang === "bg") return obj.ru;
+        return obj.en;
+    }
+
+    function renderLangBar() {
+        const bar = document.getElementById("langBar");
+        if (!bar) return;
+        bar.innerHTML = "";
+        LANGS.forEach((code) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "lang-btn" + (code === currentLang ? " active" : "");
+            btn.textContent = code.toUpperCase();
+            btn.title = LANG_NAMES[code] || code;
+            btn.setAttribute("aria-pressed", String(code === currentLang));
+            btn.addEventListener("click", () => {
+                currentLang = code;
+                writeStorageSafe(STORAGE_LANG_KEY, code);
+                renderLangBar();
+                applyTranslations();
+            });
+            bar.appendChild(btn);
+        });
+    }
+
+    function renderSpeech() {
+        const s = getStr(currentLang);
+        const speechEl = document.getElementById("speechText");
+        if (speechEl && Array.isArray(s.lines) && s.lines.length > 0) {
+            speechEl.textContent = s.lines[lineIndex % s.lines.length];
+        }
+    }
+
+    function getUnlockedAchievementIds() {
+        const keys = ["atlasAchievements", "unlockedAchievements", "spaceAtlasAchievements"];
+        for (const k of keys) {
+            const raw = readStorageSafe(k, "");
+            if (!raw) continue;
+            try {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) return new Set(parsed);
+            } catch (_) {}
+        }
+        return new Set();
+    }
+
+    function renderAchievements() {
+        const s = getStr(currentLang);
+        const unlocked = getUnlockedAchievementIds();
+        const countEl = document.getElementById("achievementCount");
+        const listEl = document.getElementById("achievementList");
+        if (!countEl || !listEl) return;
+
+        countEl.textContent = unlocked.size > 0
+            ? `${unlocked.size} / ${ACHIEVEMENTS.length}`
+            : s.emptyAchievements;
+
+        listEl.innerHTML = "";
+        ACHIEVEMENTS.forEach(([id, ruTitle, enTitle]) => {
+            const isOpen = unlocked.has(id);
+            const span = document.createElement("span");
+            span.className = "badge" + (isOpen ? "" : " locked");
+            span.textContent = (isOpen ? "✅ " : "🔒 ") + (currentLang === "en" ? enTitle : ruTitle);
+            listEl.appendChild(span);
+        });
+    }
+
+    function populateObjectSelects() {
+        const selA = document.getElementById("compareA");
+        const selB = document.getElementById("compareB");
+        const selFav = document.getElementById("favoriteSelect");
+        if (!selA || !selB || !selFav) return;
+
+        const prevA = selA.value || "earth";
+        const prevB = selB.value || "jupiter";
+        const prevFav = selFav.value || "mars";
+
+        [selA, selB, selFav].forEach((sel) => {
+            sel.innerHTML = "";
+            OBJECTS.forEach((obj) => {
+                const opt = document.createElement("option");
+                opt.value = obj.id;
+                opt.textContent = getObjectLabel(obj);
+                sel.appendChild(opt);
+            });
+        });
+
+        selA.value = OBJECTS.some((o) => o.id === prevA) ? prevA : "earth";
+        selB.value = OBJECTS.some((o) => o.id === prevB) ? prevB : "jupiter";
+        selFav.value = OBJECTS.some((o) => o.id === prevFav) ? prevFav : "mars";
+    }
+
+    function renderComparison() {
+        const s = getStr(currentLang);
+        const selA = document.getElementById("compareA");
+        const selB = document.getElementById("compareB");
+        const container = document.getElementById("compareCards");
+        if (!selA || !selB || !container) return;
+
+        const objA = OBJECTS.find((o) => o.id === selA.value) || OBJECTS[3];
+        const objB = OBJECTS.find((o) => o.id === selB.value) || OBJECTS[5];
+
+        const maxSize = Math.max(...OBJECTS.map((o) => o.size), 1);
+        const maxTemp = Math.max(...OBJECTS.map((o) => o.temp), 1);
+        const maxOrbit = Math.max(...OBJECTS.map((o) => o.orbit), 1);
+
+        const [mSize, mTemp, mOrbit] = s.metrics || ["Размер", "Температура", "Расстояние от Солнца"];
+
+        container.innerHTML = [objA, objB].map((obj) => {
+            const sizePct = Math.max(4, Math.min(100, Math.round((obj.size / maxSize) * 100)));
+            const tempPct = Math.max(4, Math.min(100, Math.round((obj.temp / maxTemp) * 100)));
+            const orbitPct = obj.orbit === 0 ? 0 : Math.max(4, Math.min(100, Math.round((obj.orbit / maxOrbit) * 100)));
+            return `
+                <article class="card">
+                    <h3>${getObjectLabel(obj)}</h3>
+                    <div class="bar-row">
+                        <div class="bar-label"><span>${mSize}</span><span>${obj.sizeText}</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width:${sizePct}%"></div></div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar-label"><span>${mTemp}</span><span>${obj.tempText}</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width:${tempPct}%"></div></div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar-label"><span>${mOrbit}</span><span>${obj.orbitText}</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width:${orbitPct}%"></div></div>
+                    </div>
+                </article>
+            `;
+        }).join("");
+    }
+
+    function renderNotes() {
+        const s = getStr(currentLang);
+        const list = document.getElementById("notesList");
+        if (!list) return;
+        const notes = s.notesList || BASE_STRINGS.ru.notesList;
+        list.innerHTML = notes.map(([author, text]) => `
+            <div class="note-item">
+                <strong>${author}</strong>
+                <div>${text}</div>
+            </div>
+        `).join("");
+    }
+
+    function renderFavorites() {
+        const s = getStr(currentLang);
+        const list = document.getElementById("favoriteList");
+        if (!list) return;
+        if (!favorites.length) {
+            list.innerHTML = `<span class="empty-message">${s.noFavorites}</span>`;
+            return;
+        }
+        list.innerHTML = "";
+        favorites.forEach((id) => {
+            const obj = OBJECTS.find((o) => o.id === id);
+            if (!obj) return;
+            const chip = document.createElement("span");
+            chip.className = "badge";
+            chip.textContent = "⭐ " + getObjectLabel(obj);
+
+            const rm = document.createElement("button");
+            rm.type = "button";
+            rm.className = "action-btn secondary";
+            rm.textContent = s.removeFavorite;
+            rm.addEventListener("click", () => {
+                favorites = favorites.filter((item) => item !== id);
+                writeStorageSafe(STORAGE_FAV_KEY, JSON.stringify(favorites));
+                const msg = document.getElementById("favoriteMessage");
+                if (msg) msg.textContent = "";
+                renderFavorites();
+            });
+
+            chip.appendChild(rm);
+            list.appendChild(chip);
+        });
+    }
+
+    function updateGameHudText() {
+        const s = getStr(currentLang);
+        const startBtn = document.getElementById("gameStart");
+        const scoreEl = document.getElementById("gameScore");
+        const timeEl = document.getElementById("gameTime");
+        const statusEl = document.getElementById("gameStatus");
+
+        if (startBtn) {
+            startBtn.textContent = gameActive ? s.running : (gameScore > 0 ? s.again : s.startGame);
+            startBtn.disabled = gameActive;
+        }
+        if (scoreEl) scoreEl.textContent = `${s.score}: ${gameScore}`;
+        if (timeEl) timeEl.textContent = `${s.time}: ${gameTimeLeft} ${s.seconds}`;
+        if (statusEl) {
+            const state = statusEl.dataset.state || "ready";
+            if (state === "running") statusEl.textContent = s.running;
+            else if (state === "ended") statusEl.textContent = s.ended(gameScore);
+            else statusEl.textContent = s.ready;
+        }
+    }
+
+    function clearArena() {
+        const arena = document.getElementById("gameArena");
+        if (arena) arena.innerHTML = "";
+    }
+
+    function spawnOrb() {
+        if (!gameActive) return;
+        const arena = document.getElementById("gameArena");
+        if (!arena) return;
+        clearArena();
+
+        const orb = document.createElement("button");
+        orb.type = "button";
+        orb.className = "target-orb";
+        orb.textContent = "✦";
+        orb.setAttribute("aria-label", "Аномалия");
+
+        const maxX = Math.max(8, arena.clientWidth - 56);
+        const maxY = Math.max(8, arena.clientHeight - 56);
+        orb.style.left = Math.floor(Math.random() * maxX) + "px";
+        orb.style.top = Math.floor(Math.random() * maxY) + "px";
+
+        orb.addEventListener("click", () => {
+            if (!gameActive) return;
+            gameScore += 1;
+            updateGameHudText();
+            spawnOrb();
+        });
+
+        arena.appendChild(orb);
+    }
+
+    function stopGame(finished) {
+        gameActive = false;
+        if (gameTimerId) { clearInterval(gameTimerId); gameTimerId = null; }
+        if (spawnTimerId) { clearInterval(spawnTimerId); spawnTimerId = null; }
+        clearArena();
+        const statusEl = document.getElementById("gameStatus");
+        if (statusEl && finished) statusEl.dataset.state = "ended";
+        updateGameHudText();
+    }
+
+    function startGame() {
+        stopGame(false);
+        gameScore = 0;
+        gameTimeLeft = 15;
+        gameActive = true;
+
+        const statusEl = document.getElementById("gameStatus");
+        if (statusEl) statusEl.dataset.state = "running";
+        updateGameHudText();
+        spawnOrb();
+
+        spawnTimerId = setInterval(() => {
+            if (gameActive) spawnOrb();
+        }, 1250);
+
+        gameTimerId = setInterval(() => {
+            gameTimeLeft -= 1;
+            if (gameTimeLeft <= 0) {
+                gameTimeLeft = 0;
+                stopGame(true);
+            } else {
+                updateGameHudText();
+            }
+        }, 1000);
+    }
+
+    function applyTranslations() {
+        const s = getStr(currentLang);
+        document.documentElement.lang = currentLang;
+
+        const titleEl = document.getElementById("pageTitle");
+        if (titleEl) {
+            const jaxName = JAX_TITLES[currentLang] || JAX_TITLES.ru;
+            titleEl.textContent = jaxName;
+            document.title = jaxName;
+        }
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.getAttribute("data-i18n");
+            if (key && typeof s[key] === "string") {
+                el.textContent = s[key];
+            }
+        });
+
+        const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+        tabButtons.forEach((btn, idx) => {
+            if (s.tabs && s.tabs[idx]) btn.textContent = s.tabs[idx];
+        });
+
+        const setText = (id, val) => {
+            const el = document.getElementById(id);
+            if (el && typeof val === "string") el.textContent = val;
+        };
+
+        setText("passportHeading", s.passport);
+        setText("passportDescription", s.passportDesc);
+        setText("achievementHeading", s.achievement);
+        setText("stampHeading", s.stamp);
+        setText("stampDescription", s.stampDesc);
+        setText("stampButton", s.claimStamp);
+        setText("compareHeading", s.compare);
+        setText("compareDescription", s.compareDesc);
+        setText("notesHeading", s.notes);
+        setText("favoritesHeading", s.favorites);
+        setText("favoritesDescription", s.favoritesDesc);
+        setText("favoriteAdd", s.addFavorite);
+        setText("gameHeading", s.game);
+        setText("gameDescription", s.gameDesc);
+        setText("hwToggleBtn", s.hwBtn);
+        setText("nyToggleBtn", s.nyBtn);
+
+        renderSpeech();
+        renderAchievements();
+        populateObjectSelects();
+        renderComparison();
+        renderNotes();
+        renderFavorites();
+        updateGameHudText();
+    }
+
+    function initTabs() {
+        const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+        const panels = Array.from(document.querySelectorAll(".panel"));
+
+        function activateTab(targetBtn, focusIt) {
+            const tabName = targetBtn.dataset.tab;
+            tabButtons.forEach((btn) => {
+                const selected = btn === targetBtn;
+                btn.classList.toggle("active", selected);
+                btn.setAttribute("aria-selected", String(selected));
+                btn.tabIndex = selected ? 0 : -1;
+            });
+            panels.forEach((panel) => {
+                const match = panel.id === "panel-" + tabName;
+                panel.classList.toggle("active", match);
+                panel.hidden = !match;
+            });
+            if (focusIt) targetBtn.focus();
+        }
+
+        tabButtons.forEach((btn, idx) => {
+            btn.addEventListener("click", () => activateTab(btn, false));
+            btn.addEventListener("keydown", (e) => {
+                let nextIdx = null;
+                if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+                else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+                else if (e.key === "Home") nextIdx = 0;
+                else if (e.key === "End") nextIdx = tabButtons.length - 1;
+                if (nextIdx !== null) {
+                    e.preventDefault();
+                    activateTab(tabButtons[nextIdx], true);
+                }
+            });
+        });
+    }
+
+    function renderFestiveParticles() {
+        const layer = document.getElementById("festiveLayer");
+        if (!layer) return;
+        const hwOn = document.body.classList.contains("theme-halloween");
+        const nyOn = document.body.classList.contains("theme-newyear");
+        layer.innerHTML = "";
+
+        if (!hwOn && !nyOn) return;
+
+        const pool = [];
+        if (hwOn) pool.push("🎃", "🦇", "🕸️");
+        if (nyOn) pool.push("❄️", "✨", "🎄");
+
+        for (let i = 0; i < 18; i++) {
+            const span = document.createElement("span");
+            span.className = "festive-glyph";
+            span.textContent = pool[i % pool.length];
+            span.style.left = ((i * 5.7) % 96) + "%";
+            span.style.fontSize = (14 + (i % 4) * 4) + "px";
+            span.style.animationDuration = (7 + (i % 5) * 2.2) + "s";
+            span.style.animationDelay = (-((i * 1.3) % 8)) + "s";
+            layer.appendChild(span);
+        }
+    }
+
+    function initThemeToggles() {
+        const hwBtn = document.getElementById("hwToggleBtn");
+        const nyBtn = document.getElementById("nyToggleBtn");
+
+        function syncButtons() {
+            const hwOn = document.body.classList.contains("theme-halloween");
+            const nyOn = document.body.classList.contains("theme-newyear");
+            if (hwBtn) {
+                hwBtn.classList.toggle("active", hwOn);
+                hwBtn.setAttribute("aria-pressed", String(hwOn));
+            }
+            if (nyBtn) {
+                nyBtn.classList.toggle("active", nyOn);
+                nyBtn.setAttribute("aria-pressed", String(nyOn));
+            }
+            renderFestiveParticles();
+        }
+
+        const savedHw = readStorageSafe("siteHalloweenTheme", "") === "on" || readStorageSafe("halloweenTheme", "") === "true";
+        const savedNy = readStorageSafe("siteWinterTheme", "") === "on" || readStorageSafe("winterTheme", "") === "true";
+        if (savedHw) document.body.classList.add("theme-halloween");
+        if (savedNy) document.body.classList.add("theme-newyear");
+        syncButtons();
+
+        if (hwBtn) {
+            hwBtn.addEventListener("click", () => {
+                const next = !document.body.classList.contains("theme-halloween");
+                document.body.classList.toggle("theme-halloween", next);
+                writeStorageSafe("siteHalloweenTheme", next ? "on" : "off");
+                writeStorageSafe("halloweenTheme", String(next));
+                syncButtons();
+            });
+        }
+
+        if (nyBtn) {
+            nyBtn.addEventListener("click", () => {
+                const next = !document.body.classList.contains("theme-newyear");
+                document.body.classList.toggle("theme-newyear", next);
+                writeStorageSafe("siteWinterTheme", next ? "on" : "off");
+                writeStorageSafe("winterTheme", String(next));
+                syncButtons();
+            });
+        }
+    }
+
+    function init() {
+        currentLang = detectInitialLang();
+        stampCount = parseInt(readStorageSafe(STORAGE_STAMP_KEY, "0"), 10) || 0;
+        try {
+            const parsedFav = JSON.parse(readStorageSafe(STORAGE_FAV_KEY, "[]"));
+            if (Array.isArray(parsedFav)) favorites = parsedFav;
+        } catch (_) {
+            favorites = [];
+        }
+
+        renderLangBar();
+        initTabs();
+        initThemeToggles();
+        applyTranslations();
+
+        const nextLineBtn = document.getElementById("nextLineBtn");
+        if (nextLineBtn) {
+            nextLineBtn.addEventListener("click", () => {
+                lineIndex += 1;
+                renderSpeech();
+            });
+        }
+
+        const stampBtn = document.getElementById("stampButton");
+        if (stampBtn) {
+            stampBtn.addEventListener("click", () => {
+                stampCount += 1;
+                writeStorageSafe(STORAGE_STAMP_KEY, String(stampCount));
+                const s = getStr(currentLang);
+                const msg = document.getElementById("stampMessage");
+                if (msg) msg.textContent = s.stampResult(stampCount);
+            });
+        }
+
+        const selA = document.getElementById("compareA");
+        const selB = document.getElementById("compareB");
+        if (selA) selA.addEventListener("change", renderComparison);
+        if (selB) selB.addEventListener("change", renderComparison);
+
+        const favAdd = document.getElementById("favoriteAdd");
+        if (favAdd) {
+            favAdd.addEventListener("click", () => {
+                const selFav = document.getElementById("favoriteSelect");
+                const msg = document.getElementById("favoriteMessage");
+                const s = getStr(currentLang);
+                if (!selFav) return;
+                const val = selFav.value;
+                if (favorites.includes(val)) {
+                    if (msg) msg.textContent = s.duplicateFavorite;
+                    return;
+                }
+                favorites.push(val);
+                writeStorageSafe(STORAGE_FAV_KEY, JSON.stringify(favorites));
+                if (msg) msg.textContent = "";
+                renderFavorites();
+            });
+        }
+
+        const gameStartBtn = document.getElementById("gameStart");
+        if (gameStartBtn) {
+            gameStartBtn.addEventListener("click", startGame);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+})();
+</script>
+</body>
+</html>

@@ -139,6 +139,7 @@
             lines: [
                 "эй, привет. заценил? тут кое-что свеженькое завезли.",
                 "добавился сад Королёра где ты можешь послушать его советы.",
+                "добавили новую функциональность под названием джекс твой и его собственным темой",
                 "подкрутили зимнее настроение — сугробы, холода, всё как положено. если захочется уюта или праздничного вайба — включай и смотри, как преобразился космос.",
                 "ещё причесали переводы, чтобы ничего не отваливалось при смене языка — теперь в строю 13 языков, включая польский, нидерландский, украинский, болгарский и монгольский.",
                 "заходи, осматривайся, жми кнопки. только в сугробах надолго не застревай — в космосе мороз не шутит.",
@@ -150,6 +151,7 @@
             lines: [
                 "әй, сәлем. байқадың ба? мұнда біраз жаңалық әкелінді.",
                 "патшашының бағы қосылды оның кеңестерін қайдан тыңдауға болады.",
+                "Біз джекс той  деп аталатын жаңа мүмкіндікті және оның жеке тақырыбын қостық.",
                 "қысқы көңіл-күйді күшейттік — күртік қар, аяз, бәрі орнында. жылылық немесе мерекелік атмосфера қаласаң — қосып, ғарыштың қалай өзгергенін көр.",
                 "тіл ауыстырғанда ештеңе түсіп қалмас үшін аудармаларды да реттедік — енді украин, болгар және моңғол тілдерімен қатар барлығы 13 тіл сапта.",
                 "кір, қара, батырмаларды бас. бірақ қар құрсауында ұзақ қалып қойма — ғарышта аяз әзілдемейді.",
@@ -161,6 +163,7 @@
             lines: [
                 "hej, čau. všiml sis? přivezli jsme sem pár čerstvých novinek.",
                     "přibyla Kingerova zahrada, kde si můžeš poslechnout jeho rady.",
+                    "dodali jsme novou funkci pod nazvem Jax a jeho vlastní motiv",
                 "vyladili jsme zimní náladu — závěje, mráz, všechno jak má být. až budeš chtít útulno nebo sváteční atmosféru, zapni to a koukni, jak se vesmír proměnil.",
                 "upravili jsme i překlady, aby při změně jazyka nic nepadalo — nyní je k dispozici 13 jazyků, včetně ukrajinštiny, bulharštiny a mongolštiny.",
                 "pojď dál, rozhlédni se, klikej. jen nezapadni moc hluboko do závějí — ve vesmíru mráz nežertuje.",
@@ -172,6 +175,7 @@
             lines: [
                 "hey there. noticed? we rolled out some fresh updates.",
                 "the Kinger Garden has arrived, where you can listen to his advice.",
+                "we also added a new feature called Jax and his own theme",
                 "tuned up the winter mood — snowdrifts, cold, the whole deal. whenever you want cozy vibes or holiday spirit, flip it on and see how space transformed.",
                 "tidied up the translations too so nothing breaks when switching languages — now 13 languages are available, including Ukrainian, Bulgarian, and Mongolian.",
                 "come on in, look around, press buttons. just don't get stuck in the snowdrifts too long — space frost doesn't mess around.",
@@ -183,6 +187,7 @@
             lines: [
                 "hey, na. gemerkt? wir haben ein paar frische Sachen mitgebracht.",
                 "die Kinger Gärten sind angekommen, wo du seine Ratschläge hören kannst.",
+                "wir haben auch eine neue Funktion namens Jax und sein eigenes Theme hinzugefügt.",
                 "die Winterstimmung aufgedreht — Schneeverwehungen, Kälte, alles wie es sein soll. wenn dir nach Gemütlichkeit oder Festtagsstimmung ist, mach es an und schau, wie sich das Weltall verwandelt hat.",
                 "auch die Übersetzungen wurden aufgeräumt, damit beim Sprachenwechsel nichts verloren geht — jetzt sind 13 Sprachen verfügbar, darunter Ukrainisch, Bulgarisch und Mongolisch.",
                 "komm rein, schau dich um, drück die Knöpfe. bleib nur nicht zu lange in den Schneeverwehungen stecken — im Weltall ist mit dem Frost nicht zu spaßen.",
@@ -194,6 +199,7 @@
             lines: [
                 "hé, salut. tu as remarqué ? on a ramené du nouveau.",
                 "la Kinger Garden est arrivée, où tu peux écouter ses conseils.",
+                "on a également ajouté une nouvelle fonctionnalité appelée Jax et son propre thème.",
                 "on a peaufiné l'ambiance d'hiver — congères, froid, tout comme il faut. si tu veux de la chaleur ou l'esprit des fêtes, active-la et regarde comment l'espace a changé.",
                 "on a aussi remis les traductions d'équerre pour que rien ne saute en changeant de langue — 13 langues sont disponibles, dont l'ukrainien, le bulgare et le mongol.",
                 "entre, fais le tour, appuie sur les boutons. évite juste de rester coincé trop longtemps dans la neige — dans l'espace, le gel ne rigole pas.",
@@ -205,6 +211,7 @@
             lines: [
                 "oye, hola. ¿lo notaste? trajimos cositas nuevas.",
                 "la Kinger Garden ha llegado, donde puedes escuchar sus consejos.",
+                "on a également ajouté une nouvelle fonctionnalité appelée Jax et son propre thème.",
                 "ajustamos el ambiente invernal — ventisqueros, frío, todo como toca. si buscas calidez o espíritu festivo, actívalo y mira cómo cambió el espacio.",
                 "también peinamos las traducciones para que nada falle al cambiar de idioma — ya hay 13 idiomas disponibles, incluidos ucraniano, búlgaro y mongol.",
                 "pasa, echa un vistazo, pulsa los botones. solo no te quedes atascado mucho tiempo en la nieve — en el espacio el frío no perdona.",
@@ -216,6 +223,7 @@
             lines: [
                 "ehi, ciao. hai notato? abbiamo portato un po' di novità fresche.",
                 "la Kinger Garden è arrivata, dove puoi ascoltare i suoi consigli.",
+                "abbiamo aggiunto una nuova funzionalità chiamata Jax e il suo tema personale.",
                 "abbiamo sistemato l'atmosfera invernale — cumuli di neve, freddo, tutto al posto giusto. se hai voglia di calore o spirito delle feste, attivala e guarda come è cambiato lo spazio.",
                 "abbiamo anche sistemato le traduzioni così non salta nulla cambiando lingua — ora ci sono 13 lingue, incluse ucraino, bulgaro e mongolo.",
                 "entra, guardati intorno, premi i pulsanti. solo non restare troppo a lungo nella neve — nello spazio il gelo non scherza.",
@@ -227,6 +235,7 @@
             lines: [
                 "hej, cześć. zauważyłeś? przywieźliśmy trochę świeżych rzeczy.",
                 "Kinger Garden jest już dostępna, gdzie możesz słuchać jej porad.",
+                "dodaliśmy też nową funkcjonalność o nazwie Jax i jego własnym motywem.",
                 "podkręciliśmy zimowy klimat — zaspy, chłód, wszystko jak należy. jak zachce ci się przytulności albo świątecznego nastroju, włącz to i zobacz, jak zmienił się kosmos.",
                 "ogarnęliśmy też tłumaczenia, żeby nic się nie sypało przy zmianie języka — teraz działa 13 języków, w tym ukraiński, bułgarski i mongolski.",
                 "wchodź, rozglądaj się, klikaj. tylko nie utknij na długo w zaspach — w kosmosie mróz nie żartuje.",
@@ -238,6 +247,7 @@
             lines: [
                 "hé, hallo. valt het op? we hebben wat nieuws meegebracht.",
                 "de Kinger Garden is beschikbaar, waar je haar adviezen kunt beluisteren.",
+                "we hebben ook een nieuwe functie toegevoegd genaamd Jax en zijn eigen thema.",
                 "de wintersfeer bijgesteld — sneeuwduinen, kou, alles zoals het hoort. als je zin hebt in warmte of feeststemming, zet het aan en kijk hoe de ruimte is veranderd.",
                 "ook de vertalingen zijn netjes gemaakt zodat er niets wegvalt bij het wisselen van taal — nu zijn er 13 talen beschikbaar, waaronder Oekraïens, Bulgaars en Mongools.",
                 "kom binnen, kijk rond, druk op knoppen. blijf alleen niet te lang vastzitten in de sneeuw — in de ruimte is vorst geen grapje.",
@@ -249,6 +259,7 @@
             lines: [
                 "йоу, привіт. зацінив? тут завезли трохи нового.",
                 "додалися сад Корольора, де ти можеш послухати його поради.",
+                "додали нову функціональність під назвою Джекс Твій і його власну тему.",
                 "налаштували зимовий настрій — снігові кучугури, холод і святковий вайб. увімкни зимову тему й подивись, як змінився космос.",
                 "розібралися з перекладами, щоб усе працювало при зміні мови — тепер тут є українська, болгарська та монгольська.",
                 "заходь, оглядайся, натискай кнопки. тільки не застрягай у заметах надовго — у космосі мороз не жартує.",
@@ -260,6 +271,7 @@
             lines: [
                 "йо, здравай. забеляза ли? тук пристигна малко ново.",
                 "Добавена е градината на Кингър, където можеш да чуеш неговите съвети.",
+                "Добавена е нова функционалност под името Джекс Твій и неговата собствена тема.",
                 "Подготвена е зимна атмосфера — преспи, студ и празнично настроение. Включи зимната тема и виж как се промени космосът.",
                 "Подредихме преводите, така че да не се счупи нищо при смяна на езика — вече има украински, български и монголски.",
                 "Разгледай се, натискай бутоните. Само не оставай твърде дълго в преспите — космосът не шегува със студа.",
@@ -271,6 +283,7 @@
             lines: [
                 "йо, сайн уу. харсан уу? энд шинэ зүйлс ирлээ.",
                 "Кингерийн цэцэрлэг нэмэгдлээ. Тэндээс түүний зөвлөмжийг сонсож болно.",
+                "Джекс Твій нэртэй шинэ функц болон түүнд зориулсан тусгай сэдвийг нэмсэн.",
                 "Өвлийн уур амьсгал нэмэгдсэн — цасан шуурга, хүйтэн, баярын гоо сайхан. Өвлийн сэдвийг асааж сансар хэрхэн өөрчлөгдсөнийг хараарай.",
                 "Хэл солиход бүх зүйл эвдрэхгүй байхаар орчуулгуудыг заслаа — Одоо Украйн, Болгар, Монгол хэл нэмэгдсэн.",
                 "Сайтад эргэлдэж, товчлууруудыг дарж үзээрэй. Гэхдээ цасан шуурганд удаан үлдэх хэрэггүй — сансарт хүйтэн нь шууд тоглож чаддаг.",
@@ -3876,14 +3889,14 @@ function updateNewSectionsLanguage() {
     // Лаборатория Дэйва
     setButtonOrLabel(
         ".dave-lab-triangle",
-        ".dave-lab-triangle span",
+        "#daveLabLabel",
         t.daveLabButton
     );
 
     // Атлас Помни
     setButtonOrLabel(
         ".pomni-atlas-button",
-        ".pomni-atlas-title",
+        "#pomniAtlasLabel",
         t.atlasButton
     );
 
@@ -5408,78 +5421,91 @@ if (document.readyState === "loading") {
         ru: [
             "эй, привет. заценил? тут кое-что свеженькое завезли.",
             "подкрутили зимнее настроение — сугробы, холода, всё как положено. если захочется уюта или праздничного вайба — включай и смотри, как преобразился космос.",
+            "и также был добавлен новый функционал под именем джекс и его собственная тема",
             "ещё причесали переводы, чтобы ничего не отваливалось при смене языка — теперь в строю 13 языков, включая украинский, болгарский и монгольский.",
             "заходи, осматривайся, жми кнопки. только в сугробах надолго не застревай — в космосе мороз не шутит."
         ],
         kk: [
             "әй, сәлем. байқадың ба? мұнда біраз жаңалық әкелінді.",
             "қысқы көңіл-күйді күшейттік — күртік қар, аяз, бәрі орнында. жылылық немесе мерекелік атмосфера қаласаң — қосып, ғарыштың қалай өзгергенін көр.",
+            "және де жаңа функционал қосылды — джекс пен оның өзінің темасы",
             "тіл ауыстырғанда ештеңе түсіп қалмас үшін аудармаларды да реттедік — тіпті поляк пен нидерланд тілдері де сапта.",
             "кір, қара, батырмаларды бас. бірақ қар құрсауында ұзақ қалып қойма — ғарышта аяз әзілдемейді."
         ],
         cs: [
             "hej, čau. všiml sis? přivezli jsme sem pár čerstvých novinek.",
             "vyladili jsme zimní náladu — závěje, mráz, všechno jak má být. až budeš chtít útulno nebo sváteční atmosféru, zapni to a koukni, jak se vesmír proměnil.",
+            "a také byl přidán nový funkcionalita pod jménem Jax a jeho vlastní téma",
             "upravili jsme i překlady, aby při změně jazyka nic nepadalo — nyní je k dispozici 13 jazyků, včetně ukrajinštiny, bulharštiny a mongolštiny.",
             "pojď dál, rozhlédni se, klikej. jen nezapadni moc hluboko do závějí — ve vesmíru mráz nežertuje."
         ],
         en: [
             "hey there. noticed? we rolled out some fresh updates.",
             "tuned up the winter mood — snowdrifts, cold, the whole deal. whenever you want cozy vibes or holiday spirit, flip it on and see how space transformed.",
+            "and also added new functionality under the name Jax and his own theme",
             "tidied up the translations too so nothing breaks when switching languages — now 13 languages are available, including Ukrainian, Bulgarian, and Mongolian.",
             "come on in, look around, press buttons. just don't get stuck in the snowdrifts too long — space frost doesn't mess around."
         ],
         de: [
             "hey, na. gemerkt? wir haben ein paar frische Sachen mitgebracht.",
             "die Winterstimmung aufgedreht — Schneeverwehungen, Kälte, alles wie es sein soll. wenn dir nach Gemütlichkeit oder Festtagsstimmung ist, mach es an und schau, wie sich das Weltall verwandelt hat.",
+            "und zudem eine neue Funktionalität unter dem Namen „Jax“ sowie ein eigenes Theme hinzugefügt",
             "auch die Übersetzungen wurden aufgeräumt, damit beim Sprachenwechsel nichts verloren geht — selbst Polnisch und Niederländisch sind wieder am Start.",
             "komm rein, schau dich um, drück die Knöpfe. bleib nur nicht zu lange in den Schneeverwehungen stecken — im Weltall ist mit dem Frost nicht zu spaßen."
         ],
         fr: [
             "hé, salut. tu as remarqué ? on a ramené du nouveau.",
             "on a peaufiné l'ambiance d'hiver — congères, froid, tout comme il faut. si tu veux de la chaleur ou l'esprit des fêtes, active-la et regarde comment l'espace a changé.",
+            "et a également ajouté une nouvelle fonctionnalité sous le nom de Jax, ainsi que son propre thème",
             "on a aussi remis les traductions d'équerre pour que rien ne saute en changeant de langue — même le polonais et le néerlandais sont de la partie.",
             "entre, fais le tour, appuie sur les boutons. évite juste de rester coincé trop longtemps dans la neige — dans l'espace, le gel ne rigole pas."
         ],
         es: [
             "oye, hola. ¿lo notaste? trajimos cositas nuevas.",
             "ajustamos el ambiente invernal — ventisqueros, frío, todo como toca. si buscas calidez o espíritu festivo, actívalo y mira cómo cambió el espacio.",
+            "y también agregamos nueva funcionalidad bajo el nombre de Jax y su propio tema",
             "también peinamos las traducciones para que nada falle al cambiar de idioma — ya hay 13 idiomas disponibles, incluidos ucraniano, búlgaro y mongol.",
             "pasa, echa un vistazo, pulsa los botones. solo no te quedes atascado mucho tiempo en la nieve — en el espacio el frío no perdona."
         ],
         it: [
             "ehi, ciao. hai notato? abbiamo portato un po' di novità fresche.",
             "abbiamo sistemato l'atmosfera invernale — cumuli di neve, freddo, tutto al posto giusto. se hai voglia di calore o spirito delle feste, attivala e guarda come è cambiato lo spazio.",
+            "e abbiamo anche aggiunto una nuova funzionalità con il nome di Jax e il suo tema proprio",
             "abbiamo anche sistemato le traduzioni così non salta nulla cambiando lingua — anche polacco e olandese sono di nuovo operativi.",
             "entra, guardati intorno, premi i pulsanti. solo non restare troppo a lungo nella neve — nello spazio il gelo non scherza."
         ],
         pl: [
             "hej, cześć. zauważyłeś? przywieźliśmy trochę świeżych rzeczy.",
             "podkręciliśmy zimowy klimat — zaspy, chłód, wszystko jak należy. jak zachce ci się przytulności albo świątecznego nastroju, włącz to i zobacz, jak zmienił się kosmos.",
+            "i również dodaliśmy nową funkcjonalność pod nazwą Jax i jego własny motyw",
             "ogarnęliśmy też tłumaczenia, żeby nic się nie sypało przy zmianie języka — teraz działa 13 języków, w tym ukraiński, bułgarski i mongolski.",
             "wchodź, rozglądaj się, klikaj. tylko nie utknij na długo w zaspach — w kosmosie mróz nie żartuje."
         ],
         nl: [
             "hé, hallo. valt het op? we hebben wat nieuws meegebracht.",
             "de wintersfeer bijgesteld — sneeuwduinen, kou, alles zoals het hoort. als je zin hebt in warmte of feeststemming, zet het aan en kijk hoe de ruimte is veranderd.",
+            "en we hebben ook nieuwe functionaliteit toegevoegd onder de naam Jax en zijn eigen thema",
             "ook de vertalingen zijn netjes gemaakt zodat er niets wegvalt bij het wisselen van taal — zelfs Pools en Nederlands doen weer mee.",
             "kom binnen, kijk rond, druk op knoppen. blijf alleen niet te lang vastzitten in de sneeuw — in de ruimte is vorst geen grapje."
         ],
         uk: [
             "йоу, привіт. зацінив? тут завезли трохи нового.",
             "додали зимову атмосферу та сад Корольора.",
+            "додали нову функціональність під назвою Джекс Твій і його власну тему",
             "переклади тепер працюють під час зміни мови, тож українська, болгарська та монгольська доступні без проблем.",
             "осматривайся, натискай кнопки та шукай сюрпризи."
         ],
         bg: [
             "йо, здравай. забеляза ли? тук пристигна малко ново.",
             "Добавихме зимна атмосфера и градината на Кингър.",
+            "Добавихме нова функционалност под името джакс твой и неговия собствен тема",
             "Преводите вече работят при смяна на езика — украински, български и монголски са налични.",
             "Разгледай се, натискай бутоните и търси изненади."
         ],
         mn: [
             "йо, сайн уу. шинэ зүйлс ирлээ.",
             "Өвлийн уур амьсгал болон Кингерийн цэцэрлэг нэмэгдлээ.",
+            "мөн Жакс Той нэртэй шинэ функц болон түүнд зориулсан тусгай сэдвийг нэмсэн",
             "Одоо Украйн, Болгар, Монгол хэл солиход ч орчуулга бүтэн ажиллана.",
             "Сайтаар эргэж, товчлууруудыг дарж гэнэнээс зүйлийг ол."
         ]
@@ -5654,7 +5680,7 @@ if (document.readyState === "loading") {
         const aTitle = document.querySelector(".pomni-atlas-title");
         if (aTitle && aTitle.innerHTML !== b.atlasButton) aTitle.innerHTML = b.atlasButton;
 
-        const dLab = document.querySelector(".dave-lab-triangle span");
+        const dLab = document.getElementById("daveLabLabel");
         if (dLab && dLab.innerHTML !== b.daveLabButton) dLab.innerHTML = b.daveLabButton;
     }
 
