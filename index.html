@@ -445,6 +445,120 @@
                 animation: none;
             }
         }
+
+        /* Окно объявления автора при входе на сайт */
+        .author-vacation-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 84px 20px 24px;
+            background: rgba(6, 10, 26, 0.68);
+            backdrop-filter: blur(5px);
+        }
+
+        header,
+        .language-menu,
+        #languageButton,
+        #languageDropdown {
+            position: relative;
+            z-index: 2600;
+        }
+
+        .author-vacation-lang-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .author-vacation-lang-btn {
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            background: rgba(15, 23, 42, 0.85);
+            color: #e2e8f0;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .author-vacation-lang-btn:hover {
+            border-color: #fde047;
+            color: #ffffff;
+        }
+
+        .author-vacation-lang-btn.is-active {
+            background: #fde047;
+            color: #111827;
+            border-color: #fde047;
+        }
+
+        .author-vacation-modal.is-open {
+            display: flex;
+        }
+
+        .author-vacation-card {
+            position: relative;
+            max-width: 480px;
+            width: 100%;
+            padding: 28px 24px 24px;
+            border-radius: 22px;
+            border: 2px solid rgba(167, 139, 250, 0.75);
+            background: linear-gradient(160deg, #1b1538 0%, #101936 60%, #0b1124 100%);
+            color: #f8fafc;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(139, 92, 246, 0.3);
+            text-align: center;
+        }
+
+        .author-vacation-card h2 {
+            margin: 0 0 14px;
+            font-size: 1.4rem;
+            color: #fde047;
+        }
+
+        .author-vacation-card p {
+            margin: 0 0 12px;
+            line-height: 1.55;
+            font-size: 1rem;
+            color: #e2e8f0;
+        }
+
+        .author-vacation-close-btn {
+            margin-top: 10px;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            color: #ffffff;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .author-vacation-close-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        body.winter-mode .author-vacation-card,
+        body.winter-theme .author-vacation-card {
+            border-color: #67e8f9;
+            background: linear-gradient(160deg, #0c4a6e 0%, #082f49 65%, #061b2e 100%);
+        }
+
+        body.halloween-theme .author-vacation-card,
+        body.halloween-mode .author-vacation-card,
+        body[data-theme="halloween"] .author-vacation-card {
+            border-color: #fb923c;
+            background: linear-gradient(160deg, #2e1065 0%, #431407 65%, #1c0a2e 100%);
+        }
     </style>
 </head>
 
@@ -773,7 +887,7 @@
                               stroke-width="2.5"
                               stroke-linejoin="round"/>
                     </svg>
-                    <span id="jaxToyLabel">Джекс Твой</span>
+                    <span id="jaxToyLabel">джекс твой</span>
                 </a>
 
                 <div class="ny-frozen-wrap" id="newYearCtaWrap" aria-hidden="true">
@@ -1139,6 +1253,33 @@
 
 </div>
 
+<!-- 📢 Окно объявления автора при входе на сайт -->
+<div id="authorVacationModal" class="author-vacation-modal" role="dialog" aria-modal="true" aria-labelledby="authorVacationTitle">
+    <div class="author-vacation-card">
+        <div class="author-vacation-lang-bar" id="authorVacationLangBar" aria-label="Language switcher">
+            <button type="button" class="author-vacation-lang-btn" data-lang="ru">Русский</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="kk">Қазақша</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="cs">Čeština</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="en">English</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="de">Deutsch</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="fr">Français</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="es">Español</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="it">Italiano</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="pl">Polski</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="nl">Nederlands</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="uk">Українська</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="bg">Български</button>
+            <button type="button" class="author-vacation-lang-btn" data-lang="mn">Монгол</button>
+        </div>
+        <h2 id="authorVacationTitle">📢 Объявление от автора</h2>
+        <p id="authorVacationAuthor">Я — автор Маленков-Пиксель.</p>
+        <p id="authorVacationBody">После Нового года я ухожу на каникулы от сайта — новых обновлений от меня ждать не стоит.</p>
+        <button type="button" id="authorVacationCloseBtn" class="author-vacation-close-btn" onclick="closeAuthorVacationModal()">
+            Понятно
+        </button>
+    </div>
+</div>
+
 <script src="winter-theme.js"></script>
 <script src="script.js"></script>
 <script src="halloween-decorations.js"></script>
@@ -1331,7 +1472,7 @@
 </script>
 <script>
 (function () {
-   const jaxLabelMap = {
+    const jaxLabelMap = {
         ru: "джекс твой",
         kk: "джекс той",
         cs: "Jax Tvůj",
@@ -1390,6 +1531,196 @@
         childList: true,
         subtree: true,
         attributeFilter: ["lang"]
+    });
+})();
+</script>
+<script>
+(function () {
+    const vacationTranslations = {
+        ru: {
+            title: "📢 Объявление от автора",
+            author: "Я — автор Маленков-Пиксель.",
+            body: "После Нового года я ухожу на каникулы от сайта — новых обновлений от меня ждать не стоит.",
+            close: "Понятно"
+        },
+        kk: {
+            title: "📢 Автордан хабарландыру",
+            author: "Мен — автор Маленков-Пиксель.",
+            body: "Жаңа жылдан кейін мен сайттан демалысқа кетемін — менен жаңа жаңартулар күтудің қажеті жоқ.",
+            close: "Түсінікті"
+        },
+        cs: {
+            title: "📢 Oznámení od autora",
+            author: "Jsem autor Malenkov-Pixel.",
+            body: "Po Novém roce odcházím od webu na prázdniny — žádné nové aktualizace ode mě nečekejte.",
+            close: "Rozumím"
+        },
+        en: {
+            title: "📢 Announcement from the Author",
+            author: "I am the author Malenkov-Pixel.",
+            body: "After the New Year I am going on vacation from the site — do not expect new updates from me.",
+            close: "Got it"
+        },
+        de: {
+            title: "📢 Ankündigung vom Autor",
+            author: "Ich bin der Autor Malenkov-Pixel.",
+            body: "Nach Neujahr gehe ich von der Website in den Urlaub — erwartet keine neuen Updates von mir.",
+            close: "Verstanden"
+        },
+        fr: {
+            title: "📢 Annonce de l'auteur",
+            author: "Je suis l'auteur Malenkov-Pixel.",
+            body: "Après le Nouvel An, je pars en vacances loin du site — n'attendez pas de nouvelles mises à jour de ma part.",
+            close: "Compris"
+        },
+        es: {
+            title: "📢 Anuncio del autor",
+            author: "Soy el autor Malenkov-Pixel.",
+            body: "Después de Año Nuevo me tomo vacaciones del sitio — no esperen nuevas actualizaciones mías.",
+            close: "Entendido"
+        },
+        it: {
+            title: "📢 Annuncio dell'autore",
+            author: "Sono l'autore Malenkov-Pixel.",
+            body: "Dopo Capodanno vado in vacanza dal sito — non aspettatevi nuovi aggiornamenti da me.",
+            close: "Capito"
+        },
+        pl: {
+            title: "📢 Ogłoszenie od autora",
+            author: "Jestem autorem Malenkov-Pixel.",
+            body: "Po Nowym Roku idę na urlop od strony — nie spodziewajcie się ode mnie nowych aktualizacji.",
+            close: "Jasne"
+        },
+        nl: {
+            title: "📢 Bericht van de maker",
+            author: "Ik ben de maker Malenkov-Pixel.",
+            body: "Na Nieuwjaar ga ik op vakantie van de website — verwacht geen nieuwe updates van mij.",
+            close: "Begrepen"
+        },
+        uk: {
+            title: "📢 Оголошення від автора",
+            author: "Я — автор Маленков-Піксель.",
+            body: "Після Нового року я йду на канікули від сайту — нових оновлень від мене чекати не варто.",
+            close: "Зрозуміло"
+        },
+        bg: {
+            title: "📢 Съобщение от автора",
+            author: "Аз съм авторът Маленков-Пиксел.",
+            body: "След Нова година излизам във ваканция от сайта — не очаквайте нови обновления от мен.",
+            close: "Ясно"
+        },
+        mn: {
+            title: "📢 Зохиогчийн зарлал",
+            author: "Би бол зохиогч Маленков-Пиксел.",
+            body: "Шинэ жилийн дараа би сайтаас амралтаа авна — надаас шинэ шинэчлэлт хүлээх хэрэггүй.",
+            close: "Ойлголоо"
+        }
+    };
+
+    function detectVacationLang() {
+        const urlLang = new URLSearchParams(window.location.search).get("lang");
+        const btn = document.getElementById("languageButton");
+        const btnText = btn ? (btn.textContent || "").trim().toLowerCase() : "";
+        const labelToCode = {
+            "русский": "ru", "қазақша": "kk", "čeština": "cs", "english": "en",
+            "deutsch": "de", "français": "fr", "español": "es", "italiano": "it",
+            "polski": "pl", "nederlands": "nl", "українська": "uk", "български": "bg", "монгол": "mn"
+        };
+        const htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+        const code = (window.currentLang || urlLang || labelToCode[btnText] || htmlLang || "ru").toLowerCase().slice(0, 2);
+        return Object.prototype.hasOwnProperty.call(vacationTranslations, code) ? code : "ru";
+    }
+
+    function syncVacationActiveButton(lang) {
+        document.querySelectorAll("#authorVacationLangBar .author-vacation-lang-btn").forEach(function (b) {
+            b.classList.toggle("is-active", b.getAttribute("data-lang") === lang);
+        });
+    }
+
+    function applyVacationTranslation(explicitLang) {
+        const lang = (explicitLang && Object.prototype.hasOwnProperty.call(vacationTranslations, explicitLang))
+            ? explicitLang
+            : detectVacationLang();
+        const t = vacationTranslations[lang] || vacationTranslations.ru;
+        const titleEl = document.getElementById("authorVacationTitle");
+        const authorEl = document.getElementById("authorVacationAuthor");
+        const bodyEl = document.getElementById("authorVacationBody");
+        const closeEl = document.getElementById("authorVacationCloseBtn");
+        if (titleEl) titleEl.textContent = t.title;
+        if (authorEl) authorEl.textContent = t.author;
+        if (bodyEl) bodyEl.textContent = t.body;
+        if (closeEl) closeEl.textContent = t.close;
+        syncVacationActiveButton(lang);
+    }
+
+    window.setAuthorVacationLanguage = function (lang) {
+        if (!Object.prototype.hasOwnProperty.call(vacationTranslations, lang)) return;
+        window.currentLang = lang;
+        document.documentElement.setAttribute("lang", lang);
+        if (typeof window.changeLanguage === "function") {
+            try {
+                window.changeLanguage(lang);
+            } catch (_) {}
+        }
+        applyVacationTranslation(lang);
+    };
+
+    window.openAuthorVacationModal = function () {
+        applyVacationTranslation();
+        const modal = document.getElementById("authorVacationModal");
+        if (modal) modal.classList.add("is-open");
+    };
+
+    window.closeAuthorVacationModal = function () {
+        const modal = document.getElementById("authorVacationModal");
+        if (modal) modal.classList.remove("is-open");
+    };
+
+    const origChangeLanguage = window.changeLanguage;
+    if (typeof origChangeLanguage === "function") {
+        window.changeLanguage = function (lang, ...args) {
+            const res = origChangeLanguage.apply(this, [lang, ...args]);
+            if (lang) window.currentLang = lang;
+            applyVacationTranslation(lang);
+            return res;
+        };
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        applyVacationTranslation();
+        window.openAuthorVacationModal();
+
+        const langBar = document.getElementById("authorVacationLangBar");
+        if (langBar) {
+            langBar.addEventListener("click", function (e) {
+                const btn = e.target.closest(".author-vacation-lang-btn");
+                if (!btn) return;
+                e.stopPropagation();
+                const chosen = btn.getAttribute("data-lang");
+                if (chosen) window.setAuthorVacationLanguage(chosen);
+            });
+        }
+
+        const modal = document.getElementById("authorVacationModal");
+        if (modal) {
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) window.closeAuthorVacationModal();
+            });
+        }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") window.closeAuthorVacationModal();
+        });
+
+        const obsTarget = document.getElementById("languageButton") || document.documentElement;
+        new MutationObserver(function () {
+            applyVacationTranslation();
+        }).observe(obsTarget, {
+            attributes: true,
+            childList: true,
+            subtree: true,
+            attributeFilter: ["lang"]
+        });
     });
 })();
 </script>
