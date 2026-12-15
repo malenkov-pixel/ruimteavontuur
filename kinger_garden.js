@@ -57,39 +57,79 @@ const gardenTranslations = {
             "«Тёмный купол сегодня особенно уютен. Все огоньки в саду держат строй, как настоящие фигуры на доске.»"
         ],
         tips: [
-            {
-                cat: "astronauts",
-                tag: "🚀 Космонавтам",
-                text: "Перед выходом в открытый космос проверь скафандр, кислород и то, не оставил ли корону на соседнем стуле."
-            },
-            {
-                cat: "astronauts",
-                tag: "🚀 Космонавтам",
-                text: "В невесомости крошки и заметки улетают быстрее, чем кажется — крепи важное на липучку или держи поближе."
-            },
-            {
-                cat: "programmers",
-                tag: "💻 Программистам",
-                text: "Если баг не сдаётся полчаса — сделай шаг назад, перечитай условие и проверь, не перезаписывается ли переменная где-то ниже."
-            },
-            {
-                cat: "programmers",
-                tag: "💻 Программистам",
-                text: "Меняй понемногу и проверяй сразу: маленькие аккуратные шаги всегда спасают от ночной археологии по коду."
-            },
-            {
-                cat: "gardeners",
-                tag: "🌱 Искателям",
-                text: "Даже самому тихому саду нужен свой фонарик. Не обязательно светить на всю галактику — хватит мягкого тепла рядом."
-            }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Космонавтам",
+                    text: "Перед выходом в открытый космос проверь скафандр, кислород и то, не оставил ли корону на соседнем стуле."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Космонавтам",
+                    text: "В невесомости крошки и заметки улетают быстрее, чем кажется — крепи важное на липучку или держи поближе."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Космонавтам",
+                    text: "Не смотри прямо в яркое солнце без защитного фильтра — даже в космической оранжерее глазам нужен бережный свет."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Космонавтам",
+                    text: "Когда проходишь мимо шлюза, притормози на пару секунд: спешка в космосе редко бывает полезной."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Программистам",
+                    text: "Если баг не сдаётся полчаса — сделай шаг назад, перечитай условие и проверь, не перезаписывается ли переменная где-то ниже."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Программистам",
+                    text: "Меняй понемногу и проверяй сразу: маленькие аккуратные шаги всегда спасают от ночной археологии по коду."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Программистам",
+                    text: "Если функция стала слишком длинной, разбей её на понятные куски — так легче найти и ошибку, и лишнюю сложность."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Программистам",
+                    text: "Сохраняй рабочую версию перед смелым экспериментом: спокойный откат лучше паники в полночь."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Искателям",
+                    text: "Даже самому тихому саду нужен свой фонарик. Не обязательно светить на всю галактику — хватит мягкого тепла рядом."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Искателям",
+                    text: "Не все ростки раскрываются мгновенно: иногда достаточно просто полить их вниманием и дать время."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Искателям",
+                    text: "Заглядывай в тихие уголки без цели что-то починить — иногда самая полезная находка это передышка."
+                }
+            ],
         halloweenTips: [
-            {
-                cat: "gardeners",
-                tag: "🎃 Хэллоуин • Искателям",
-                text: "Когда включается сумеречная тема, оранжерея становится тише: прислушайся, вдруг тыква-фонарь подскажет новую идею."
-            }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Хэллоуин • Искателям",
+                    text: "Когда включается сумеречная тема, оранжерея становится тише: прислушайся, вдруг тыква-фонарь подскажет новую идею."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Хэллоуин • Космонавтам",
+                    text: "В тёмную ночь у шлюза держи фонарик включённым — тени у купола любят притворяться загадочными фигурами."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Хэллоуин • Программистам",
+                    text: "Если код в сумеречном режиме ведёт себя как привидение, проверь консоль и область видимости — призраки обычно прячутся там."
+                }
+            ]
     },
     kk: {
         pageTitle: "♛ Патшашының бағы ♛",
@@ -140,29 +180,79 @@ const gardenTranslations = {
             "«Бүгін қараңғы күмбез ерекше жайлы. Бақтағы барлық шамдар сап түзеп тұр.»"
         ],
         tips: [
-            {
-                cat: "astronauts",
-                tag: "🚀 Ғарышкерлерге",
-                text: "Ашық ғарышқа шығар алдында скафандрды, оттегін және тәжді орнында қалдырғаныңызды тексеріңіз."
-            },
-            {
-                cat: "programmers",
-                tag: "💻 Бағдарламашыларға",
-                text: "Қате табылмаса, сәл кідіріп, шартты қайта оқып, айнымалының төменде қайта жазылмағанын тексеріңіз."
-            },
-            {
-                cat: "gardeners",
-                tag: "🌱 Іздеушілерге",
-                text: "Ең тыныш баққа да өз шамы қажет. Бүкіл галактикаға шашу шарт емес, жанындағы жұмсақ жылу да жетеді."
-            }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Ғарышкерлерге",
+                    text: "Ашық ғарышқа шығар алдында скафандрды, оттегін және тәжді орнында қалдырғаныңызды тексеріңіз."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Ғарышкерлерге",
+                    text: "Салмақсыздықта үгінділер мен жазбалар ойлағаннан да тез ұшып кетеді — маңыздысын жақын ұстаңыз немесе бекітіңіз."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Ғарышкерлерге",
+                    text: "Жарқын күнге қорғаныс сүзгісінсіз тіке қарамаңыз — ғарыштық жылыжайда да көзге жұмсақ жарық керек."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Ғарышкерлерге",
+                    text: "Шлюз жанынан өткенде бір сәт баяулаңыз: ғарыштағы асығыстық сирек пайда әкеледі."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Бағдарламашыларға",
+                    text: "Қате табылмаса, сәл кідіріп, шартты қайта оқып, айнымалының төменде қайта жазылмағанын тексеріңіз."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Бағдарламашыларға",
+                    text: "Аз-аздан өзгертіп, бірден тексеріңіз: ұқыпты қадамдар түнгі код қазудан әрқашан құтқарады."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Бағдарламашыларға",
+                    text: "Функция тым ұзарып кетсе, оны түсінікті бөліктерге бөліңіз — қатені де, артық күрделілікті де табу оңай болады."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Бағдарламашыларға",
+                    text: "Батыл тәжірибе алдында жұмыс істейтін нұсқаны сақтап қойыңыз: түн ортасында сабырлы қайтару дүрбелеңнен артық."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Іздеушілерге",
+                    text: "Ең тыныш баққа да өз шамы қажет. Бүкіл галактикаға шашу шарт емес, жанындағы жұмсақ жылу да жетеді."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Іздеушілерге",
+                    text: "Барлық өскін бірден ашыла бермейді: кейде оларға назар аударып, уақыт берсеңіз жеткілікті."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Іздеушілерге",
+                    text: "Бір нәрсені жөндеу мақсатынсыз тыныш бұрыштарға бас сұғыңыз — ең пайдалы олжа кейде жай ғана тынығу."
+                }
+            ],
         halloweenTips: [
-            {
-                cat: "gardeners",
-                tag: "🎃 Хэллоуин • Іздеушілерге",
-                text: "Ымырт тақырыбы қосылғанда жылыжай тыныштала түседі — құлақ түріңіз, бәлкім асқабақ-шам жаңа ой айтар."
-            }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Хэллоуин • Іздеушілерге",
+                    text: "Ымырт тақырыбы қосылғанда жылыжай тыныштала түседі — құлақ түріңіз, бәлкім асқабақ-шам жаңа ой айтар."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Хэллоуин • Ғарышкерлерге",
+                    text: "Қараңғы түнде шлюз маңында шамыңызды қосулы ұстаңыз — күмбез жанындағы көлеңкелер жұмбақ пішінге ұқсағанды жақсы көреді."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Хэллоуин • Бағдарламашыларға",
+                    text: "Ымырт режимінде код елес сияқты мінез көрсетсе, консоль мен көріну аймағын тексеріңіз — елестер көбіне сол жерде тығылады."
+                }
+            ]
     },
     cs: {
         pageTitle: "♛ Kingerova zahrada ♛",
@@ -213,29 +303,79 @@ const gardenTranslations = {
             "„Tmavá kupole je dnes obzvlášť útulná. Všechna světýlka drží stráž jako figurky na šachovnici.“"
         ],
         tips: [
-            {
-                cat: "astronauts",
-                tag: "🚀 Astronautům",
-                text: "Před výstupem do volného prostoru zkontroluj skafandr, kyslík i to, zda koruna nezůstala na židli."
-            },
-            {
-                cat: "programmers",
-                tag: "💻 Programátorům",
-                text: "Když chyba vzdoruje, udělej krok zpět, přečti si zadání a ověř, zda se proměnná nepřepisuje o kus níž."
-            },
-            {
-                cat: "gardeners",
-                tag: "🌱 Hledačům",
-                text: "I tichá zahrada potřebuje vlastní lucernu. Nemusíš rozzářit celou galaxii, stačí jemné teplo nablízku."
-            }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautům",
+                    text: "Před výstupem do volného prostoru zkontroluj skafandr, kyslík i to, zda koruna nezůstala na židli."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautům",
+                    text: "Ve stavu beztíže odletí drobky i poznámky rychleji, než se zdá — důležité věci si připevni nebo měj po ruce."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautům",
+                    text: "Nedívej se přímo do jasného slunce bez ochranného filtru — i ve vesmírném skleníku potřebují oči jemné světlo."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautům",
+                    text: "Když procházíš kolem přechodové komory, na vteřinu zpomal: spěch ve vesmíru se málokdy vyplatí."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programátorům",
+                    text: "Když chyba vzdoruje, udělej krok zpět, přečti si zadání a ověř, zda se proměnná nepřepisuje o kus níž."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programátorům",
+                    text: "Měň po malých částech a hned ověřuj: opatrné kroky tě vždy zachrání před nočním pátráním v kódu."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programátorům",
+                    text: "Když je funkce příliš dlouhá, rozdělit ji na srozumitelné části pomůže najít chybu i zbytečnou složitost."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programátorům",
+                    text: "Před odvážným experimentem si ulož funkční verzi: klidný návrat je lepší než půlnoční panika."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Hledačům",
+                    text: "I tichá zahrada potřebuje vlastní lucernu. Nemusíš rozzářit celou galaxii, stačí jemné teplo nablízku."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Hledačům",
+                    text: "Ne všechny výhonky se otevřou hned: někdy stačí věnovat jim pozornost a dát jim čas."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Hledačům",
+                    text: "Zajdi do tichých koutů bez snahy hned něco opravovat — občas je nejlepším nálezem krátký oddech."
+                }
+            ],
         halloweenTips: [
-            {
-                cat: "gardeners",
-                tag: "🎃 Halloween • Hledačům",
-                text: "Když se zapne šerý motiv, skleník ztichne — zaposlouchej se, třeba dýňová lucerna poradí nový nápad."
-            }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Halloween • Hledačům",
+                    text: "Když se zapne šerý motiv, skleník ztichne — zaposlouchej se, třeba dýňová lucerna poradí nový nápad."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Halloween • Astronautům",
+                    text: "V tmavé noci u přechodové komory nech svítilnu zapnutou — stíny u kupole se rády tváří tajemně."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Halloween • Programátorům",
+                    text: "Když se kód v šerém režimu chová jako duch, zkontroluj konzoli a platnost proměnných — tam se schovává nejčastěji."
+                }
+            ]
     },
     en: {
         pageTitle: "♛ Kinger's Garden ♛",
@@ -286,29 +426,79 @@ const gardenTranslations = {
             "“The dark dome feels extra cozy tonight. Every light in the garden stands ready like chess pieces.”"
         ],
         tips: [
-            {
-                cat: "astronauts",
-                tag: "🚀 Astronauts",
-                text: "Before stepping into open space, check your suit, oxygen, and make sure you didn't leave your crown on a chair."
-            },
-            {
-                cat: "programmers",
-                tag: "💻 Programmers",
-                text: "When a bug refuses to budge, step back, re-read the logic, and check if a variable gets overwritten lower down."
-            },
-            {
-                cat: "gardeners",
-                tag: "🌱 Wanderers",
-                text: "Even a quiet garden needs its own lantern. You don't have to light up the whole galaxy—a gentle glow nearby helps."
-            }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauts",
+                    text: "Before stepping into open space, check your suit, oxygen, and make sure you didn't leave your crown on a chair."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauts",
+                    text: "In zero gravity, crumbs and notes drift away faster than you'd think—secure important things or keep them close."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauts",
+                    text: "Don't stare straight into bright sunlight without a visor filter—even in an orbital conservatory, your eyes need gentle light."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauts",
+                    text: "Pause for a moment near the airlock: rushing in space rarely helps anything go smoother."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmers",
+                    text: "When a bug refuses to budge, step back, re-read the logic, and check if a variable gets overwritten lower down."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmers",
+                    text: "Change a little at a time and test right away: small careful steps save you from midnight code archaeology."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmers",
+                    text: "If a function grows too long, break it into clear pieces—it's easier to spot bugs and extra complexity that way."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmers",
+                    text: "Save a working snapshot before a bold experiment: a calm rollback beats midnight panic."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Wanderers",
+                    text: "Even a quiet garden needs its own lantern. You don't have to light up the whole galaxy—a gentle glow nearby helps."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Wanderers",
+                    text: "Not every sprout opens all at once: sometimes giving it quiet attention and time is all it needs."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Wanderers",
+                    text: "Visit quiet corners without trying to fix anything—sometimes the best discovery is a simple breather."
+                }
+            ],
         halloweenTips: [
-            {
-                cat: "gardeners",
-                tag: "🎃 Halloween • Wanderers",
-                text: "When the twilight theme is on, the conservatory grows stiller—listen closely, the lantern pumpkin might spark an idea."
-            }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Halloween • Wanderers",
+                    text: "When the twilight theme is on, the conservatory grows stiller—listen closely, the lantern pumpkin might spark an idea."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Halloween • Astronauts",
+                    text: "On a dark night near the airlock, keep your flashlight handy—shadows by the dome love playing mysterious shapes."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Halloween • Programmers",
+                    text: "If your code acts like a ghost in twilight mode, check the console and variable scope—that's where phantoms hide."
+                }
+            ]
     },
     de: {
         pageTitle: "♛ Kingers Garten ♛",
@@ -359,29 +549,79 @@ const gardenTranslations = {
             "„Die dunkle Kuppel ist heute besonders gemütlich. Alle Lichter stehen bereit wie Figuren auf dem Brett.“"
         ],
         tips: [
-            {
-                cat: "astronauts",
-                tag: "🚀 Astronauten",
-                text: "Prüfe vor dem Weltraumspaziergang Anzug, Sauerstoff und ob deine Krone nicht auf einem Stuhl liegen blieb."
-            },
-            {
-                cat: "programmers",
-                tag: "💻 Programmierer",
-                text: "Wenn ein Fehler bleibt, tritt einen Schritt zurück, lies die Logik neu und prüfe, ob ein Wert weiter unten überschrieben wird."
-            },
-            {
-                cat: "gardeners",
-                tag: "🌱 Entdecker",
-                text: "Auch ein stiller Garten braucht eine Laterne. Du musst nicht die ganze Galaxie erhellen – ein sanftes Licht reicht."
-            }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauten",
+                    text: "Prüfe vor dem Weltraumspaziergang Anzug, Sauerstoff und ob deine Krone nicht auf einem Stuhl liegen blieb."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauten",
+                    text: "In der Schwerelosigkeit treiben Krümel und Notizen schneller fort als gedacht – halte Wichtiges fest oder griffbereit."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauten",
+                    text: "Blicke nicht ohne Schutzfilter direkt in helles Licht – auch im Weltraumgewächshaus brauchen Augen sanftes Licht."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauten",
+                    text: "Halte an der Schleuse kurz inne: Hektik im All hilft selten weiter."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmierer",
+                    text: "Wenn ein Fehler bleibt, tritt einen Schritt zurück, lies die Logik neu und prüfe, ob ein Wert weiter unten überschrieben wird."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmierer",
+                    text: "Ändere immer nur wenig und teste sofort: kleine saubere Schritte ersparen nächtliche Spurensuche im Code."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmierer",
+                    text: "Wird eine Funktion zu lang, teile sie in klare Abschnitte – so fallen Fehler und unnötige Komplexität schneller auf."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmierer",
+                    text: "Sichere vor einem mutigen Experiment einen funktionierenden Stand: ein ruhiges Zurücksetzen ist besser als Mitternachtspanik."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Entdecker",
+                    text: "Auch ein stiller Garten braucht eine Laterne. Du musst nicht die ganze Galaxie erhellen – ein sanftes Licht reicht."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Entdecker",
+                    text: "Nicht jeder Trieb öffnet sich sofort: manchmal reicht es, ihm Aufmerksamkeit und Zeit zu schenken."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Entdecker",
+                    text: "Schau in ruhige Ecken, ohne gleich etwas reparieren zu wollen – manchmal ist eine kleine Pause der beste Fund."
+                }
+            ],
         halloweenTips: [
-            {
-                cat: "gardeners",
-                tag: "🎃 Halloween • Entdecker",
-                text: "Mit dem Dämmerungsthema wird es im Gewächshaus noch ruhiger – vielleicht flüstert die Kürbislaterne eine Idee."
-            }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Halloween • Entdecker",
+                    text: "Mit dem Dämmerungsthema wird es im Gewächshaus noch ruhiger – vielleicht flüstert die Kürbislaterne eine Idee."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Halloween • Astronauten",
+                    text: "Lass an der Schleuse in dunkler Nacht dein Licht an – Schatten an der Kuppel wirken schnell geheimnisvoll."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Halloween • Programmierer",
+                    text: "Wenn sich dein Code im Dämmermodus wie ein Geist verhält, prüfe Konsole und Gültigkeitsbereich – dort verstecken sie sich."
+                }
+            ]
     },
     fr: {
         pageTitle: "♛ Jardin de Kinger ♛",
@@ -432,29 +672,79 @@ const gardenTranslations = {
             "« Le dôme sombre est particulièrement accueillant ce soir. Toutes les lumières veillent comme des pièces d'échecs. »"
         ],
         tips: [
-            {
-                cat: "astronauts",
-                tag: "🚀 Astronautes",
-                text: "Avant de sortir dans l'espace, vérifie ta combinaison, l'oxygène et assure-toi de ne pas laisser ta couronne sur une chaise."
-            },
-            {
-                cat: "programmers",
-                tag: "💻 Programmeurs",
-                text: "Quand un bug résiste, prends du recul, relis ta logique et vérifie si une variable est écrasée plus bas."
-            },
-            {
-                cat: "gardeners",
-                tag: "🌱 Explorateurs",
-                text: "Même un jardin paisible a besoin de sa lanterne. Pas besoin d'éclairer toute la galaxie, une douce lueur suffit."
-            }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautes",
+                    text: "Avant de sortir dans l'espace, vérifie ta combinaison, l'oxygène et assure-toi de ne pas laisser ta couronne sur une chaise."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautes",
+                    text: "En apesanteur, miettes et notes s'éloignent plus vite qu'on ne le croit — garde l'essentiel à portée ou attaché."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautes",
+                    text: "Ne regarde pas directement le soleil éclatant sans filtre — même dans une serre orbitale, tes yeux aiment la douceur."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautes",
+                    text: "Marque une courte pause près du sas : se précipiter dans l'espace est rarement utile."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmeurs",
+                    text: "Quand un bug résiste, prends du recul, relis ta logique et vérifie si une variable est écrasée plus bas."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmeurs",
+                    text: "Modifie petit à petit et teste aussitôt : des pas soignés évitent l'archéologie nocturne dans le code."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmeurs",
+                    text: "Si une fonction devient trop longue, découpe-la en blocs clairs — tu repéreras plus vite les bugs et la complexité inutile."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmeurs",
+                    text: "Sauvegarde une version stable avant une expérience audacieuse : revenir en arrière calmement vaut mieux que la panique."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Explorateurs",
+                    text: "Même un jardin paisible a besoin de sa lanterne. Pas besoin d'éclairer toute la galaxie, une douce lueur suffit."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Explorateurs",
+                    text: "Toutes les pousses ne s'ouvrent pas d'un coup : parfois il suffit de leur offrir de l'attention et du temps."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Explorateurs",
+                    text: "Explore les coins calmes sans chercher à tout réparer — parfois la meilleure trouvaille est simplement de souffler."
+                }
+            ],
         halloweenTips: [
-            {
-                cat: "gardeners",
-                tag: "🎃 Halloween • Explorateurs",
-                text: "Avec le thème d'Halloween, la serre devient plus calme — écoute bien, la citrouille-lanterne a peut-être une idée."
-            }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Halloween • Explorateurs",
+                    text: "Avec le thème d'Halloween, la serre devient plus calme — écoute bien, la citrouille-lanterne a peut-être une idée."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Halloween • Astronautes",
+                    text: "Par nuit noire près du sas, garde ta lampe allumée — les ombres du dôme aiment prendre des formes mystérieuses."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Halloween • Programmeurs",
+                    text: "Si ton code se comporte en fantôme en mode crépuscule, vérifie la console et la portée des variables."
+                }
+            ]
     },
     es: {
         pageTitle: "♛ Jardín de Kinger ♛",
@@ -505,29 +795,79 @@ const gardenTranslations = {
             "«La cúpula oscura hoy resulta especialmente acogedora. Todas las luces vigilan como piezas en el tablero.»"
         ],
         tips: [
-            {
-                cat: "astronauts",
-                tag: "🚀 Astronautas",
-                text: "Antes de salir al espacio exterior, revisa el traje, el oxígeno y que no hayas dejado la corona en una silla."
-            },
-            {
-                cat: "programmers",
-                tag: "💻 Programadores",
-                text: "Si un error no cede, da un paso atrás, repasa la lógica y mira si alguna variable se sobrescribe más abajo."
-            },
-            {
-                cat: "gardeners",
-                tag: "🌱 Exploradores",
-                text: "Hasta un jardín tranquilo necesita su farol. No hace falta iluminar toda la galaxia; basta un brillo suave."
-            }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautas",
+                    text: "Antes de salir al espacio exterior, revisa el traje, el oxígeno y que no hayas dejado la corona en una silla."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautas",
+                    text: "En ingravidez, las notas y migas se alejan más rápido de lo que parece: sujeta lo importante o tenlo cerca."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautas",
+                    text: "No mires directo al sol intenso sin filtro protector; incluso en un invernadero orbital, la vista agradece la suavidad."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautas",
+                    text: "Detente un segundo junto a la escotilla: correr en el espacio rara vez ayuda."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programadores",
+                    text: "Si un error no cede, da un paso atrás, repasa la lógica y mira si alguna variable se sobrescribe más abajo."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programadores",
+                    text: "Cambia poco a poco y prueba al instante: los pasos ordenados evitan excavar código a medianoche."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programadores",
+                    text: "Si una función se hace muy larga, divídela en partes claras; así encontrarás antes los fallos y lo que sobre."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programadores",
+                    text: "Guarda una versión que funcione antes de un experimento atrevido: volver atrás con calma es mejor que el apuro."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Exploradores",
+                    text: "Hasta un jardín tranquilo necesita su farol. No hace falta iluminar toda la galaxia; basta un brillo suave."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Exploradores",
+                    text: "No todos los brotes se abren al instante: a veces basta darles atención y algo de tiempo."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Exploradores",
+                    text: "Pasa por rincones quietos sin intentar arreglar nada; a veces el mejor hallazgo es tomar aire."
+                }
+            ],
         halloweenTips: [
-            {
-                cat: "gardeners",
-                tag: "🎃 Halloween • Exploradores",
-                text: "Con el modo de Halloween el invernadero se vuelve más sereno: escucha, quizá la calabaza-farol tenga una idea."
-            }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Halloween • Exploradores",
+                    text: "Con el modo de Halloween el invernadero se vuelve más sereno: escucha, quizá la calabaza-farol tenga una idea."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Halloween • Astronautas",
+                    text: "En una noche oscura junto a la escotilla, mantén la linterna encendida: las sombras cerca de la cúpula engañan."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Halloween • Programadores",
+                    text: "Si el código actúa como un fantasma en modo crepúsculo, revisa la consola y el alcance de las variables."
+                }
+            ]
     },
     it: {
         pageTitle: "♛ Giardino di Kinger ♛",
@@ -578,29 +918,79 @@ const gardenTranslations = {
             "«La cupola scura stasera è particolarmente accogliente. Tutte le luci fanno la guardia come pezzi sulla scacchiera.»"
         ],
         tips: [
-            {
-                cat: "astronauts",
-                tag: "🚀 Astronauti",
-                text: "Prima di uscire nello spazio, controlla tuta, ossigeno e di non aver lasciato la corona su una sedia."
-            },
-            {
-                cat: "programmers",
-                tag: "💻 Programmatori",
-                text: "Quando un bug resiste, fai un passo indietro, rileggi la logica e verifica se una variabile viene sovrascritta."
-            },
-            {
-                cat: "gardeners",
-                tag: "🌱 Esploratori",
-                text: "Anche un giardino quieto ha bisogno della sua lanterna. Non serve illuminare l'intera galassia, basta una luce dolce."
-            }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauti",
+                    text: "Prima di uscire nello spazio, controlla tuta, ossigeno e di non aver lasciato la corona su una sedia."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauti",
+                    text: "In assenza di gravità, appunti e briciole volano via più in fretta del previsto: tieni vicino ciò che conta."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauti",
+                    text: "Non fissare la luce intensa senza filtro: anche in una serra orbitale gli occhi apprezzano una luce gentile."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauti",
+                    text: "Fermati un attimo vicino al portello: avere fretta nello spazio aiuta di rado."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmatori",
+                    text: "Quando un bug resiste, fai un passo indietro, rileggi la logica e verifica se una variabile viene sovrascritta."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmatori",
+                    text: "Fai piccole modifiche e provale subito: passi ordinati ti salvano dalle ricerche notturne nel codice."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmatori",
+                    text: "Se una funzione diventa troppo lunga, dividila in parti chiare: è più facile trovare errori e complessità superflua."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmatori",
+                    text: "Salva una versione funzionante prima di un esperimento audace: tornare indietro con calma batte il panico."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Esploratori",
+                    text: "Anche un giardino quieto ha bisogno della sua lanterna. Non serve illuminare l'intera galassia, basta una luce dolce."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Esploratori",
+                    text: "Non tutti i germogli si aprono subito: a volte basta dedicare loro attenzione e lasciare passare un po' di tempo."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Esploratori",
+                    text: "Visita angoli tranquilli senza voler aggiustare nulla: a volte la scoperta migliore è prendersi fiato."
+                }
+            ],
         halloweenTips: [
-            {
-                cat: "gardeners",
-                tag: "🎃 Halloween • Esploratori",
-                text: "Con il tema di Halloween la serra si fa più tranquilla: ascolta, forse la zucca-lanterna ha un'idea."
-            }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Halloween • Esploratori",
+                    text: "Con il tema di Halloween la serra si fa più tranquilla: ascolta, forse la zucca-lanterna ha un'idea."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Halloween • Astronauti",
+                    text: "Nelle notti buie vicino al portello tieni accesa la torcia: le ombre presso la cupola sembrano figure misteriose."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Halloween • Programmatori",
+                    text: "Se il codice sembra un fantasma in modalità crepuscolo, controlla console e visibilità delle variabili."
+                }
+            ]
     },
     pl: {
         pageTitle: "♛ Ogród Kingera ♛",
@@ -651,29 +1041,79 @@ const gardenTranslations = {
             "„Ciemna kopuła jest dziś wyjątkowo przytulna. Wszystkie światełka stoją na straży jak figury na szachownicy.”"
         ],
         tips: [
-            {
-                cat: "astronauts",
-                tag: "🚀 Astronautom",
-                text: "Przed wyjściem w przestrzeń sprawdź skafander, tlen i czy korona nie została na sąsiednim krześle."
-            },
-            {
-                cat: "programmers",
-                tag: "💻 Programistom",
-                text: "Gdy błąd nie daje spokoju, zrób krok w tył, przejrzyj logikę i sprawdź, czy zmienna nie jest nadpisywana niżej."
-            },
-            {
-                cat: "gardeners",
-                tag: "🌱 Poszukiwaczom",
-                text: "Nawet cichy ogród potrzebuje latarni. Nie trzeba oświetlać całej galaktyki — wystarczy łagodny blask obok."
-            }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautom",
+                    text: "Przed wyjściem w przestrzeń sprawdź skafander, tlen i czy korona nie została na sąsiednim krześle."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautom",
+                    text: "W stanie nieważkości notatki i okruszki odlatują szybciej, niż się wydaje — trzymaj ważne rzeczy blisko."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautom",
+                    text: "Nie patrz prosto w jasne światło bez filtra — nawet w kosmicznej oranżerii oczy wolą łagodny blask."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronautom",
+                    text: "Zwolnij na chwilę przy śluzie: pośpiech w kosmosie rzadko pomaga."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programistom",
+                    text: "Gdy błąd nie daje spokoju, zrób krok w tył, przejrzyj logikę i sprawdź, czy zmienna nie jest nadpisywana niżej."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programistom",
+                    text: "Zmieniaj po trochu i sprawdzaj od razu: małe, dokładne kroki chronią przed nocnym przekopywaniem kodu."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programistom",
+                    text: "Jeśli funkcja robi się zbyt długa, podziel ją na czytelne części — łatwiej wyłapać błąd i zbędną złożoność."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programistom",
+                    text: "Zapisz działającą wersję przed odważnym eksperymentem: spokojny powrót jest lepszy niż nocna panika."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Poszukiwaczom",
+                    text: "Nawet cichy ogród potrzebuje latarni. Nie trzeba oświetlać całej galaktyki — wystarczy łagodny blask obok."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Poszukiwaczom",
+                    text: "Nie każdy pęd rozwija się od razu: czasem wystarczy poświęcić mu uwagę i dać trochę czasu."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Poszukiwaczom",
+                    text: "Zaglądaj w spokojne zakątki bez celu naprawiania czegokolwiek — czasem najlepszym odkryciem jest chwila wytchnienia."
+                }
+            ],
         halloweenTips: [
-            {
-                cat: "gardeners",
-                tag: "🎃 Halloween • Poszukiwaczom",
-                text: "Gdy włączony jest motyw Halloween, oranżeria cichnie — wsłuchaj się, może dynia-latarnia podsunie pomysł."
-            }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Halloween • Poszukiwaczom",
+                    text: "Gdy włączony jest motyw Halloween, oranżeria cichnie — wsłuchaj się, może dynia-latarnia podsunie pomysł."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Halloween • Astronautom",
+                    text: "W ciemną noc przy śluzie trzymaj latarkę włączoną — cienie przy kopule lubią udawać tajemnicze kształty."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Halloween • Programistom",
+                    text: "Gdy kod w trybie zmroku zachowuje się jak duch, sprawdź konsolę i zasięg zmiennych — tam często się kryją."
+                }
+            ]
     },
     nl: {
         pageTitle: "♛ Kingers tuin ♛",
@@ -724,29 +1164,79 @@ const gardenTranslations = {
             "“De donkere koepel is vanavond extra knus. Alle lichtjes staan paraat als schaakstukken op het bord.”"
         ],
         tips: [
-            {
-                cat: "astronauts",
-                tag: "🚀 Astronauten",
-                text: "Controleer voor een ruimtewandeling je pak, zuurstof en of je kroon niet op een stoel is blijven liggen."
-            },
-            {
-                cat: "programmers",
-                tag: "💻 Programmeurs",
-                text: "Als een bug blijft dwarsliggen, neem even afstand, lees de logica na en kijk of een variabele lager wordt overschreven."
-            },
-            {
-                cat: "gardeners",
-                tag: "🌱 Ontdekkers",
-                text: "Zelfs een stille tuin heeft een lantaarn nodig. Je hoeft niet het hele heelal te verlichten; zacht licht is genoeg."
-            }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauten",
+                    text: "Controleer voor een ruimtewandeling je pak, zuurstof en of je kroon niet op een stoel is blijven liggen."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauten",
+                    text: "In gewichtloosheid zweven kruimels en briefjes sneller weg dan je denkt — zet belangrijke dingen vast of houd ze dichtbij."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauten",
+                    text: "Kijk niet recht in fel licht zonder filter — ook in een ruimtekas hebben je ogen baat bij zacht licht."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Astronauten",
+                    text: "Doe het even rustig aan bij de luchtsluis: haast in de ruimte helpt zelden."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmeurs",
+                    text: "Als een bug blijft dwarsliggen, neem even afstand, lees de logica na en kijk of een variabele lager wordt overschreven."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmeurs",
+                    text: "Verander kleine stapjes en test meteen: rustige stappen besparen je nachtelijk speurwerk in de code."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmeurs",
+                    text: "Als een functie te lang wordt, splits haar dan in heldere delen — zo vind je sneller fouten en overbodige complexiteit."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Programmeurs",
+                    text: "Bewaar een werkende versie voor een gewaagd experiment: rustig terugdraaien is beter dan paniek om middernacht."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Ontdekkers",
+                    text: "Zelfs een stille tuin heeft een lantaarn nodig. Je hoeft niet het hele heelal te verlichten; zacht licht is genoeg."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Ontdekkers",
+                    text: "Niet elke knop gaat meteen open: soms is wat aandacht en tijd geven al genoeg."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Ontdekkers",
+                    text: "Loop eens langs stille hoekjes zonder iets te willen repareren — soms is even op adem komen de beste vondst."
+                }
+            ],
         halloweenTips: [
-            {
-                cat: "gardeners",
-                tag: "🎃 Halloween • Ontdekkers",
-                text: "Met het Halloweenthema wordt de kas nog stiller — luister goed, misschien fluistert de pompoenlantaarn een idee."
-            }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Halloween • Ontdekkers",
+                    text: "Met het Halloweenthema wordt de kas nog stiller — luister goed, misschien fluistert de pompoenlantaarn een idee."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Halloween • Astronauten",
+                    text: "Houd bij de luchtsluis in het donker je zaklamp aan — schaduwen bij de koepel lijken al snel geheimzinnig."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Halloween • Programmeurs",
+                    text: "Als je code zich in de schemerstand als een spook gedraagt, check dan console en bereik van variabelen."
+                }
+            ]
     },
     uk: {
         pageTitle: "♛ Сад Корольора ♛",
@@ -797,13 +1287,79 @@ const gardenTranslations = {
             "«Темний купол сьогодні особливо затишний. Усі вогники тримають стрій, як фігури на шахівниці.»"
         ],
         tips: [
-            { cat: "astronauts", tag: "🚀 Космонавтам", text: "Перед виходом у відкритий космос перевір скафандр, кисень і чи не залишилася корона на сусідньому стільці." },
-            { cat: "programmers", tag: "💻 Програмістам", text: "Якщо баг не піддається, зроби крок назад, перечитай умову й перевір, чи не перезаписується змінна нижче." },
-            { cat: "gardeners", tag: "🌱 Шукачам", text: "Навіть тихому саду потрібен власний ліхтарик. Не обов'язково освітлювати всю галактику — достатньо м'якого тепла поруч." }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Космонавтам",
+                    text: "Перед виходом у відкритий космос перевір скафандр, кисень і чи не залишилася корона на сусідньому стільці."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Космонавтам",
+                    text: "У невагомості крихти та нотатки відлітають швидше, ніж здається — тримай важливе поруч або закріпи."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Космонавтам",
+                    text: "Не дивися прямо в яскраве сонце без захисного фільтра — навіть у космічній оранжереї очам потрібне м'яке світло."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Космонавтам",
+                    text: "Проходячи повз шлюз, пригальмуй на мить: поспіх у космосі рідко буває корисним."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Програмістам",
+                    text: "Якщо баг не піддається, зроби крок назад, перечитай умову й перевір, чи не перезаписується змінна нижче."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Програмістам",
+                    text: "Змінюй потроху й перевіряй одразу: акуратні кроки завжди рятують від нічних пошуків у коді."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Програмістам",
+                    text: "Якщо функція стала надто довгою, розбий її на зрозумілі частини — так легше помітити помилку й зайву складність."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Програмістам",
+                    text: "Зберігай робочу версію перед сміливим експериментом: спокійний відкат кращий за опівнічну паніку."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Шукачам",
+                    text: "Навіть тихому саду потрібен власний ліхтарик. Не обов'язково освітлювати всю галактику — достатньо м'якого тепла поруч."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Шукачам",
+                    text: "Не всі паростки розкриваються миттєво: інколи достатньо приділити їм увагу й дати трохи часу."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Шукачам",
+                    text: "Зазирай у тихі куточки без мети щось полагодити — інколи найкраща знахідка це перепочинок."
+                }
+            ],
         halloweenTips: [
-            { cat: "gardeners", tag: "🎃 Хелловін • Шукачам", text: "Коли ввімкнена зимова тема, оранжерея стає тихішою: прислухайся — можливо, гарбузова ліхтарня підкаже нову ідею." }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Хелловін • Шукачам",
+                    text: "Коли ввімкнена сутінкова тема, оранжерея стає тихішою: прислухайся — можливо, гарбузова ліхтарня підкаже нову ідею."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Хелловін • Космонавтам",
+                    text: "У темну ніч біля шлюзу тримай ліхтарик увімкненим — тіні біля купола люблять прикидатися загадковими фігурами."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Хелловін • Програмістам",
+                    text: "Якщо код у сутінковому режимі поводиться як привид, перевір консоль та область видимості — привиди зазвичай там."
+                }
+            ]
     },
     bg: {
         pageTitle: "♛ Градината на Кингър ♛",
@@ -854,13 +1410,79 @@ const gardenTranslations = {
             "«Мрачният купол е особено уютен тази вечер. Всички светлинки пазят ред като шахматни фигури.»"
         ],
         tips: [
-            { cat: "astronauts", tag: "🚀 За астронавти", text: "Преди излизане в космоса проверете скафандъра, кислорода и дали сте оставили короната на стол." },
-            { cat: "programmers", tag: "💻 За програмисти", text: "Когато дадена грешка не се поддава, направете крачка назад, препрочетете условието и проверете дали променливата се презаписва по-надолу." },
-            { cat: "gardeners", tag: "🌱 За откриватели", text: "Дори тихата градина има нужда от фенерче. Не е нужно да осветяваш цялата галактика — достатъчна е нежна светлина." }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 За астронавти",
+                    text: "Преди излизане в космоса проверете скафандъра, кислорода и дали сте оставили короната на стол."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 За астронавти",
+                    text: "В безтегловност трохите и бележките отлитат по-бързо, отколкото изглежда — дръж важното близо или го закрепи."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 За астронавти",
+                    text: "Не гледайте право в ярката светлина без защитен филтър — дори в космическата оранжерия очите се нуждаят от нежна светлина."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 За астронавти",
+                    text: "Когато минавате покрай шлюза, забавете за миг: прибързването в космоса рядко помага."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 За програмисти",
+                    text: "Когато дадена грешка не се поддава, направете крачка назад, препрочетете условието и проверете дали променливата се презаписва по-надолу."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 За програмисти",
+                    text: "Променяйте по малко и проверявайте веднага: малките подредени стъпки спасяват от нощно ровене в кода."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 За програмисти",
+                    text: "Ако една функция стане прекалено дълга, разделете я на ясни части — така по-лесно се откриват грешки и излишна сложност."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 За програмисти",
+                    text: "Запазете работеща версия преди смел експеримент: спокойното връщане назад е по-добро от среднощна паника."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 За откриватели",
+                    text: "Дори тихата градина има нужда от фенерче. Не е нужно да осветяваш цялата галактика — достатъчна е нежна светлина."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 За откриватели",
+                    text: "Не всички стръкове се разтварят веднага: понякога е достатъчно да им дадеш внимание и малко време."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 За откриватели",
+                    text: "Надниквай в тихите кътчета без цел да поправяш нещо — понякога най-ценната находка е кратка почивка."
+                }
+            ],
         halloweenTips: [
-            { cat: "gardeners", tag: "🎃 Хелоуин • За откриватели", text: "Когато е включена зимната тема, оранжерията става по-тиха — слушай внимателно, може тиквата-фенер да подсказва нова идея." }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Хелоуин • За откриватели",
+                    text: "Когато е включена здрачната тема, оранжерията става по-тиха — слушай внимателно, може тиквата-фенер да подсказва нова идея."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Хелоуин • За астронавти",
+                    text: "В тъмна нощ до шлюза дръжте фенерчето включено — сенките край купола обичат да приемат загадъчни очертания."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Хелоуин • За програмисти",
+                    text: "Ако кодът в здрачен режим се държи като призрак, проверете конзолата и обхвата на променливите."
+                }
+            ]
     },
     mn: {
         pageTitle: "♛ Кингерийн цэцэрлэг ♛",
@@ -911,13 +1533,79 @@ const gardenTranslations = {
             "«Өнөөдөр харанхуй дэнлүү ялангуяа тав тухтай харагдана. Цэцэрлэгийн бүх дэнлүү шатрын дүрс мэт эргэж байна.»"
         ],
         tips: [
-            { cat: "astronauts", tag: "🚀 Сансрын нисэгчдэд", text: "Нээлттэй орон зайд гарахаасаа өмнө скафандр, хүчилтөрөгчөө шалгаад титэмээ хөршийн сандалд үлдээсэн эсэхээ шалгаарай." },
-            { cat: "programmers", tag: "💻 Программистуудад", text: "Алдаа намгархахгүй бол нэг алхам ухраад нөхцөлийг дахин уншаад хувьсагч дор талд дахин бичигдэж буй эсэхийг шалга." },
-            { cat: "gardeners", tag: "🌱 Нээлт хийгчдэд", text: "Чимээгүй цэцэрлэг ч өөрийн дэнлүүтэй. Бүх галактикаг гэрэлтүүлэх шаардлагагүй — ойролцоох зөөлөн гэрэл хангалттай." }
-        ],
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Сансрын нисэгчдэд",
+                    text: "Нээлттэй орон зайд гарахаасаа өмнө скафандр, хүчилтөрөгчөө шалгаад титэмээ хөршийн сандалд үлдээсэн эсэхээ шалгаарай."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Сансрын нисэгчдэд",
+                    text: "Жингүйдлийн үед тэмдэглэл, жижиг зүйлс төсөөлснөөс хурдан хөвөн одно — чухлыг нь ойр байлгаж бэхлээрэй."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Сансрын нисэгчдэд",
+                    text: "Хурц гэрэл рүү хамгаалалтгүйгээр эгц ширтэж болохгүй — сансрын оранжерейд ч нүдэнд зөөлөн гэрэл хэрэгтэй."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🚀 Сансрын нисэгчдэд",
+                    text: "Шлюзийн дэргэдүүр өнгөрөхдөө хэсэг удаашир: сансарт яарах нь ховор тус болдог."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Программистуудад",
+                    text: "Алдаа намгархахгүй бол нэг алхам ухраад нөхцөлийг дахин уншаад хувьсагч дор талд дахин бичигдэж буй эсэхийг шалга."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Программистуудад",
+                    text: "Бага багаар өөрчилж шууд шалгаарай: нямбай алхмууд шөнө дунд код ухахаас үргэлж авардаг."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Программистуудад",
+                    text: "Функц хэт урт болбол ойлгомжтой хэсгүүдэд хуваа — алдаа болон илүү төвөгшил амархан олдоно."
+                },
+                {
+                    cat: "programmers",
+                    tag: "💻 Программистуудад",
+                    text: "Зоригтой туршилтын өмнө ажиллаж буй хувилбарыг хадгал: тайван буцаах нь шөнө дундын сандралаас дээр."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Нээлт хийгчдэд",
+                    text: "Чимээгүй цэцэрлэг ч өөрийн дэнлүүтэй. Бүх галактикаг гэрэлтүүлэх шаардлагагүй — ойролцоох зөөлөн гэрэл хангалттай."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Нээлт хийгчдэд",
+                    text: "Нахиа бүр тэр даруй дэлгэрдэггүй: заримдаа анхаарал хандуулж, бага зэрэг хугацаа өгөхөд л хангалттай."
+                },
+                {
+                    cat: "gardeners",
+                    tag: "🌱 Нээлт хийгчдэд",
+                    text: "Ямар нэг зүйл засах зорилгогүйгээр чимээгүй булангаар шагай — заримдаа хамгийн сайн олдвор бол амсхийх юм."
+                }
+            ],
         halloweenTips: [
-            { cat: "gardeners", tag: "🎃 Хэллоуин • Нээлт хийгчдэд", text: "Өвлийн загвар асаалттай үед оранжерей чимээгүй болно: хулуу дэнлүү шинэ санаа өгөх үү гэдгийг анзаараарай." }
-        ]
+                {
+                    cat: "gardeners",
+                    tag: "🎃 Хэллоуин • Нээлт хийгчдэд",
+                    text: "Бүрэнхий загвар асаалттай үед оранжерей чимээгүй болно: хулуу дэнлүү шинэ санаа өгөх үү гэдгийг анзаараарай."
+                },
+                {
+                    cat: "astronauts",
+                    tag: "🎃 Хэллоуин • Сансрын нисэгчдэд",
+                    text: "Харанхуй шөнө шлюзийн дэргэд дэнлүүгээ асаалттай байлгаарай — бөмбөгөрийн сүүдэр нууцлаг дүрс шиг харагддаг."
+                },
+                {
+                    cat: "programmers",
+                    tag: "🎃 Хэллоуин • Программистуудад",
+                    text: "Бүрэнхий горимд код сүнс шиг аашилбал консоль болон хувьсагчийн хүрээг шалгаарай — тэнд нуугддаг."
+                }
+            ]
     }
 };
 

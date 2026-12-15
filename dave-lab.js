@@ -116,7 +116,7 @@ function showExperiment(objectId) {
         cs: ["„", "“"],
         en: ["“", "”"],
         de: ["„", "“"],
-        fr: ["« ", " »"],
+        fr: ["« ", " »"],
         es: ["«", "»"],
         it: ["«", "»"],
         pl: ["„", "”"],
@@ -1490,3 +1490,137 @@ const daveLabExtraNewLangs = {
         mn: "🌻 Галзуу Дэйвийн лаборатори · Сансар Дэйвд хараахан бэлэн биш байна."
     }
 };
+
+/* ========================================
+   🇰🇿 ОФОРМЛЕНИЕ КО ДНЮ НЕЗАВИСИМОСТИ (16 ДЕКАБРЯ)
+======================================== */
+(function () {
+    const dec16Texts = {
+        ru: "16 декабря — С Днём независимости Казахстана!",
+        kk: "16 желтоқсан — Қазақстанның Тәуелсіздік күні құтты болсын!",
+        cs: "16. prosince — Šťastný Den nezávislosti Kazachstánu!",
+        en: "December 16 — Happy Independence Day of Kazakhstan!",
+        de: "16. Dezember — Alles Gute zum Unabhängigkeitstag Kasachstans!",
+        fr: "16 décembre — Joyeux Jour de l'Indépendance du Kazakhstan !",
+        es: "16 de diciembre — ¡Feliz Día de la Independencia de Kazajistán!",
+        it: "16 dicembre — Buona Festa dell'Indipendenza del Kazakistan!",
+        pl: "16 grudnia — Szczęśliwego Dnia Niepodległości Kazachstanu!",
+        nl: "16 december — Fijne Onafhankelijkheidsdag van Kazachstan!",
+        uk: "16 грудня — З Днем незалежності Казахстану!",
+        bg: "16 декември — Честит Ден на независимостта на Казахстан!",
+        mn: "12-р сарын 16 — Казахстаны Тусгаар тогтнолын өдрийн мэнд!"
+    };
+
+    function isDec16Today() {
+        const now = new Date();
+        return now.getMonth() === 11 && now.getDate() === 16;
+    }
+
+    function resolveLabLang() {
+        const params = new URLSearchParams(window.location.search);
+        const raw =
+            window.daveLabLanguage ||
+            window.currentLanguage ||
+            params.get("lang") ||
+            localStorage.getItem("siteLanguage") ||
+            document.documentElement.getAttribute("lang") ||
+            "ru";
+        const code = String(raw).toLowerCase().split("-")[0];
+        return Object.prototype.hasOwnProperty.call(dec16Texts, code) ? code : "ru";
+    }
+
+    function ensureDec16Styles() {
+        if (document.getElementById("daveLabDec16Style")) return;
+        const style = document.createElement("style");
+        style.id = "daveLabDec16Style";
+        style.textContent = `
+            body.ind-dec16-lab-active {
+                background-image:
+                    radial-gradient(circle at 15% 15%, rgba(0, 175, 202, 0.28), transparent 42%),
+                    radial-gradient(circle at 85% 20%, rgba(255, 213, 0, 0.22), transparent 45%),
+                    linear-gradient(180deg, #07233b 0%, #093554 55%, #051829 100%) !important;
+            }
+            body.ind-dec16-lab-active #garden-board {
+                border-color: rgba(255, 213, 0, 0.85) !important;
+                box-shadow: 0 0 24px rgba(0, 175, 202, 0.35), inset 0 0 18px rgba(255, 213, 0, 0.14) !important;
+            }
+            body.ind-dec16-lab-active .garden-cell {
+                border-color: rgba(255, 213, 0, 0.35) !important;
+            }
+            body.ind-dec16-lab-active .space-card,
+            body.ind-dec16-lab-active #experiment-panel,
+            body.ind-dec16-lab-active .plant-choice {
+                border-color: rgba(255, 213, 0, 0.65) !important;
+                box-shadow: 0 8px 22px rgba(0, 175, 202, 0.2) !important;
+            }
+            .dave-lab-dec16-banner {
+                display: none;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                margin: 12px auto 16px;
+                padding: 9px 18px;
+                max-width: 780px;
+                border-radius: 999px;
+                border: 1.5px solid rgba(255, 213, 0, 0.88);
+                background: linear-gradient(90deg, rgba(0, 175, 202, 0.3), rgba(255, 213, 0, 0.22), rgba(0, 175, 202, 0.3));
+                color: #fff3a1;
+                font-size: 0.96rem;
+                font-weight: 700;
+                text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+            }
+            body.ind-dec16-lab-active .dave-lab-dec16-banner {
+                display: flex;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function ensureDec16Banner() {
+        if (document.getElementById("daveLabDec16Banner")) return;
+        const banner = document.createElement("div");
+        banner.id = "daveLabDec16Banner";
+        banner.className = "dave-lab-dec16-banner";
+        banner.setAttribute("role", "status");
+        banner.innerHTML = `
+            <span aria-hidden="true">☀</span>
+            <span id="daveLabDec16BannerText"></span>
+            <span aria-hidden="true">✦</span>
+        `;
+        const board = document.getElementById("garden-board");
+        const mainEl = document.querySelector("main") || document.body;
+        if (board && board.parentNode) {
+            board.parentNode.insertBefore(banner, board);
+        } else {
+            mainEl.prepend(banner);
+        }
+    }
+
+    function updateDec16BannerText() {
+        const el = document.getElementById("daveLabDec16BannerText");
+        if (!el) return;
+        const lang = resolveLabLang();
+        el.textContent = dec16Texts[lang] || dec16Texts.ru;
+    }
+
+    window.setDaveLabDec16Theme = function (active) {
+        ensureDec16Styles();
+        ensureDec16Banner();
+        document.body.classList.toggle("ind-dec16-lab-active", Boolean(active));
+        document.body.classList.toggle("ind-dec16-active", Boolean(active));
+        updateDec16BannerText();
+    };
+
+    function bootDec16Lab() {
+        if (isDec16Today()) {
+            window.setDaveLabDec16Theme(true);
+        }
+        window.addEventListener("storage", updateDec16BannerText);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootDec16Lab);
+    } else {
+        bootDec16Lab();
+    }
+})();
