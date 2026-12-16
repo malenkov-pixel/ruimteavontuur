@@ -1164,7 +1164,7 @@
 <script src="script.js"></script>
 <script src="halloween-decorations.js"></script>
 <script src="dec16-independence.js"></script>
-
+<script src="site-texts.js"></script>
 <script>
 (() => {
     const labelToCode = {
@@ -1247,6 +1247,47 @@
         }
     };
 
+    const PLANET_KEY_BY_RU = {
+        "Меркурий": "mercury",
+        "Венера": "venus",
+        "Земля": "earth",
+        "Марс": "mars",
+        "Юпитер": "jupiter",
+        "Сатурн": "saturn",
+        "Уран": "uranus",
+        "Нептун": "neptune",
+        "Плутон": "pluto"
+    };
+
+    const MOON_KEY_BY_RU = {
+        "Луна": "moon",
+        "Фобос": "phobos",
+        "Деймос": "deimos",
+        "Ио": "io",
+        "Европа": "europa",
+        "Ганимед": "ganymede",
+        "Каллисто": "callisto",
+        "Титан": "titan",
+        "Энцелад": "enceladus",
+        "Тритон": "triton"
+    };
+
+    const langMetaMap = {
+        ru: { label: "Русский", flag: "images/russia.png" },
+        kk: { label: "Қазақша", flag: "images/kazakhstan.png" },
+        cs: { label: "Čeština", flag: "images/czechia.png" },
+        en: { label: "English", flag: "images/usa.png" },
+        de: { label: "Deutsch", flag: "images/germany.png" },
+        fr: { label: "Français", flag: "images/france.png" },
+        es: { label: "Español", flag: "images/spain.jpg" },
+        it: { label: "Italiano", flag: "images/italy.jpg" },
+        pl: { label: "Polski", flag: "images/poland.png" },
+        nl: { label: "Nederlands", flag: "images/netherlands.png" },
+        uk: { label: "Українська", flag: "images/ukraine.jpg" },
+        bg: { label: "Български", flag: "images/Bulgaria.jpg" },
+        mn: { label: "Монгол", flag: "images/Mongolia.jpg" }
+    };
+
     function detectLang() {
         const urlLang = new URLSearchParams(window.location.search).get("lang");
         const btn = document.getElementById("languageButton");
@@ -1254,6 +1295,22 @@
         const htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
         const code = (urlLang || labelToCode[btnText] || window.currentLanguage || htmlLang || "ru").toLowerCase().slice(0, 2);
         return Object.prototype.hasOwnProperty.call(jaxLabelMap, code) ? code : "ru";
+    }
+
+    function updateLanguageButtonDisplay(lang) {
+        const meta = langMetaMap[lang];
+        const btn = document.getElementById("languageButton");
+        if (!meta || !btn) return;
+        const img = btn.querySelector("img");
+        if (img) {
+            img.src = meta.flag;
+            img.alt = meta.label;
+        }
+        Array.from(btn.childNodes).forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+                node.textContent = " " + meta.label;
+            }
+        });
     }
 
     function applySansText(lang) {
@@ -1271,6 +1328,48 @@
             frag.appendChild(p);
         });
         linesEl.replaceChildren(frag);
+    }
+
+    function applyIndexTextsFromDict(lang) {
+        if (typeof window.getSiteText !== "function") return;
+        const indexData = window.getSiteText("index", lang);
+        if (!indexData) return;
+
+        const moonsTitle = document.getElementById("moonsTitle");
+        const moonsDesc = document.getElementById("moonsDescription");
+        if (moonsTitle && indexData.moonsHeading) moonsTitle.textContent = indexData.moonsHeading;
+        if (moonsDesc && indexData.moonsSubtitle) moonsDesc.textContent = indexData.moonsSubtitle;
+
+        if (indexData.planets) {
+            Object.entries(PLANET_KEY_BY_RU).forEach(([ruKey, slug]) => {
+                const item = indexData.planets[slug];
+                if (!item) return;
+                const titleEl = document.getElementById(`planet-title-${slug}`);
+                const descEl = document.getElementById(`planet-desc-${slug}`);
+                if (titleEl) titleEl.textContent = item.name;
+                if (descEl) descEl.textContent = item.desc;
+                const card = document.querySelector(`.planet-card[data-planet="${ruKey}"]`);
+                const img = card ? card.querySelector("img") : null;
+                if (img) img.alt = item.name;
+            });
+        }
+
+        if (indexData.moons) {
+            Object.entries(MOON_KEY_BY_RU).forEach(([ruKey, slug]) => {
+                const item = indexData.moons[slug];
+                if (!item) return;
+                const card = document.querySelector(`.moon-card[data-moon="${ruKey}"]`);
+                if (!card) return;
+                const iconEl = card.querySelector(".moon-icon");
+                const h3El = card.querySelector("h3");
+                const pEl = card.querySelector("p");
+                const imgEl = card.querySelector("img");
+                if (iconEl && item.icon) iconEl.textContent = item.icon;
+                if (h3El) h3El.textContent = item.name;
+                if (pEl) pEl.textContent = item.desc;
+                if (imgEl) imgEl.alt = item.name;
+            });
+        }
     }
 
     function syncAllUiLang() {
@@ -1293,6 +1392,7 @@
         if (cEl) cEl.textContent = vac.close;
 
         applySansText(lang);
+        applyIndexTextsFromDict(lang);
 
         const now = new Date();
         const isDec16 = now.getMonth() === 11 && now.getDate() === 16;
@@ -1348,12 +1448,19 @@
         window.__closeFloatingLangMenu = () => setOpen(false);
     }
 
+    window.addEventListener("site:langchange", (e) => {
+        const nextLang = e?.detail?.lang || detectLang();
+        updateLanguageButtonDisplay(nextLang);
+        syncAllUiLang();
+    });
+
     const origChangeLanguage = window.changeLanguage;
     window.changeLanguage = function (lang, ...args) {
+        if (lang) window.currentLanguage = lang;
         if (typeof origChangeLanguage === "function") {
             origChangeLanguage.apply(this, [lang, ...args]);
         }
-        if (lang) window.currentLanguage = lang;
+        if (lang) updateLanguageButtonDisplay(lang);
         if (typeof window.__closeFloatingLangMenu === "function") {
             window.__closeFloatingLangMenu();
         }

@@ -4485,3 +4485,308 @@ body.ind-dec16-active *::-webkit-scrollbar-thumb {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
+body.winter-mode .ny-frozen-wrap.atlas-achievements-complete,
+body.winter-theme .ny-frozen-wrap.atlas-achievements-complete,
+html.winter-mode .ny-frozen-wrap.atlas-achievements-complete,
+html.winter-theme .ny-frozen-wrap.atlas-achievements-complete {
+    display: inline-flex !important;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-primary: #0b0f29;
+  --bg-secondary: #151c44;
+  --bg-card: rgba(255, 255, 255, 0.07);
+  --border-card: rgba(255, 255, 255, 0.16);
+  --text-main: #f4f7ff;
+  --text-muted: #b8c2e6;
+  --accent: #6c8cff;
+  --accent-hover: #89a4ff;
+  --badge-bg: #29387a;
+  --modal-bg: #12183b;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top, var(--bg-secondary), var(--bg-primary) 72%);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.5;
+  padding: 24px 16px 64px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Темы оформления */
+body.theme-halloween {
+  --bg-primary: #1a0b1e;
+  --bg-secondary: #311229;
+  --bg-card: rgba(255, 136, 0, 0.08);
+  --border-card: rgba(255, 136, 0, 0.25);
+  --accent: #ff7b00;
+  --accent-hover: #ff9933;
+  --badge-bg: #5c2400;
+  --modal-bg: #240e24;
+}
+
+body.theme-winter {
+  --bg-primary: #091d36;
+  --bg-secondary: #123861;
+  --bg-card: rgba(180, 228, 255, 0.09);
+  --border-card: rgba(180, 228, 255, 0.24);
+  --accent: #68d4ff;
+  --accent-hover: #97e2ff;
+  --badge-bg: #194d7a;
+  --modal-bg: #0e2847;
+}
+
+body.theme-dec16 {
+  --bg-primary: #111638;
+  --bg-secondary: #222966;
+  --bg-card: rgba(255, 214, 102, 0.09);
+  --border-card: rgba(255, 214, 102, 0.28);
+  --accent: #ffd166;
+  --accent-hover: #ffe08a;
+  --badge-bg: #3d356b;
+  --modal-bg: #181f4d;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Экран приветствия */
+.welcome-screen {
+  max-width: 760px;
+  margin: 80px auto;
+  padding: 40px 28px;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.welcome-screen h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin-bottom: 14px;
+}
+
+.welcome-screen p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+}
+
+.start-btn,
+.close-btn {
+  background: var(--accent);
+  color: #090d1f;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.start-btn:hover,
+.close-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+/* Основной контейнер */
+.main-content {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.site-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.site-header h1 {
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.language-picker,
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+.controls-bar select {
+  background: var(--modal-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.95rem;
+}
+
+/* Навигация по разделам */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.nav-btn {
+  text-decoration: none;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Кнопки объявлений */
+.announcements-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.announcement-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.announcement-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.announcement-btn small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* Секции и сетки карточек */
+.section-block {
+  margin-bottom: 36px;
+}
+
+.section-block h2 {
+  font-size: 1.45rem;
+  margin-bottom: 16px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  padding: 18px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* Модальные окна */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 20, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-content {
+  max-width: 520px;
+  width: 100%;
+  background: var(--modal-bg);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content .badge {
+  display: inline-block;
+  background: var(--badge-bg);
+  color: var(--text-main);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.modal-content h3 {
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}

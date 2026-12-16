@@ -10,7 +10,62 @@
     <link rel="stylesheet" href="winter-theme.css">
     <link rel="stylesheet" href="space-atlas.css">
 </head>
+<script>
+(() => {
+    const STORAGE_KEY = "pomniAtlasAchievementsComplete";
 
+    function markAtlasAchievementsComplete() {
+        try {
+            localStorage.setItem(STORAGE_KEY, "true");
+        } catch (_) {}
+
+        const wrap = document.getElementById("newYearCtaWrap");
+        if (wrap) {
+            wrap.classList.add("atlas-achievements-complete");
+        }
+    }
+
+    function checkDomAchievements() {
+        const achEl = document.getElementById("achievement");
+        const progressEl = document.getElementById("progress");
+        const quizEl = document.getElementById("quiz-feedback");
+        const bossEl = document.getElementById("boss-feedback");
+
+        const achUnlocked = Boolean(
+            achEl &&
+            (!achEl.hidden && achEl.style.display !== "none" && (achEl.textContent || "").trim().length > 0)
+        );
+
+        const progText = progressEl ? (progressEl.textContent || "") : "";
+        const progMatch = progText.match(/(\d+)\s*(?:из|\/|of)\s*(\d+)/i);
+        const progDone = progMatch ? Number(progMatch[1]) >= Number(progMatch[2]) && Number(progMatch[2]) > 0 : false;
+
+        const quizWon = Boolean(quizEl && /побед|отлично|пройден|win|complete|100%/i.test(quizEl.textContent || ""));
+        const bossWon = Boolean(bossEl && /побед|победил|одол|win|defeat/i.test(bossEl.textContent || ""));
+
+        if (achUnlocked || (progDone && (quizWon || bossWon))) {
+            markAtlasAchievementsComplete();
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        checkDomAchievements();
+
+        const observer = new MutationObserver(checkDomAchievements);
+        ["achievement", "progress", "quiz-content", "boss-arena"].forEach((id) => {
+            const target = document.getElementById(id);
+            if (target) {
+                observer.observe(target, {
+                    childList: true,
+                    subtree: true,
+                    attributes: true,
+                    characterData: true
+                });
+            }
+        });
+    });
+})();
+</script>
 <body class="space-atlas-page">
 
     <header>

@@ -1565,3 +1565,72 @@ html[lang="mn"] #space-boss::before {
 html[lang="mn"] body.halloween-theme #space-boss::before {
     content: "☠ СҮНСНИЙ ТУЛААНЫ ТАЛБАР • АЮУЛ ☠";
 }
+html[lang="ru"] #space-boss::before {
+    content: "ВНИМАНИЕ • АРЕНА БОССА";
+}
+html[lang="ru"] body.halloween-theme #space-boss::before {
+    content: "☠ ПРИЗРАЧНАЯ АРЕНА • ОПАСНОСТЬ ☠";
+}
+
+html[lang="kk"] #space-boss::before {
+    content: "НАЗАР АУДАРЫҢЫЗ • БОСС АРЕНАСЫ";
+}
+html[lang="kk"] body.halloween-theme #space-boss::before {
+    content: "☠ ЕЛЕС АРЕНАСЫ • ҚАУІП ☠";
+}
+
+html[lang="cs"] #space-boss::before {
+    content: "VAROVÁNÍ • ARÉNA BOSSE";
+}
+html[lang="cs"] body.halloween-theme #space-boss::before {
+    content: "☠ STRAŠIDELNÁ ARÉNA • NEBEZPEČÍ ☠";
+}
+
+html[lang="en"] #space-boss::before {
+    content: "WARNING • BOSS ARENA";
+}
+html[lang="en"] body.halloween-theme #space-boss::before {
+    content: "☠ HAUNTED ARENA • DANGER ☠";
+}
+
+html[lang="de"] #space-boss::before {
+    content: "WARNUNG • BOSS-ARENA";
+}
+html[lang="de"] body.halloween-theme #space-boss::before {
+    content: "☠ SPUK-ARENA • GEFAHR ☠";
+}
+
+html[lang="fr"] #space-boss::before {
+    content: "ATTENTION • ARÈNE DU BOSS";
+}
+html[lang="fr"] body.halloween-theme #space-boss::before {
+    content: "☠ ARÈNE HANTÉE • DANGER ☠";
+}
+
+html[lang="es"] #space-boss::before {
+    content: "ADVERTENCIA • ARENA DEL JEFE";
+}
+html[lang="es"] body.halloween-theme #space-boss::before {
+    content: "☠ ARENA EMBRUJADA • PELIGRO ☠";
+}
+
+html[lang="it"] #space-boss::before {
+    content: "ATTENZIONE • ARENA DEL BOSS";
+}
+html[lang="it"] body.halloween-theme #space-boss::before {
+    content: "☠ ARENA INFESTATA • PERICOLO ☠";
+}
+
+html[lang="pl"] #space-boss::before {
+    content: "UWAGA • ARENA BOSSA";
+}
+html[lang="pl"] body.halloween-theme #space-boss::before {
+    content: "☠ NAWIEDZONA ARENA • NIEBEZPIECZEŃSTWO ☠";
+}
+
+html[lang="nl"] #space-boss::before {
+    content: "WAARSCHUWING • BAAS-ARENA";
+}
+html[lang="nl"] body.halloween-theme #space-boss::before {
+    content: "☠ SPOOKARENA • GEVAAR ☠";
+}
