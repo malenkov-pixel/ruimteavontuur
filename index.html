@@ -1003,12 +1003,6 @@
             Исследуй спутники Солнечной системы и узнай больше о космических мирах.
         </p>
 
-        <!-- 🌙 Декор спутников -->
-        <div class="halloween-scene moons-halloween-scene" aria-hidden="true">
-            <img src="images/natural_skull.jpg" class="moons-skull-left" alt="">
-            <img src="images/spooky.jpg" class="moons-pumpkin-right" alt="">
-        </div>
-
         <div class="moon-list">
 
             <div class="moon-card" data-moon="Луна" onclick="showMoon('Луна')">
@@ -1211,7 +1205,62 @@
         mn: "12-р сарын 16 — Тусгаар тогтнолын өдрийн мэнд!"
     };
 
-const sansData = {
+    const moonsSectionData = {
+        ru: {
+            title: "🌙 Спутники планет",
+            desc: "Исследуй спутники Солнечной системы и узнай больше о космических мирах."
+        },
+        kk: {
+            title: "🌙 Ғаламшарлардың серіктері",
+            desc: "Күн жүйесінің серіктерін зерттеп, ғарыш әлемдері туралы көбірек біл."
+        },
+        cs: {
+            title: "🌙 Měsíce planet",
+            desc: "Prozkoumej měsíce Sluneční soustavy a zjisti víc o kosmických světech."
+        },
+        en: {
+            title: "🌙 Moons of the Planets",
+            desc: "Explore the moons of the Solar System and learn more about cosmic worlds."
+        },
+        de: {
+            title: "🌙 Monde der Planeten",
+            desc: "Erkunde die Monde des Sonnensystems und erfahre mehr über kosmische Welten."
+        },
+        fr: {
+            title: "🌙 Lunes des planètes",
+            desc: "Explore les lunes du Système solaire et découvre davantage les mondes cosmiques."
+        },
+        es: {
+            title: "🌙 Lunas de los planetas",
+            desc: "Explora las lunas del sistema solar y descubre más sobre los mundos cósmicos."
+        },
+        it: {
+            title: "🌙 Lune dei pianeti",
+            desc: "Esplora le lune del Sistema solare e scopri di più sui mondi cosmici."
+        },
+        pl: {
+            title: "🌙 Księżyce planet",
+            desc: "Odkrywaj księżyce Układu Słonecznego i dowiedz się więcej o kosmicznych światach."
+        },
+        nl: {
+            title: "🌙 Manen van de planeten",
+            desc: "Verken de manen van het zonnestelsel en ontdek meer over kosmische werelden."
+        },
+        uk: {
+            title: "🌙 Супутники планет",
+            desc: "Досліджуй супутники Сонячної системи та дізнайся більше про космічні світи."
+        },
+        bg: {
+            title: "🌙 Спътници на планетите",
+            desc: "Изследвай спътниците на Слънчевата система и научи повече за космическите светове."
+        },
+        mn: {
+            title: "🌙 Гарагуудын дагуулууд",
+            desc: "Нарны аймгийн дагуулуудыг судалж, сансрын ертөнцүүдийн талаар илүү ихийг мэдээрэй."
+        }
+    };
+
+    const sansData = {
         ru: {
             title: "❄️ Свежие обновления",
             lines: [
@@ -1440,6 +1489,14 @@ const sansData = {
         linesEl.replaceChildren(frag);
     }
 
+    function applyMoonsSectionText(lang) {
+        const entry = moonsSectionData[lang] || moonsSectionData.ru;
+        const titleEl = document.getElementById("moonsTitle");
+        const descEl = document.getElementById("moonsDescription");
+        if (titleEl) titleEl.textContent = entry.title;
+        if (descEl) descEl.textContent = entry.desc;
+    }
+
     function applyIndexTextsFromDict(lang) {
         if (typeof window.getSiteText !== "function") return;
         const indexData = window.getSiteText("index", lang);
@@ -1502,6 +1559,7 @@ const sansData = {
         if (cEl) cEl.textContent = vac.close;
 
         applySansText(lang);
+        applyMoonsSectionText(lang);
         applyIndexTextsFromDict(lang);
 
         const now = new Date();
@@ -1641,7 +1699,9 @@ const sansData = {
         const sansModal = document.getElementById("sansCleanModal");
         if (sansModal) {
             sansModal.addEventListener("click", function (e) {
-                if (e.target === sansModal) window.closeUpdatesModal();
+                if (e.target === sansModal || e.target.closest("#sansCleanClose")) {
+                    window.closeUpdatesModal();
+                }
             });
         }
 
